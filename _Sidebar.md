@@ -1,7 +1,7 @@
 - User documentation
-  - [[installation]]
-  - [[basic usage]]
-  - [[results interpretation]]
-  - [[advanced usage and tips]]
-  - [[setting up large analyses]]
+  - [[Installation]]
+  - [[Basic usage]]
+  - [[Results interpretation]]
+  - [[Advanced usage and tips]]
+  - [[Setting up large analyses]]
   
