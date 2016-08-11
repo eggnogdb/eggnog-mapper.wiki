@@ -8,9 +8,18 @@ The tool can also be used for fast mapping of of sequences against custom HMM da
 
 EggNOG-mapper is also use to provide an online resource for functional annotation: http://beta-eggnogdb.embl.de/#/app/seqmapper.
 
-## Interpreting Results
+## Optional parameters
 
-eggnog-mapper returns one or more tab delimited files depending on the input parameters. Typically, 
+#### Hits (orthology) refinement (disable with `--no_refine`
+#### Hits annotation (disable with `--no_annot`))
+
+
+## Results Interpretation
+
+Running `emapper.py` or the online eggNOG-mapper service will return one or more tab delimited files, depending on the input parameters.
+
+
+
 
 
 
