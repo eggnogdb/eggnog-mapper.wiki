@@ -1,4 +1,4 @@
-# Documentation
+# Table of Contents
   - [[Installation]]
   - [[Basic usage]]
   - [[Results interpretation]]
