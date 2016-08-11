@@ -5,4 +5,4 @@
   - [[Advanced usage and tips]]
   - [[Setting up large analyses]]
   
-## [[FAQ - Frequently Asked Questions]](Frequently Asked Questions)
+### [[FAQ - Frequently Asked Questions]]
