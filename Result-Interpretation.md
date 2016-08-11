@@ -1,13 +1,3 @@
-## Overview
-
-`eggnog-mapper` is a tool for _fast functional annotation of novel sequences (genes or proteins) using precomputed eggNOG-based orthology assignments_. Obvious examples include the annotation of novel genomes, transcriptomes or even metagenomic gene catalogs. The use of orthology predictions for functional annotation is considered more precise than traditional homology searches, as it avoids transferring annotations from paralogs (duplicate genes with a higher chance of being involved in functional divergence).
-
-EggNOG-mapper is also available as a public online resource: http://beta-eggnogdb.embl.de/#/app/seqmapper.
-
-## Basic usage
-[[basic usage]]
-## Results interpretation 
-
 ### The `[project].hits` file
 For each query sequence, a list of significant hits to eggNOG Orthologous Groups (OGs) is reported. Each line in the file represents a hit, where evalue, bit-score, query-coverage and the sequence coordinates of the match are reported. If multiple hits exist for a given query, results are sorted by e-value.
  
@@ -48,19 +38,4 @@ If active, eggnog-mapper will attempt to refine hits to eggNOG Orthologous Group
 
 ### Functional annotation (disable with `emapper.py --no_annot`)
 If active, this option will retrieve annotations for both best scoring OGs and refined hits. OGs will be annotated using COG functional categories and a general functional description (when available). Refined hits, if present, will be used to 1) predict fine grained orthologs in the eggNOG database space using precomputed phylogenies 2) transfer functional terms from the predicted orthologs. 
-
-
-## Results Interpretation
-
-Running `emapper.py` or the online eggNOG-mapper service will return one or more tab delimited files, depending on the input parameters.
-
-
-
-
-
-# Citation
-
-eggNOG 4.5: a hierarchical orthology framework with improved functional annotations for eukaryotic, prokaryotic and viral sequences.
-Jaime Huerta-Cepas, Damian Szklarczyk, Kristoffer Forslund, Helen Cook, Davide Heller, Mathias C. Walter, Thomas Rattei, Daniel R. Mende, Shinichi Sunagawa, Michael Kuhn, Lars Juhl Jensen, Christian von Mering, and Peer Bork.
-Nucl. Acids Res. (04 January 2016) 44 (D1): D286-D293. doi: 10.1093/nar/gkv1248
 
