@@ -4,6 +4,12 @@
 
 EggNOG-mapper is also available as a public online resource: http://beta-eggnogdb.embl.de/#/app/seqmapper.
 
+# Table of Contents
+- User documentation
+  - [[installation]]
+  - [[basic usage]]
+  - [[results interpretation]]
+
 # Citation
 
 eggNOG 4.5: a hierarchical orthology framework with improved functional annotations for eukaryotic, prokaryotic and viral sequences.
