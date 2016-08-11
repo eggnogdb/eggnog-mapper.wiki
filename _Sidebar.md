@@ -1,4 +1,4 @@
 - User documentation
-  - [[overview]]
+  - [[installation]]
   - [[basic usage]]
   - [[results interpretation]]
