@@ -5,7 +5,7 @@
 EggNOG-mapper is also available as a public online resource: http://beta-eggnogdb.embl.de/#/app/seqmapper.
 
 ## Basic usage
-[basic usage]
+[[basic usage]]
 ## Results interpretation 
 
 ### The `[project].hits` file
