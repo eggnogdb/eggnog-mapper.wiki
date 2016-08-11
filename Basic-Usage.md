@@ -41,6 +41,14 @@ the path and base name of the database (removing the `.h3f` like extension).
 python emapper.py -i test/polb.fa --output polb_pfam -d pfam/pfam.hmm
 ```
 
+
+## Optional arguments
+#### Hits (orthology) refinement (disable with `emapper.py --no_refine`)
+If active, eggnog-mapper will attempt to refine hits to eggNOG Orthologous Groups (OG) by finding the best matching sequence within the best scoring OG. This option is enabled by default and reduces the speed of searches considerably (~x2)
+
+### Functional annotation (disable with `emapper.py --no_annot`)
+If active, this option will retrieve annotations for both best scoring OGs and refined hits. OGs will be annotated using COG functional categories and a general functional description (when available). Refined hits, if present, will be used to 1) predict fine grained orthologs in the eggNOG database space using precomputed phylogenies 2) transfer functional terms from the predicted orthologs. 
+
 # Output files
 
 eggnog-mapper will produce two text tab-delimited files: 
@@ -100,32 +108,3 @@ $ head polb_bact.*
 ```
 
 
-
-# Advance usage
-
-## Speeding up annotation using memory based multi-threaded based searches.
-
-If only one input file is going to be annotated, simply use the `--usemem` and
-`--cpu XX` options. For instance: 
-
-```
-python emapper.py -i test/polb.fa --output polb_pfam -d pfam/pfam.hmm --usemem --cpu 10
-``` 
-
-If you are planning to use the same database for annotating multiple files, you
-can start eggnog-mapper in server mode (this will load the target database in
-memory and keep it there until stopped). Then you can use another eggnog-mapper
-instance to connect to the server. For instance, 
-
-In terminal 1, execute:
-
-```
-python emapper.py -d arch --cpu 10 --servermode
-```
-
-This will load the memory and give you the address to connect to the
-database. Then, in a different terminal, execute:
-
-```
-python emapper.py -d arch:localhost:51600 -i test/polb.fa -o polb_arch
-```
