@@ -20,11 +20,3 @@ For each category of predicted orthologs:
 - `predicted Gene Ontology (GO) terms`: A list of GO terms inferred from the orthologs  
 - `predicted KEGG Pathways`: A list of KEGG pathway identifiersinferred from the orthologs
 
-
-## Optional arguments
-#### Hits (orthology) refinement (disable with `emapper.py --no_refine`)
-If active, eggnog-mapper will attempt to refine hits to eggNOG Orthologous Groups (OG) by finding the best matching sequence within the best scoring OG. This option is enabled by default and reduces the speed of searches considerably (~x2)
-
-### Functional annotation (disable with `emapper.py --no_annot`)
-If active, this option will retrieve annotations for both best scoring OGs and refined hits. OGs will be annotated using COG functional categories and a general functional description (when available). Refined hits, if present, will be used to 1) predict fine grained orthologs in the eggNOG database space using precomputed phylogenies 2) transfer functional terms from the predicted orthologs. 
-
