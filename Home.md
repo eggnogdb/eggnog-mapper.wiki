@@ -5,10 +5,7 @@
 EggNOG-mapper is also available as a public online resource: http://beta-eggnogdb.embl.de/#/app/seqmapper.
 
 # Table of Contents
-- User documentation
-  - [[installation]]
-  - [[basic usage]]
-  - [[results interpretation]]
+(TOC shown in the right sidebar) 
 
 # Citation
 
