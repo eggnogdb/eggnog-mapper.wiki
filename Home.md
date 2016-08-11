@@ -8,7 +8,7 @@ EggNOG-mapper is also available as a public online resource: http://beta-eggnogd
 
 ## Basic usage
 
-## Result interpretation 
+## Results interpretation 
 
 ### The `[project].hits` file
 For each query sequence, a list of significant hits to eggNOG Orthologous Groups (OGs) is reported. Each line in the file represents a hit, where evalue, bit-score, query-coverage and the sequence coordinates of the match are reported. If multiple hits exist for a given query, results are sorted by e-value.
