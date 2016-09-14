@@ -8,12 +8,8 @@ each line in the file provides the best match of each query within the best Orth
 ### The `[project_name].emapper.annotations` file
 This file provides an augmented version of the `[project].refined_hits` file, where each match is used to 1) predict fine grained orthologs from the eggNOG database space using precomputed phylogenies 2) transfer functional terms from the predicted orthologs. 
 
-Currrently, the following functional information is inferred from the predicted orthologs of each query sequence: 
-- `predicted one-to-one orthologs`:  eggNOG sequences from up to 2031 species that are considered fine grained orthologs to the query sequence and present a one-to-one relationship with the query. 
-- `predicted **not** one-to-one orthologs`: eggNOG sequences from up to 2031 species that are considered fine grained orthologs to the query sequence, but that do not have a one-to-one relationship (ie. in-paralogs involved)
-
 For each category of predicted orthologs:
 - `Predicted gene name`: A human readable gene name usually identifying gene family or sub-family 
 - `predicted Gene Ontology (GO) terms`: A list of GO terms inferred from the orthologs  
 - `predicted KEGG Pathways`: A list of KEGG pathway identifiersinferred from the orthologs
-
+- `OGs`: A list of eggNOG Orthologous Groups where the query is assigned
