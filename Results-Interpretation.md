@@ -3,13 +3,20 @@ For each query sequence, a list of significant hits to eggNOG Orthologous Groups
 
 
 ### The `[project_name].emapper.seed_orthologs` file
-each line in the file provides the best match of each query within the best Orthologous Group reported in the `[project].hits` file, evaluated by comparing PHMMER local alignments. Only one match (best e-value) is presented per query.    
+each line in the file provides the best match of each query within the best Orthologous Group (OG) reported in the `[project].hmm_hits` file, obtained running PHMMER against all sequences within the best OG. The seed ortholog is used to fetch fine-grained orthology relationships from eggNOG. If using the `diamond` search mode, seed orthologs are directly obtained from the best matching sequences by running DIAMOND against the whole eggNOG protein space. 
 
 ### The `[project_name].emapper.annotations` file
-This file provides an augmented version of the `[project].refined_hits` file, where each match is used to 1) predict fine grained orthologs from the eggNOG database space using precomputed phylogenies 2) transfer functional terms from the predicted orthologs. 
+This file provides final annotations of each query. Tab-delimited columns in the file are:
 
-For each category of predicted orthologs:
-- `Predicted gene name`: A human readable gene name usually identifying gene family or sub-family 
-- `predicted Gene Ontology (GO) terms`: A list of GO terms inferred from the orthologs  
-- `predicted KEGG Pathways`: A list of KEGG pathway identifiersinferred from the orthologs
-- `OGs`: A list of eggNOG Orthologous Groups where the query is assigned
+1. `query_name`: query sequence name
+1. `seed_eggNOG_ortholog`: best protein match in eggNOG 
+1. `seed_ortholog_evalue`: best protein match (e-value)
+1. `seed_ortholog_score`: best protein match (bit-score)
+1. `predicted_gene_name`: Predicted gene name for query sequences
+1. `GO_terms`: Comma delimited list of predicted Gene Ontology terms
+1. `KEGG_pathways`: Comma delimited list of predicted KEGG pathways
+1. `Annotation_tax_scope`: The taxonomic scope used to annotate this query sequence
+1. `Matching_OGs`: Comma delimited list of matching eggNOG Orthologous Groups  
+1. `best_OG|evalue|score`: Best matching Orthologous Groups (only in HMM mode)
+1. `COG functional categories`: COG functional category inferred from best matching OG
+1. `eggNOG_HMM_model_annotation`: eggNOG functional description inferred from best matching OG
