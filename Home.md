@@ -9,8 +9,8 @@ Benchmarks comparing different eggNOG-mapper workflows with BLAST and InterProSc
 
 EggNOG-mapper is also available as a public online resource: http://beta-eggnogdb.embl.de/#/app/emapper.
 
-# Table of Contents (TOC)
-(TOC is shown in the right sidebar) 
+# Documentation
+(TOC is shown in the sidebar at right) 
 
 # Citation
 ```
