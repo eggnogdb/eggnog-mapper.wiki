@@ -27,3 +27,13 @@ database. Then, in a different terminal, execute:
 ```
 python emapper.py -d arch:localhost:51600 -i test/polb.fa -o polb_arch
 ```
+
+
+## Mapping to custom databases
+
+You can also provide a custom hmmpressed HMMR3 database. For this, just provide
+the path and base name of the database (removing the `.h3f` like extension).
+
+```
+python emapper.py -i test/polb.fa --output polb_pfam -d pfam/pfam.hmm
+```
