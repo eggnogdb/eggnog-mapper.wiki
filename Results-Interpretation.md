@@ -1,11 +1,11 @@
-### The `[project_name].emapper.hmm_hits` file
+### `[project_name].emapper.hmm_hits` file
 For each query sequence, a list of significant hits to eggNOG Orthologous Groups (OGs) is reported. Each line in the file represents a hit, where evalue, bit-score, query-coverage and the sequence coordinates of the match are reported. If multiple hits exist for a given query, results are sorted by e-value.
 
 
-### The `[project_name].emapper.seed_orthologs` file
+### `[project_name].emapper.seed_orthologs` file
 each line in the file provides the best match of each query within the best Orthologous Group (OG) reported in the `[project].hmm_hits` file, obtained running PHMMER against all sequences within the best OG. The seed ortholog is used to fetch fine-grained orthology relationships from eggNOG. If using the `diamond` search mode, seed orthologs are directly obtained from the best matching sequences by running DIAMOND against the whole eggNOG protein space. 
 
-### The `[project_name].emapper.annotations` file
+### `[project_name].emapper.annotations` file
 This file provides final annotations of each query. Tab-delimited columns in the file are:
 
 1. `query_name`: query sequence name
