@@ -4,8 +4,8 @@
 
 - Python 2.7+
 - wget 
-- HMMER 3 binaries available in your PATH
-- BioPython (not required if input sequences are proteins)
+- HMMER 3 and/or DIAMOND binaries available (otherwise using the ones packaged with eggNOG-mapper) 
+- BioPython (required only if using the `--translate` option)
 
 ### Storage Requirements:
 
