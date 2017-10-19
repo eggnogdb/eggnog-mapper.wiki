@@ -9,7 +9,7 @@ eggNOG mapper works at two phases: 1) finding seed orthologous sequences 2) expa
 split -l 2000000 -a 3 -d input_file.faa input_file.chunk_
 ```
  
-2) Use diamond mode. Each chunk can be processed independently in a computer cluster, and you can tell `emapper.py` not to run the annotation phase yet. This way you can parallelize diamond searches as much as you want. Assuming an example with 100M proteins, this will generate 10 chunks, each running diamond with 16 cores. The necessary commands that need to be submitted to the cluster queue can be generated with something like this: 
+2) Use diamond mode. Each chunk can be processed independently in a cluster node, and you should tell `emapper.py` not to run the annotation phase yet. This way you can parallelize diamond searches as much as you want, even when running from a shared file system. Assuming an example with 100M proteins, the above command will generate 100 file chunks, and each should run diamond using 16 cores. The necessary commands that need to be submitted to the cluster queue can be generated with something like this: 
 
 ```
 # generate all the commands that should be distributed in the cluster
@@ -18,8 +18,8 @@ echo ./emapper.py -m diamond --no_annot --no-file-comments --cpu 16 -i $f -o $f;
 done
 ```
 
-### Phase 2. annotation
-Annotation needs to query data/eggnog.db intensively. This is a sqlite3 database, so it is highly recommended that file lives the fastest local disk possible. For instance, we store eggnog.db in a SSD disk from a multi core node with 10 cpus.   
+### Phase 2. Orthology and functional annotation
+The annotation phase needs to query `data/eggnog.db` intensively. This file is a sqlite3 database, so it is highly recommended that the file lives under the fastest local disk possible. For instance, we store `eggnog.db` in a SSD disk from a multi core machine.   
 
 3) Concatenate all chunk_*.emapper.seed_orthologs file.
 ```
@@ -31,7 +31,7 @@ cat *.chunk_*.emapper.seed_orthologs > input_file.emapper.seed_orthologs
 ```
 emapper.py --annotate_hits_table input.emapper.seed_orthologs --no_file_comments -o output_file --cpu 10
 ```
-We usually annotate at a rate of 300 proteins per second using a 10 cpu cores and having `eggnog.db` under a SSD disk. 
+We usually annotate at a rate of 300 proteins per second using a 10 cpu cores and having `eggnog.db` under a SSD disk, but you can of course run many of those instances in parallel. 
 
 
 and _voilà_, you got your annotations.
