@@ -19,7 +19,7 @@ done
 ```
 
 ### Phase 2. Orthology and functional annotation
-The annotation phase needs to query `data/eggnog.db` intensively. This file is a sqlite3 database, so it is highly recommended that the file lives under the fastest local disk possible. For instance, we store `eggnog.db` in a SSD disk from a multi core machine.   
+The annotation phase needs to query `data/eggnog.db` intensively. This file is a sqlite3 database, so it is highly recommended that the file lives under the fastest local disk possible. For instance, we store `eggnog.db` in SSD disks or, if possible, under `/dev/shm` (memory based filesystem).    
 
 3) Concatenate all chunk_*.emapper.seed_orthologs file.
 ```
@@ -31,7 +31,7 @@ cat *.chunk_*.emapper.seed_orthologs > input_file.emapper.seed_orthologs
 ```
 emapper.py --annotate_hits_table input.emapper.seed_orthologs --no_file_comments -o output_file --cpu 10
 ```
-We usually annotate at a rate of 300 proteins per second using a 10 cpu cores and having `eggnog.db` under a SSD disk, but you can of course run many of those instances in parallel. 
+We usually annotate at a rate of 300-400 proteins per second using a 10 cpu cores and having `eggnog.db` under the `/dev/shm` disk, but you can of course run many of those instances in parallel. 
 
 
 and _voilà_, you got your annotations.
