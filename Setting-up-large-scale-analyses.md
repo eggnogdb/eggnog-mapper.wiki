@@ -14,7 +14,7 @@ split -l 2000000 -a 3 -d input_file.faa input_file.chunk_
 ```
 # generate all the commands that should be distributed in the cluster
 for f in *.chunk_*; do
-echo ./emapper.py -m diamond --no_annot --no-file-comments --cpu 16 -i $f -o $f; 
+echo ./emapper.py -m diamond --no_annot --no_file_comments --cpu 16 -i $f -o $f; 
 done
 ```
 
