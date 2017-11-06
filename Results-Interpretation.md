@@ -14,7 +14,8 @@ This file provides final annotations of each query. Tab-delimited columns in the
 1. `seed_ortholog_score`: best protein match (bit-score)
 1. `predicted_gene_name`: Predicted gene name for query sequences
 1. `GO_terms`: Comma delimited list of predicted Gene Ontology terms
-1. `KEGG_pathways`: Comma delimited list of predicted KEGG pathways
+1. `KEGG_KO`: Comma delimited list of predicted KEGG KOs
+1. `BiGG_Reactions`: Comma delimited list of predicted BiGG metabolic reactions
 1. `Annotation_tax_scope`: The taxonomic scope used to annotate this query sequence
 1. `Matching_OGs`: Comma delimited list of matching eggNOG Orthologous Groups  
 1. `best_OG|evalue|score`: Best matching Orthologous Groups (only in HMM mode)
