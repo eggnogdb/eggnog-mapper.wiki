@@ -1,4 +1,9 @@
-## Overview
+# Table of Content
+
+[[Overview]]
+
+
+# Overview
 
 `eggnog-mapper` is a tool for fast functional annotation of novel sequences. It uses precomputed orthologous groups and phylogenies from the eggNOG database to transfer functional information from fine-grained orthologs only. 
 
@@ -10,7 +15,7 @@ Benchmarks comparing different eggNOG-mapper options against BLAST and InterProS
 
 EggNOG-mapper is also available as a public online resource: http://eggnog-mapper.embl.de
 
-## What's new in eggNOG-mapper v2
+# What's new in eggNOG-mapper v2
 
 ### v2.0.0
 
