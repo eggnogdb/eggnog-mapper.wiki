@@ -18,7 +18,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 === v2.0.0 ===
 
 * Expanded database of precomputed orthology assignments, now based on eggNOG v5.0. This includes 5,090 representative genomes (4445 bacteria, 168 archaea and 477 eukaryota), as well as 2502 viral proteomes. 
-
+* HMMer search mode is deprecated. Read [[FAQ---Frequently-Asked-Questions#why-i-cannot-choose-hmmer-search-mode-in-version-20]]
 * Updated functional sources (e.g. KEGG, GeneOntology)
 * New columns in the output annotation file : 
 ```
