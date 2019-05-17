@@ -140,7 +140,9 @@ and _voilà_, you got your annotations.
 
 
 
-# Citation
+= Citation =
+ Please cite the following two papers if you use eggNOG-mapper v2
+
 ```
 [1] Fast genome-wide functional annotation through orthology assignment by
       eggNOG-mapper. Jaime Huerta-Cepas, Damian Szklarczyk, Lars Juhl Jensen,
