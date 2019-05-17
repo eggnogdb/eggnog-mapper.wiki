@@ -1,9 +1,7 @@
-# Table of Content
-
-[Overview](#Overview)
+__TOC__
 
 
-# Overview
+= Overview =
 
 `eggnog-mapper` is a tool for fast functional annotation of novel sequences. It uses precomputed orthologous groups and phylogenies from the eggNOG database to transfer functional information from fine-grained orthologs only. 
 
@@ -15,14 +13,14 @@ Benchmarks comparing different eggNOG-mapper options against BLAST and InterProS
 
 EggNOG-mapper is also available as a public online resource: http://eggnog-mapper.embl.de
 
-# What's new in eggNOG-mapper v2
+= What's new in eggNOG-mapper v2 =
 
-### v2.0.0
+=== v2.0.0 ===
 
-- Expanded database of precomputed orthology assignments, now based on eggNOG v5.0. This includes 5,090 representative genomes (4445 bacteria, 168 archaea and 477 eukaryota), as well as 2502 viral proteomes. 
+* Expanded database of precomputed orthology assignments, now based on eggNOG v5.0. This includes 5,090 representative genomes (4445 bacteria, 168 archaea and 477 eukaryota), as well as 2502 viral proteomes. 
 
-- Updated functional sources (e.g. KEGG, GeneOntology)
-- New columns in the output annotation file : 
+* Updated functional sources (e.g. KEGG, GeneOntology)
+* New columns in the output annotation file : 
 ```
 1. query_name
 2. seed eggNOG ortholog
@@ -48,61 +46,36 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 21. eggNOG free text description
 ```
 
-# Requirements
+= Installation =
 
-### Software Requirements: 
+== Requirements ==
 
-- Python 2.7+
-- wget 
-- HMMER 3 and/or DIAMOND binaries available (otherwise using the ones packaged with eggNOG-mapper) 
+=== Software Requirements ===
+
+- Python 2.7
+- wget
+- DIAMOND binaries available (otherwise using the ones packaged with eggNOG-mapper) 
 - BioPython (required only if using the `--translate` option)
 
-### Storage Requirements:
+=== Storage Requirements ===
 
-- ~20GB for the eggNOG annotation database
-
-- ~20GB for eggNOG fasta files
-
-- ~130GB for the three optimized eggNOG databases (euk, bact, arch), and from
-  1GB to 35GB for each taxonomic-specific eggNOG HMM database. You don't have to
-  download all, just pick the ones you are interested.
-
-(you can check the size of individual datasets at
-http://beta-eggnogdb.embl.de/download/eggnog_4.5/hmmdb_levels/)
-
-### Memory requirements:
-
-eggnog-mapper allows to run very fast searches by allocating the target HMM
-databases into memory (using the HMMER3 hmmpgmd program). This is enabled when
-using of the `--usemem` or `--servermode` flags, and it will require a lot of
-RAM memory (depending on the size of the target database). As a reference:
-
-- ~90GB to load the optimized eukaryotic databases (`euk`)
-- ~32GB to load the optimized bacterial database (`bact`)
-- ~10GB to load the optimized archeal database (`arch`)
-
-Note: 
-
-- Searches are still possible in low memory systems. However, Disk I/O will be
-  the a bottleneck (specially when using multiple CPUs). Place databases in
-  the fastest disk posible.
+* ~40GB for the eggNOG annotation database
+* ~10GB for sequence database
 
 
-# Installation 
+== Download ==
 
-## Download
-
-- Download and decompress the latest version of eggnog-mapper from
+* Download and decompress the latest version of eggnog-mapper from
   https://github.com/jhcepas/eggnog-mapper/releases. The program does not
   require compilation nor installation.
 
-- or clone this git repository (master branch):
+* or clone this git repository (master branch):
 
 ```
 git clone https://github.com/jhcepas/eggnog-mapper.git
 ```
 
-## eggNOG database retrieval 
+== Fetch databases ==
 
 To donwnload necessary databases, run the following script: 
 ```
@@ -111,7 +84,7 @@ download_eggnog_data.py
 
 This will fetch and decompress all precomputed eggNOG data into the data/ directory. 
 
-## Basic ussage
+= Basic usage =
 
 
 To start an annotation job, provide a FASTA file containing your query sequences, and run `emapper.py`
@@ -119,13 +92,13 @@ To start an annotation job, provide a FASTA file containing your query sequences
 python emapper.py -i test/p53.fa --output p53_maNOG -m diamond
 ```
 
-## Setting up large annotation jobs
+= Setting up large annotation jobs =
 
 The following recommendations are based on the different experiences annotating huge genomic and metagenomic datesets (>100M proteins). 
 
 eggNOG mapper works at two phases: 1) finding seed orthologous sequences 2) expanding annotations. 1 is mainly cpu intensive, while 2 is more about disk operations. You can therefore optimize the annotation of huge files, but running each phase on different setups. 
 
-### Phase 1. Homology searches
+=== Phase 1. Homology searches ===
 1) Split your input FASTA file into chunks, each containing a moderate number of sequences (1M seqs per file worked good in our tests). We usually work with FASTA files where sequences are in a single line, so splitting is very simple. 
 
 ```
@@ -141,7 +114,7 @@ echo ./emapper.py -m diamond --no_annot --no_file_comments --cpu 16 -i $f -o $f;
 done
 ```
 
-### Phase 2. Orthology and functional annotation
+=== Phase 2. Orthology and functional annotation ===
 The annotation phase needs to query `data/eggnog.db` intensively. This file is a sqlite3 database, so it is highly recommended that the file lives under the fastest local disk possible. For instance, we store `eggnog.db` in SSD disks or, if possible, under `/dev/shm` (memory based filesystem).    
 
 3) Concatenate all chunk_*.emapper.seed_orthologs file.
