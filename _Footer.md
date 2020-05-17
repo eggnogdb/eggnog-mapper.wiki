@@ -1,0 +1,1 @@
+Can eggnog-mapper be used for the genome annotation  of plant or animal? thanks
