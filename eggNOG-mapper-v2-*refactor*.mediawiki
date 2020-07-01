@@ -168,32 +168,34 @@ However, you can still run emapper.py as if it was hmm_mapper.py, and as such it
 ==== HMMer hits file ====
 ==== Seed orthologs file ====
 ==== Annotations file ====
-
-HIT_HEADER = ["#query_name",
-              "seed_eggNOG_ortholog",
-              "seed_ortholog_evalue",
-              "seed_ortholog_score",
-              "eggNOG OGs",
-              "narr_og_name",
-              "narr_og_cat",
-              "narr_og_desc"]
-
-BEST_OG_HEADER = ["best_og_name",
-                  "best_og_cat",
-                  "best_og_desc"]
-
-ANNOTATIONS_HEADER = ['Preferred_name',
-                      'GOs',
-                      'EC',
-                      'KEGG_ko',
-                      'KEGG_Pathway',
-                      'KEGG_Module',
-                      'KEGG_Reaction',
-                      'KEGG_rclass',
-                      'BRITE',
-                      'KEGG_TC',
-                      'CAZy',
-                      'BiGG_Reaction']
+====== Search hit fields ======
+* query_name
+* seed_eggNOG_ortholog
+* seed_ortholog_evalue
+* seed_ortholog_score
+====== Orthologous Groups fields ======
+* eggNOG OGs
+* narr_og_name
+* narr_og_cat
+* narr_og_desc
+* best_og_name
+* best_og_cat
+* best_og_desc
+Note: best_og_* fields are not shown if '--tax_scope narrowest', since they would be redundant with narr_og_* fields.
+====== Transferred annotations fields ======
+Note: these fields are influenced by the chosen "best OG" (best_og_* fields).
+* Preferred_name
+* GOs
+* EC
+* KEGG_ko
+* KEGG_Pathway
+* KEGG_Module
+* KEGG_Reaction
+* KEGG_rclass
+* BRITE
+* KEGG_TC
+* CAZy
+* BiGG_Reaction
 
 ==== Orthologs file ====
 
