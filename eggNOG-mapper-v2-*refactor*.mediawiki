@@ -122,6 +122,17 @@ To start an annotation job, provide a FASTA file containing your query sequences
 ** hmmer: search using HMMER. (-i is required). Currently only available for custom databases, and does not provide annotations.
 ** no_search: skip seed orthologs search. Used to annotate an existing seed orthologs file (--annotate_hits_table is required).
 
+==== Diamond search options ====
+
+* --dmnd_db DMND_DB_FILE: path to DIAMOND-compatible database.
+* --matrix MATRIX_NAME: which substitution matrix to be used by diamond, among BLOSUM62,BLOSUM90,BLOSUM80,BLOSUM50,BLOSUM45,PAM250,PAM70,PAM30.
+* --dmnd_evalue FLOAT: e-value threshold to hold diamond hits. default=0.001
+* --dmnd_score FLOAT: bit score threshold to hold diamond hits. default=60
+* --gapopen INT: gap open penalty
+* --gapextend INT: gap extend  penalty
+* --query-cover FLOAT: report only alignments above the given percentage of query cover. Default=0
+* --subject-cover FLOAT: report only alignments above the given percentage of subject cover. Default=0
+
 
 = Setting up large annotation jobs =
 
