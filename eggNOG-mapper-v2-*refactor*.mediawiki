@@ -135,14 +135,21 @@ To start an annotation job, provide a FASTA file containing your query sequences
 :::: skip seed orthologs search. Used to annotate an existing seed orthologs file (--annotate_hits_table is required).
 
 {| class="wikitable" style="float:right; margin-left: 10px;"
-| Orange
-| Apple
+| ''MODE''
+| Use case
+| Notes
 |-
-| Bread
-| Pie
+| ''diamond''
+| search seed orthologs using diamond
+| ''-i FASTA'' is required
 |-
-| Butter
-| Ice cream 
+| ''hmmer''
+| search using HMMER
+| ''-i FASTA'' is required. ''Currently only available for custom databases, and does not provide annotations.''
+|-
+| ''no_search''
+| skip search stage. Annotate an existing ''.seed_orthologs'' file.
+| ''-i FASTA'' is ignored. ''--annotate_hits_table FILE'' is required
 |}
 
 ==== Diamond search options ====
