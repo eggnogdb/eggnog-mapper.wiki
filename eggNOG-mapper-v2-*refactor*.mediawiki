@@ -132,7 +132,7 @@ To start an annotation job, provide a FASTA file containing your query sequences
 * ''-m MODE''
 :::: how input queries will be searched against eggNOG sequences. Default is ''-m diamond''. All ''MODE'' options are shown in the next table:
 
-{| class="wikitable" style="margin-left: 200px;"
+{| class="wikitable"
 ! colspan="2" | ''MODE''
 ! Notes
 |-
@@ -151,14 +151,22 @@ To start an annotation job, provide a FASTA file containing your query sequences
 
 ==== Diamond search options ====
 
-* --dmnd_db DMND_DB_FILE: path to DIAMOND-compatible database.
-* --matrix MATRIX_NAME: which substitution matrix to be used by diamond, among BLOSUM62,BLOSUM90,BLOSUM80,BLOSUM50,BLOSUM45,PAM250,PAM70,PAM30.
-* --dmnd_evalue FLOAT: e-value threshold to hold diamond hits. default=0.001
-* --dmnd_score FLOAT: bit score threshold to hold diamond hits. default=60
-* --gapopen INT: gap open penalty
-* --gapextend INT: gap extend  penalty
-* --query-cover FLOAT: report only alignments above the given percentage of query cover. Default=0
-* --subject-cover FLOAT: report only alignments above the given percentage of subject cover. Default=0
+* ''--dmnd_db FILE''
+:::: path to DIAMOND-compatible database.
+* ''--matrix MATRIX_NAME''
+:::: which substitution matrix to be used by diamond, among BLOSUM62,BLOSUM90,BLOSUM80,BLOSUM50,BLOSUM45,PAM250,PAM70,PAM30.
+* ''--dmnd_evalue FLOAT''
+:::: report only diamond alignments equal or above this e-value threshold. Default 0.001
+* ''--dmnd_score FLOAT''
+:::: report only diamond alignments equal or above this bit score threshold. Default 60
+* ''--query-cover FLOAT''
+:::: report only diamond alignments equal or above this query coverage fraction threshold. Default 0.0
+* ''--subject-cover FLOAT''
+:::: report only diamond alignments equal or above this target (eggNOG sequence) coverage fraction threshold. Default 0.0
+* ''--gapopen INT''
+:::: gap open penalty used by diamond. Default is diamond default.
+* ''--gapextend INT''
+:::: gap extend  penalty used by diamond. Default is diamond default.
 
 ==== HMMer search options ====
 
