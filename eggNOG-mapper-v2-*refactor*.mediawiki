@@ -237,29 +237,34 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 ==== HMMer hits file ====
 ==== Seed orthologs file ====
 ==== Annotations file ====
+
 ====== Search hit fields ======
+
 * query_name
 * seed_eggNOG_ortholog
 * seed_ortholog_evalue
 * seed_ortholog_score
+
 ====== Orthologous Groups fields ======
+
 * eggNOG OGs
-:::: a comma-separated, clade depth-sorted (broadest to narrowest), list of OG@tax_id|tax_name
+:::: a comma-separated, clade depth-sorted (broadest to narrowest), list of Orthologous Groups (OGs) identified for this query. Note that each OG is represented in the following format: ''OG@tax_id|tax_name''
 * narr_og_name
-:::: OG@tax_id|tax_name for the narrowest OG found for this query.
+:::: ''OG@tax_id|tax_name'' for the narrowest OG found for this query.
 * narr_og_cat
 :::: COG category corresponding to ''narr_og_name''
 * narr_og_desc
 :::: Description corresponding to ''narr_og_name''
 * best_og_name
-:::: OG@tax_id|tax_name for the OG chosen based on ''--tax_scope''.
+:::: ''OG@tax_id|tax_name'' for the OG chosen based on ''--tax_scope''.
 * best_og_cat
 :::: COG category corresponding to ''best_og_name''
 * best_og_desc
 :::: Description corresponding to ''best_og_name''
-Note: best_og_* fields are not shown if '--tax_scope narrowest', since they would be redundant with narr_og_* fields.
+Note: ''best_og_*'' fields are not shown if ''--tax_scope narrowest'', since they would be redundant with ''narr_og_*'' fields.
+
 ====== Transferred annotations fields ======
-Note: these fields are influenced by the chosen "best OG" (best_og_* fields).
+
 * Preferred_name
 * GOs
 * EC
