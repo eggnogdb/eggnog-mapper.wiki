@@ -20,7 +20,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 * All code migrated to Python 3. Therefore, python3 is now required to run eggnog-mapper scripts.
 * HMMer search capabilities moved to new scripts: hmm_search.py, hmm_server.py, hmm_worker.py. HMMer search options still available through emapper.py script only for searching against custom databases (no annotation), which is just equivalent to be using hmm_search.py.
-* Changes in output format (see corresponding [[Parameters]](#Parameters) [[#Parameters]] [[#See also]] section below).
+* Changes in output format (see corresponding section below).
 * Changes in available parameters and behaviour of existing ones (see corresponding section below).
 * Added some integration and unit tests
 
