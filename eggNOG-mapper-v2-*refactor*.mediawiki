@@ -127,7 +127,7 @@ To start an annotation job, provide a FASTA file containing your query sequences
 
 * ''-m MODE''
 :::: search mode. Default is 'diamond'. Options:
-:** diamond
+:* diamond
 :::: search seed orthologs using diamond (-i is required).
 :** hmmer
 :::: search using HMMER. (-i is required). Currently only available for custom databases, and does not provide annotations.
