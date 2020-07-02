@@ -126,11 +126,11 @@ To start an annotation job, provide a FASTA file containing your query sequences
 === Search Options ===
 
 * ''-m MODE''
-:::: search mode. Default is ''diamond''. Options:
+:::: how input queries will be searched against eggNOG sequences. Default is ''-m diamond''. All ''MODE'' options:
 :* ''diamond''
 :::: search seed orthologs using diamond (-i is required).
 :* ''hmmer''
-:::: search using HMMER. (-i is required). Currently only available for custom databases, and does not provide annotations.
+:::: search using HMMER. (-i is required). <span style="color:red;">Currently only available for custom databases, and does not provide annotations.</span>
 :* ''no_search''
 :::: skip seed orthologs search. Used to annotate an existing seed orthologs file (--annotate_hits_table is required).
 
