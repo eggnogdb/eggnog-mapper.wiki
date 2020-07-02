@@ -131,8 +131,8 @@ To start an annotation job, provide a FASTA file containing your query sequences
 
 * ''-m MODE''
 :::: how input queries will be searched against eggNOG sequences. Default is ''-m diamond''. All ''MODE'' options are shown in the next table:
-::::<div style="color:red">
-{| class="wikitable" style="float:right; margin-left: 100px;"
+
+{| class="wikitable" style="float:right; margin-left: 200px;"
 ! colspan="2" | ''MODE''
 ! Notes
 |-
@@ -148,7 +148,6 @@ To start an annotation job, provide a FASTA file containing your query sequences
 | skip search stage. Annotate an existing ''.seed_orthologs'' file.
 | requires ''--annotate_hits_table FILE''
 |}
-</div>
 
 ==== Diamond search options ====
 
