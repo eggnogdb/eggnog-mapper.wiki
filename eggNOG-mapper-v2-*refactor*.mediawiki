@@ -197,10 +197,14 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 ::::An example of list of tax IDs would be ''--tax_scope 2759,2157,2,1'' for euk, arch, bact and root, in that order of preference.
 ::::If, for example, the narrowest OG is preferred over root, the list could, instead of the previous, be ''--tax_scope 2759,2157,2,narrowest''.
 
-* --target_orthologs one2one|many2one|one2many|many2many|all: defines what type of orthologs (in relation to the seed ortholog) should be used for functional transfer'). Default: all
-* --target_taxa all|TAX_ID: broadest taxa which will used to search for orthologs. By default ('all'), all taxa are used. Note that this option interacts with --tax_scope. First, speciation events are identified in the Orthologous Groups which are compatible with --tax_scope. Then, annotation will be transferred from the orthologs found within those speciation events, and only orthologs from a specific tax id will be used if --target_taxa is different from all.
-* --excluded_taxa TAXID: the opposite behaviour than --target_taxa. (for debugging and benchmark purposes)
-* --go_evidence experimental|non-electronic: defines what type of GO terms should be used for annotation. experimental = Use only terms inferred from experimental evidence. non-electronic (default) = Use only non-electronically curated terms
+* ''--target_orthologs one2one|many2one|one2many|many2many|all''
+:::: defines what type of orthologs (in relation to the seed ortholog) should be used for functional transfer. Default: all
+* ''--target_taxa all|TAX_ID''
+:::: broadest taxa which will used to search for orthologs. By default ('all'), orthologs from all taxa, within a given taxonomic scope, are used. Note that this option interacts with the OG chosen due to the ''--tax_scope'' option. First, speciation events are identified among the Orthologous Groups based on ''--tax_scope''. Then, annotation will be transferred from the orthologs found within those speciation events: from all the orthologs if ''--target_taxa all'', or only from orthologs of a specific TAX_ID if ''--target_taxa TAX_ID''.
+* ''--excluded_taxa TAXID''
+:::: the opposite behaviour than --target_taxa. (for debugging and benchmark purposes). Default is none.
+* ''--go_evidence experimental|non-electronic''
+:::: defines what type of GO terms should be used for annotation. experimental = Use only terms inferred from experimental evidence. non-electronic (default) = Use only non-electronically curated terms
 
 === Output options ===
 
