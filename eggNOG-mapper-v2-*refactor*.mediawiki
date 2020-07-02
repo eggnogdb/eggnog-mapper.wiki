@@ -75,8 +75,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 * Download and decompress the latest version of eggnog-mapper from the next link (''note: the program does not require compilation nor installation'')
 
-[[https://github.com/jhcepas/eggnog-mapper/releases]]
-
+: [[https://github.com/jhcepas/eggnog-mapper/releases]]
 
 
 * or clone this git repository (master branch):
@@ -93,6 +92,8 @@ download_eggnog_data.py
 ```
 
 This will fetch and decompress all precomputed eggNOG data into the data/ directory. 
+
+----
 
 == Basic usage ==
 
