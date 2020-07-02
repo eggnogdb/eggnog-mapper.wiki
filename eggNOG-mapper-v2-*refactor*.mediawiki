@@ -148,6 +148,7 @@ To start an annotation job, provide a FASTA file containing your query sequences
 | skip search stage. Annotate an existing ''.seed_orthologs'' file.
 | requires ''--annotate_hits_table FILE''
 |}
+::::::::::::::
 
 ==== Diamond search options ====
 
