@@ -99,7 +99,7 @@ This will fetch and decompress all precomputed eggNOG data into the data/ direct
 
 == Basic usage ==
 
-To start an annotation job, provide a FASTA file containing your query sequences (-i), specify a project name which will be used as a prefix for all the output files (--output), and run '''''emapper.py'''''
+To start an annotation job, provide a FASTA file containing your query sequences (''-i''), specify a project name which will be used as a prefix for all the output files (''--output''), and run '''''emapper.py'''''
 
 ```
 ./emapper.py -i tests/fixtures/test_queries.fa --output test
@@ -142,7 +142,7 @@ To start an annotation job, provide a FASTA file containing your query sequences
 |-
 | ''hmmer''
 | search sequences/hmm against sequences/hmm using HMMER
-| requires ''-i FILE''. ''Currently, it is only available for custom databases, and it does not provide annotations.'' see '''''hmm_mapper.py''''' documentation.
+| requires ''-i FILE''. ''Currently, it is only available for custom databases, and '''it does not provide annotations'''.'' see '''''hmm_mapper.py''''' documentation.
 |-
 | ''no_search''
 | skip search stage. Annotate an existing ''.seed_orthologs'' file.
@@ -171,15 +171,28 @@ To start an annotation job, provide a FASTA file containing your query sequences
 ==== HMMer search options ====
 
 As hmmer search for eggNOG databases is deprecated, these options will be described in the '''''hmm_mapper.py''''' documentation below.
-However, you can still run emapper.py as if it was hmm_mapper.py, and as such it is accepting the same parameters.
+However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py''''', and as such it is accepting the same options.
 
 === Annotation Options ===
 
-* --no_annot: perform only search stage and skip functional annotation, reporting only hits ('.seed_orthologs' file).
-* --report_orthologs: output the list of orthologs found for each query to a file ('.orthologs' file).
-* --seed_ortholog_evalue FLOAT: min e-value expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=0.001
-* --seed_ortholog_score FLOAT: min bit score expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=60
-* --tax_scope auto|narrowest|LIST_OF_TAX_IDS: fix the taxonomic scope used for annotation, so only speciation events from a particular clade are used for functional transfer. By default ('auto'), it is automatically adjusted for every query sequence, with a predefined list of tax IDs. Use 'narrowest' to use the narrowest (most specific) taxon among the OGs identified for each hit. Use a comma-separated list of tax IDs to choose an OG among the OGs identified for each hit. The list of tax IDs can be followed by 'narrowest' or 'none', to specify the behaviour when the tax ID is not found among OGs. If only the list of tax IDs is specified, the default behaviour is 'none', so that no OG will be used for annotation if not found among the tax IDs. If 'narrowest' is specified, if no OG is found among the list of tax IDs, the narrowest OG will be used for annotation. An example of list of tax IDs would be 2759,2157,2,1 for euk, arch, bact and root, in that order of preference.
+* ''--no_annot''
+:::: perform only the search stage and skip functional annotation, reporting only seed orthologs (''.seed_orthologs'' file).
+* ''--report_orthologs''
+:::: as a first step in functional annotation, eggnog-mapper identifies the orthologs of each query, using seed orthologs from the search stage as an anchoring or starting point. A list of these orthologs is not reported by default. Use this option get the list of orthologs found for each query ('.orthologs' file).
+* ''--seed_ortholog_evalue FLOAT''
+:::: min e-value expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=0.001
+* ''--seed_ortholog_score FLOAT''
+:::: min bit score expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=60
+
+* ''--tax_scope auto|narrowest|LIST_OF_TAX_IDS''
+:::: fix the taxonomic scope used for annotation, so only speciation events from a particular clade are used for functional transfer. 
+:** ''auto''. By default ('auto'), the taxonomic scope is automatically adjusted for every query sequence. To do this, eggnog-mapper uses a predefined list of tax IDs. 
+:** ''narrowest''. Instructs eggnog-mapper to use the narrowest (most specific) taxon among the OGs identified for each hit. 
+:** ''LIST_OF_TAX_IDS''. Use a user-defined comma-separated list of tax IDs. The sort of the list matters, since the tax IDs more to the left will have preference over those to the right. The list of tax IDs can be followed by 'narrowest' or 'none', to specify the behaviour when the tax ID is not found among OGs. If only the list of tax IDs is specified, the default behaviour is 'none'.
+:*** 'none': no OG will be used for annotation if not found among the tax IDs. 
+:*** 'narrowest': the narrowest OG will be used for annotation, if no OG is found among the list of tax IDs. 
+::::An example of list of tax IDs would be 2759,2157,2,1 for euk, arch, bact and root, in that order of preference. Note that ''--tax_scope auto'' is equivalent to ''--tax_scope 10239,5794,33090,6231,6656,40674,78,aveNOG,33208,4751,33154,2759,2157,2,1'' (viruses,apicomplexa,plants,nematods,arthropods,mammals,fishes,avian,metazoa,fungi,opisthokonta,euk,arch,bact,root).
+
 * --target_orthologs one2one|many2one|one2many|many2many|all: defines what type of orthologs (in relation to the seed ortholog) should be used for functional transfer'). Default: all
 * --target_taxa all|TAX_ID: broadest taxa which will used to search for orthologs. By default ('all'), all taxa are used. Note that this option interacts with --tax_scope. First, speciation events are identified in the Orthologous Groups which are compatible with --tax_scope. Then, annotation will be transferred from the orthologs found within those speciation events, and only orthologs from a specific tax id will be used if --target_taxa is different from all.
 * --excluded_taxa TAXID: the opposite behaviour than --target_taxa. (for debugging and benchmark purposes)
