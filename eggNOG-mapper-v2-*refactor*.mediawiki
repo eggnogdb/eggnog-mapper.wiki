@@ -97,18 +97,20 @@ This will fetch and decompress all precomputed eggNOG data into the data/ direct
 
 == Basic usage ==
 
+To start an annotation job, provide a FASTA file containing your query sequences (-i), specify a project name which will be used as a prefix for all the output files (--output), and run `emapper.py`
 
-To start an annotation job, provide a FASTA file containing your query sequences, and run `emapper.py`
 ```
 ./emapper.py -i tests/fixtures/test_queries.fa --output test
 ```
 
 == Parameters ==
 
-=== General parameters ===
+=== General Options ===
 
-* --version: show version and exit.
-* --cpu NUM_CPU: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). --cpu 0 to run with all available CPUs.
+* ''--version''
+: show version and exit.
+* ''--cpu NUM_CPU''
+: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). --cpu 0 to run with all available CPUs.
 
 === Input Data Options ===
 
