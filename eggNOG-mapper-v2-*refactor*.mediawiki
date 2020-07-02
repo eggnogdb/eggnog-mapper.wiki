@@ -55,6 +55,8 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 22. eggNOG free text description
 ```
 
+----
+
 == Installation ==
 
 === Requirements ===
@@ -103,6 +105,8 @@ To start an annotation job, provide a FASTA file containing your query sequences
 ./emapper.py -i tests/fixtures/test_queries.fa --output test
 ```
 
+----
+
 == Parameters ==
 
 === General Options ===
@@ -114,11 +118,11 @@ To start an annotation job, provide a FASTA file containing your query sequences
 
 === Input Data Options ===
 
-* ''-i FASTA_FILE''
+* ''-i FILE''
 :::: input FASTA file containing query sequences (proteins by default; see --translate). Required unless '-m no_search'
 * ''--translate''
 :::: assume input sequences are CDS instead of proteins.
-* ''--annotate_hits_table SEED_ORTHOLOGS_FILE''
+* ''--annotate_hits_table FILE''
 :::: annotate TSV formatted table with 4 fields: query, hit, evalue, score. Requires '-m no_search'.
 * ''--data_dir DIR''
 :::: path to eggnog-mapper databases ("data" by default).
@@ -127,12 +131,6 @@ To start an annotation job, provide a FASTA file containing your query sequences
 
 * ''-m MODE''
 :::: how input queries will be searched against eggNOG sequences. Default is ''-m diamond''. All ''MODE'' options:
-:* ''diamond''
-:::: search seed orthologs using diamond (-i is required).
-:* ''hmmer''
-:::: search using HMMER (-i is required). <pre style="color:red">Currently only available for custom databases, and does not provide annotations.</pre>
-:* ''no_search''
-:::: skip seed orthologs search. Used to annotate an existing seed orthologs file (--annotate_hits_table is required).
 
 {| class="wikitable" style="float:right; margin-left: 10px;"
 | ''MODE''
@@ -140,16 +138,16 @@ To start an annotation job, provide a FASTA file containing your query sequences
 | Notes
 |-
 | ''diamond''
-| search seed orthologs using diamond
-| ''-i FASTA'' is required
+| search queries against eggNOG sequences to identify seed orthologs using diamond
+| ''-i FILE'' is required
 |-
 | ''hmmer''
-| search using HMMER
-| ''-i FASTA'' is required. ''Currently only available for custom databases, and does not provide annotations.''
+| search sequences/hmm against sequences/hmm using HMMER
+| ''-i FILE'' is required. ''Currently, it is only available for custom databases, and it does not provide annotations.''
 |-
 | ''no_search''
 | skip search stage. Annotate an existing ''.seed_orthologs'' file.
-| ''-i FASTA'' is ignored. ''--annotate_hits_table FILE'' is required
+| ''-i FILE'' is ignored. ''--annotate_hits_table FILE'' is required
 |}
 
 ==== Diamond search options ====
