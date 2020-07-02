@@ -192,8 +192,8 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 :::::: Instructs eggnog-mapper to use the narrowest (most specific) taxon among the OGs identified for each hit. This could lead to scarce annotation, specially for those less well-known clades.
 :* ''LIST_OF_TAX_IDS''
 :::::: Use a user-defined comma-separated list of tax IDs. The order matters, since the left-most tax IDs will have preference over the right-most ones. Furthermore, the list of tax IDs can be suffixed with ',narrowest' or ',none', to specify the behaviour when none of tax IDs are found among a given seed ortholog OGs. If only the list of tax IDs is specified, the default behaviour is 'none'.
-:** 'none': no OG will be used for annotation, so no annotation will be obtained for this query. 
-:** 'narrowest': the narrowest OG will be used for annotation, as if ''--tax_scope narrowest'' was chosen for this query. 
+::* 'none': no OG will be used for annotation, so no annotation will be obtained for this query. 
+::* 'narrowest': the narrowest OG will be used for annotation, as if ''--tax_scope narrowest'' was chosen for this query. 
 ::::An example of list of tax IDs would be ''--tax_scope 2759,2157,2,1'' for euk, arch, bact and root, in that order of preference.
 ::::If, for example, the narrowest OG is preferred over root, the list could, instead of the previous, be ''--tax_scope 2759,2157,2,narrowest''.
 
