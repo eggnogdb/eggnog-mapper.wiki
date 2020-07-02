@@ -208,17 +208,30 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 
 === Output options ===
 
-* --output,-o FILE_PREFIX: base name for output files
-* --output_dir DIR: where output files should be written. default is current working directory.
-* --scratch_dir DIR: write output files in a temporary scratch dir, move them to the final output dir when finished. Speed up large computations using network file systems.
-* --resume: resumes a previous execution skipping reported hits in the output file. Note that diamond runs (-m {SEARCH_MODE_DIAMOND}) cannot be resumed.
-* --override: overwrites output files if they exist. By default, execution is aborted if conflicting files are detected.
-* --temp_dir DIR: where temporary files are created. Better if this is a local disk.
-* --no_file_comments: no header lines nor stats are included in the output files
+* ''--output,-o FILE_PREFIX''
+:::: base name for output files
+* ''--output_dir DIR''
+:::: where output files should be written. default is current working directory.
+* ''--scratch_dir DIR''
+:::: write output files in a temporary scratch dir, move them to the final output dir when finished. Speed up large computations using network file systems.
+* ''--resume''
+:::: resumes a previous execution skipping reported hits in the output file. Note that diamond runs (''-m diamond'') cannot be resumed, but search stage can be skipped with ''-m no_search --annotate_hits_table FILE''.
+* ''--override''
+:::: overwrites output files if they exist. By default, execution is aborted if conflicting files are detected.
+* ''--temp_dir DIR''
+:::: where temporary files are created. Better if this is a local disk.
+* ''--no_file_comments''
+:::: no header lines nor stats are included in the output files
 
 == Output format ==
 
 === Output files ===
+
+* .seed_orthologs file
+* .annotations file
+* .orthologs file
+* .hmm_hits file
+
 === Output fields ===
 
 ==== HMMer hits file ====
@@ -231,12 +244,19 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 * seed_ortholog_score
 ====== Orthologous Groups fields ======
 * eggNOG OGs
+:::: a comma-separated, clade depth-sorted (broadest to narrowest), list of OG@tax_id|tax_name
 * narr_og_name
+:::: OG@tax_id|tax_name for the narrowest OG found for this query.
 * narr_og_cat
+:::: COG category corresponding to ''narr_og_name''
 * narr_og_desc
+:::: Description corresponding to ''narr_og_name''
 * best_og_name
+:::: OG@tax_id|tax_name for the OG chosen based on ''--tax_scope''.
 * best_og_cat
+:::: COG category corresponding to ''best_og_name''
 * best_og_desc
+:::: Description corresponding to ''best_og_name''
 Note: best_og_* fields are not shown if '--tax_scope narrowest', since they would be redundant with narr_og_* fields.
 ====== Transferred annotations fields ======
 Note: these fields are influenced by the chosen "best OG" (best_og_* fields).
