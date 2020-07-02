@@ -134,6 +134,17 @@ To start an annotation job, provide a FASTA file containing your query sequences
 :* ''no_search''
 :::: skip seed orthologs search. Used to annotate an existing seed orthologs file (--annotate_hits_table is required).
 
+{| class="wikitable" style="float:right; margin-left: 10px;"
+| Orange
+| Apple
+|-
+| Bread
+| Pie
+|-
+| Butter
+| Ice cream 
+|}
+
 ==== Diamond search options ====
 
 * --dmnd_db DMND_DB_FILE: path to DIAMOND-compatible database.
