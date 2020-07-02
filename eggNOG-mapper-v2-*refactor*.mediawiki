@@ -114,40 +114,39 @@ To start an annotation job, provide a FASTA file containing your query sequences
 * ''--version''
 :::: show version and exit.
 * ''--cpu NUM_CPU''
-:::: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). --cpu 0 to run with all available CPUs.
+:::: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). ''--cpu 0'' to run with all available CPUs.
 
 === Input Data Options ===
 
 * ''-i FILE''
-:::: input FASTA file containing query sequences (proteins by default; see --translate). Required unless '-m no_search'
+:::: input FASTA file containing query sequences (proteins by default; see ''--translate''). Required unless ''-m no_search''
 * ''--translate''
 :::: assume input sequences are CDS instead of proteins.
 * ''--annotate_hits_table FILE''
-:::: annotate TSV formatted table with 4 fields: query, hit, evalue, score. Requires '-m no_search'.
+:::: annotate TSV formatted table with 4 fields: query, hit, evalue, score. Required if ''-m no_search''.
 * ''--data_dir DIR''
-:::: path to eggnog-mapper databases ("data" by default).
+:::: path to eggnog-mapper databases (''data/'' folder by default).
 
 === Search Options ===
 
 * ''-m MODE''
-:::: how input queries will be searched against eggNOG sequences. Default is ''-m diamond''. All ''MODE'' options:
+:::: how input queries will be searched against eggNOG sequences. Default is ''-m diamond''. All ''MODE'' options are shown in the next table:
 
 {| class="wikitable" style="float:right; margin-left: 10px;"
-| ''MODE''
-| Use case
-| Notes
+! colspan="2" | ''MODE''
+! Notes
 |-
 | ''diamond''
-| search queries against eggNOG sequences to identify seed orthologs using diamond
-| ''-i FILE'' is required
+| search queries against eggNOG sequences using diamond
+| requires ''-i FILE''
 |-
 | ''hmmer''
 | search sequences/hmm against sequences/hmm using HMMER
-| ''-i FILE'' is required. ''Currently, it is only available for custom databases, and it does not provide annotations.''
+| requires ''-i FILE''. ''Currently, it is only available for custom databases, and it does not provide annotations.''
 |-
 | ''no_search''
 | skip search stage. Annotate an existing ''.seed_orthologs'' file.
-| ''-i FILE'' is ignored. ''--annotate_hits_table FILE'' is required
+| requires ''--annotate_hits_table FILE''
 |}
 
 ==== Diamond search options ====
