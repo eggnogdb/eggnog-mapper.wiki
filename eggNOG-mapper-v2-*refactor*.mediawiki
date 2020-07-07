@@ -196,6 +196,7 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 ::::* ''LIST_OF_TAX_IDS''
 :::::: Use a user-defined comma-separated list of tax IDs and/or tax names (you can use a mix of tax IDs and names). The order matters, since the left-most tax IDs will have preference over the right-most ones. Furthermore, the list of tax IDs can be suffixed with ''narrowest'' or ''none'', to specify the behaviour when none of tax IDs are found among a given seed ortholog OGs. If only the list of tax IDs is specified, the default behaviour is 'none'.
 ::::::* ''none'': no OG will be used for annotation, so no annotation will be obtained for this query. 
+::::::* ''auto'': an OG will be chosen using the predefined list of tax IDs, and therefore at least the ''root'' level will be applied if no other taxa fits the target OGs (see ''auto'' above).
 ::::::* ''narrowest'': the narrowest OG will be used for annotation, as if ''--tax_scope narrowest'' was chosen for this query. 
 ::::An example of list of tax IDs would be ''--tax_scope 2759,2157,2,1'' for euk, arch, bact and root, in that order of preference.
 ::::If, for example, the narrowest OG is preferred over root, the list could, instead of the previous, be ''--tax_scope 2759,2157,2,narrowest''.
