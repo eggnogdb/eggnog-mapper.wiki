@@ -200,7 +200,7 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 ::::::* ''narrowest'': the narrowest OG will be used for annotation, as if ''--tax_scope narrowest'' was chosen for this query. 
 ::::An example of list of tax IDs would be ''--tax_scope 2759,2157,2,1'' for euk, arch, bact and root, in that order of preference.
 ::::If, for example, the narrowest OG is preferred over root, the list could, instead of the previous, be ''--tax_scope 2759,2157,2,narrowest''.
-::::Another example: if a user wants to annotate all bacteria using the Bacteria level, and ''auto'' for all other taxa, he should use ''--tax_scope 2,auto''
+::::Another example: if a user wants to annotate all bacteria using the ''Bacteria'' level, and ''auto'' for all other taxa, he should use ''--tax_scope 2,auto''
 
 * ''--target_orthologs one2one|many2one|one2many|many2many|all''
 :::: defines what type of orthologs (in relation to the seed ortholog) should be used for functional transfer. Default: all
