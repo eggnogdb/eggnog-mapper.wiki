@@ -192,7 +192,7 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 ::::* ''auto''
 :::::: eggnog-mapper uses a predefined list of tax IDs, so that the OG chosen will be the narrowest one which belongs to that list. Therefore, ''--tax_scope auto'' is equivalent to ''--tax_scope 10239,5794,33090,6231,6656,40674,78,8782,33208,4751,33154,2759,2157,2,1'' (viruses,apicomplexa,plants,nematods,arthropods,mammals,fishes,avian,metazoa,fungi,opisthokonta,euk,arch,bact,root). For example, if the OGs for a given query of our eggnog-mapper run are ''COG0012@1,COG0012@2,1MVM4@1224'', the OG chosen to retrieve orthologs in ''auto'' mode will be ''COG0012@2'', since ''1MVM4@1224'' does not belong to the list of tax IDs, and ''COG0012@2'' is narrower than ''COG0012@1''.
 ::::* ''narrowest''
-:::::: Instructs eggnog-mapper to use the narrowest (most specific) taxon among the OGs identified for each hit. This could lead to scarce annotation, specially for those less well-known clades.
+:::::: Instructs eggnog-mapper to use the narrowest (most specific) taxon among the OGs identified for each hit. This could lead to scarce annotation, specially for those less well-known clades. In the same example as before, ''COG0012@1,COG0012@2,1MVM4@1224'', the OG chosen to retrieve orthologs will be 1MVM4@1224, which is the narrowest.
 ::::* ''LIST_OF_TAX_IDS''
 :::::: Use a user-defined comma-separated list of tax IDs and/or tax names (you can use a mix of tax IDs and names; use the ''--list_taxa'' option to retrieve a list of the ones which are available). The order matters: the left-most tax IDs will have preference over the right-most ones. Furthermore, the list of tax IDs can be suffixed with ''none'', ''narrowest'' or ''auto'', to specify the behaviour when none of tax IDs are found among the OGs of a target seed ortholog. If only the list of tax IDs is specified, the default behaviour is ''none''.
 ::::::* ''none'': no OG will be used for annotation, so no annotation will be obtained for this query. 
@@ -200,6 +200,7 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 ::::::* ''narrowest'': the narrowest OG will be used for annotation, as if ''--tax_scope narrowest'' was chosen for this query. 
 ::::An example of list of tax IDs would be ''--tax_scope 2759,2157,2,1'' for euk, arch, bact and root, in that order of preference.
 ::::If, for example, the narrowest OG is preferred over root, the list could, instead of the previous, be ''--tax_scope 2759,2157,2,narrowest''.
+::::Another example: if a user wants to annotate all bacteria using the Bacteria level, and ''auto'' for all other taxa, he should use ''--tax_scope 2,auto''
 
 * ''--target_orthologs one2one|many2one|one2many|many2many|all''
 :::: defines what type of orthologs (in relation to the seed ortholog) should be used for functional transfer. Default: all
