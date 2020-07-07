@@ -184,6 +184,9 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 * ''--seed_ortholog_score FLOAT''
 :::: min bit score expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=60
 
+* ''--list_taxa''
+:::: List taxa available for --tax_scope, --target_taxa, etc. and exit
+
 * ''--tax_scope auto|narrowest|LIST_OF_TAX_IDS''
 :::: fix the taxonomic scope used for annotation, for each query sequence, so only speciation events from a particular clade are used for functional transfer. More in detail, each seed ortholog belongs to a list of Orthologous Groups (OGs). eggnog-mapper uses one of these OGs to analyze speciation events and retrieve orthologs from which to transfer functional annotation. This can be done from a broader or a narrower OG. The ''--tax_scope'' option helps controlling how this choice is carried out. Default is ''auto''.
 ::::* ''auto''
