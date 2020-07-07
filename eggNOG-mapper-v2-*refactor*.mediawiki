@@ -232,15 +232,27 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 
 === Output files ===
 
-* .seed_orthologs file
+* Seed orthologs (''prefix''.seed_orthologs) file
+:::: A file with the results from the search phase. Therefore, each row represents a query hit against a target eggNOG sequence.
 * .annotations file
+:::: A file with the results from the annotation phase. Therefore, each row represents the annotation reported for a given query.
 * .orthologs file
+:::: A file with the list of orthologs found for each query. This file is created only if using the ''--report_orthologs'' option.
 * .hmm_hits file
+:::: A file with the results from the search phase, using ''hmm_mapper'' or ''emapper -m hmmer'', which reports query-HMM target pairs, including the e-value and score of the hit, the starting and ending positions of the hit, as well as the query covered by the alignment to the HMM hit.
 
 === Output fields ===
 
-==== HMMer hits file ====
+All files contain rows with tab-separated columns or fields.
+
 ==== Seed orthologs file ====
+* ''query''
+* ''target''
+:::: The ''target'' is what is also known, in eggnog-mapper, as 'seed ortholog'. It is the eggNOG sequence representing the best hit found for a given query during the search phase, and it will be used, during the annotation phase, to retrieve orthologs from which to transfer annotations.
+* ''e-value''
+* ''bit-score''
+:::: The ''e-value'' and ''bit-score'' fields are the values returned by the search tool being used (''diamond'' by default, see ''-m'' option).
+
 ==== Annotations file ====
 
 ====== Search hit fields ======
@@ -285,7 +297,21 @@ Note: ''best_og_*'' fields are not shown if ''--tax_scope narrowest'', since the
 
 ==== Orthologs file ====
 
+* query
+* comma-separated list of orthologs
 
+==== HMMer hits file ====
+
+* query
+* hit
+* evalue
+* sum_score
+* query length
+* HMM position "from"
+* HMM position "to"
+* Sequence position "from"
+* Sequence position "to"
+* query coverage
 
 == Setting up large annotation jobs ==
 
