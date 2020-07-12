@@ -18,9 +18,10 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === v2.0.3 (refactor branch) ===
 
+* New eggnog DB version 5.0.1 including PFAM annotations and PFAM HMMs.
 * Added expected eggNOG DB version, and warning if found version is different than expected one.
-* Added PFAM annotations from direct transfer from orthologs.
-* Added ''--pfam trasnfer'' option to ''emapper.py'' (see [[eggNOG-mapper-v2-*refactor*#Annotation Options|Annotation Options]]).
+* Added PFAM annotations, which are directly transferred from orthologs.
+* Added ''--pfam transfer'' option to ''emapper.py'' (see [[eggNOG-mapper-v2-*refactor*#Annotation Options|Annotation Options]]).
 
 === v2.0.2 (refactor branch) ===
 
