@@ -143,10 +143,10 @@ Also, check <code>download_eggnog_data.py --help</code> for other options.
 
 == Basic usage ==
 
-To start an annotation job, provide a FASTA file containing your query sequences (''-i''), specify a project name which will be used as a prefix for all the output files (''--output''), and run '''''emapper.py'''''
+To start an annotation job, provide a FASTA file containing your query sequences (<code>-i</code> option), specify a project name which will be used as a prefix for all the output files (<code>-o</code> option), and run '''''emapper.py'''''
 
 ```
-./emapper.py -i tests/fixtures/test_queries.fa --output test
+./emapper.py -i tests/fixtures/test_queries.fa -o test
 ```
 
 ----
@@ -155,21 +155,32 @@ To start an annotation job, provide a FASTA file containing your query sequences
 
 === General Options ===
 
-* ''--version''
+* <code>--version</code>
 :::: show version and exit.
-* ''--cpu NUM_CPU''
-:::: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). ''--cpu 0'' to run with all available CPUs.
+* <code>--list_taxa</code>
+:::: List available taxonomic names and IDs and exit.
+* <code>--cpu NUM_CPU</code>
+:::: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). <code>--cpu 0</code> to run with all available CPUs.
 
 === Input Data Options ===
 
-* ''-i FILE''
-:::: input FASTA file containing query sequences (proteins by default; see ''--translate''). Required unless ''-m no_search''
-* ''--translate''
-:::: assume input sequences are CDS instead of proteins.
-* ''--annotate_hits_table FILE''
-:::: annotate TSV formatted table with 4 fields: query, hit, evalue, score. Required if ''-m no_search''.
-* ''--data_dir DIR''
-:::: path to eggnog-mapper databases (''data/'' folder by default).
+* <code>-i FILE</code>
+:::: input FASTA file containing query sequences (proteins by default; see <code>--translate</code>). Required unless <code>-m no_search</code>
+* <code>--itype INPUT_TYPE</code>
+:::: The type of sequences included in the input file. The default is <code>--itype proteins</code>. Other options are <code>CDS</code>, <code>genome</code> and <code>metagenome</code>. Both <code>proteins</code> and <code>CDS</code> will be used as input for the search step, either with diamond, hmmer or MMseqs2. If <code>genome</code> is used, the input sequences are considered contigs, and gene prediction will be performed (see <code>--genepred</code> option). <code>metagenome</code> is the same as <code>genome</code>, except that Prodigal will be run in a different mode when <code>--genepred prodigal</code> is used.
+* <code>--translate</code>
+:::: assume input sequences are CDS instead of proteins. This is equivalent to <code>--itype CDS</code> and will likely be deprecated.
+* <code>--annotate_hits_table FILE</code>
+:::: annotate TSV formatted table with 4 fields: query, hit, evalue, score. Required if <code>-m no_search</code>.
+* <code>-c FILE</code>, <code>--cache FILE</code>
+:::: Annotations file with md5 checksums of sequences. Required if <code>-m cache</code>.
+* <code>--data_dir DIR</code>
+:::: path to eggnog-mapper databases (<code>data/</code> folder by default).
+
+=== Gene Prediction Options ===
+
+* <code>--genepred GENE_PRED_MODE</code>
+:::: When <code>--itype genome</code> or <code>--itype metagenome</code> is used, gene prediction is carried out. The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one if the memory requirements can be met. If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code or <code>--itype metagenome</code> is used.
 
 === Search Options ===
 
@@ -188,49 +199,115 @@ To start an annotation job, provide a FASTA file containing your query sequences
 | search sequences/hmm against sequences/hmm using HMMER
 | requires ''-i FILE''. ''Currently, it is only available for custom databases, and '''it does not provide annotations'''.'' see '''''hmm_mapper.py''''' documentation.
 |-
+| ''mmseqs''
+| search queries against eggNOG sequences using MMseqs2
+| requires ''-i FILE''
+|-
+| ''cache''
+| search queries a file of previous annotation file which includes md5 hashes of the annotated sequences.
+| requires ''-i FILE'' and ''-c FILE''
+|-
 | ''no_search''
 | skip search stage. Annotate an existing ''.seed_orthologs'' file.
-| requires ''--annotate_hits_table FILE''
+| requires ''--annotate_hits_table FILE'', unless <code>--no_annot</code> is used.
 |}
+
+==== Search filtering common options ====
+
+* ''--pident FLOAT''
+:::: report only alignments equal or above this percentage of identity threshold. Default 0.0. No effect if <code>-m hmmer</code>.
+* ''--evalue FLOAT''
+:::: report only alignments equal or above this e-value threshold. Default 0.001
+* ''--score FLOAT''
+:::: report only alignments equal or above this bit score threshold. Default 60
+* ''--query-cover FLOAT''
+:::: report only alignments equal or above this query coverage fraction threshold. Default 0.0
+* ''--subject-cover FLOAT''
+:::: report only alignments equal or above this target (eggNOG sequence) coverage fraction threshold. Default 0.0. No effect if <code>-m hmmer</code>.
 
 ==== Diamond search options ====
 
 * ''--dmnd_db FILE''
 :::: path to diamond-compatible database. Useful to specify a location different than ''data/'' or ''--data_dir''.
+* ''--sensmode DIAMOND_SENS_MODE''
+:::: either fast, mid-sensitive, sensitive, more-sensitive, very-sensitive or ultra-sensitive. Default is <code>fast</code>.
 * ''--matrix MATRIX_NAME''
 :::: which substitution matrix to be used by diamond, among BLOSUM62,BLOSUM90,BLOSUM80,BLOSUM50,BLOSUM45,PAM250,PAM70,PAM30.
-* ''--dmnd_evalue FLOAT''
-:::: report only diamond alignments equal or above this e-value threshold. Default 0.001
-* ''--dmnd_score FLOAT''
-:::: report only diamond alignments equal or above this bit score threshold. Default 60
-* ''--query-cover FLOAT''
-:::: report only diamond alignments equal or above this query coverage fraction threshold. Default 0.0
-* ''--subject-cover FLOAT''
-:::: report only diamond alignments equal or above this target (eggNOG sequence) coverage fraction threshold. Default 0.0
 * ''--gapopen INT''
 :::: gap open penalty used by diamond. Default is diamond default.
 * ''--gapextend INT''
 :::: gap extend  penalty used by diamond. Default is diamond default.
 
+==== MMseqs2 search options ====
+
+* ''--mmseqs_db FILE''
+:::: path to MMseqs2-compatible database. Useful to specify a location different than ''data/'' or ''--data_dir''.
+* <code>--start_sens FLOAT</code>
+:::: Starting sensitivity for MMseqs2 iterative searches. Default 3.
+* <code>--sens_steps INT</code>
+:::: Number of iterative searches with different sensitivities for MMseqs2. Default 3.
+* <code>--final_sens FLOAT</code>
+:::: Final sensitivity for MMseqs2 iterative searches. Default 7.
+* <code>--mmseqs_sub_mat MMSEQS_SUB_MAT</code>
+:::: Matrix to be used for --sub-mat option of MMseqs2. Default: the default one used by MMseqs2.
+
 ==== HMMer search options ====
 
-As hmmer search for eggNOG databases is deprecated, these options will be described in the '''''hmm_mapper.py''''' documentation below.
-However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py''''', and as such it is accepting the same options.
+* '-d EGGNOG_HMM_DB', '--database EGGNOG_HMM_DB'
+:::: specify the target database for sequence searches. Choose among: euk,bact,arch, or a database loaded in a server, db.hmm:host:port (see hmm_server.py)
+
+* '--servers_list FILE'
+:::: A FILE with a list of remote hmmpgmd servers. Each row in the file represents a server, in the format 'host:port'. If --servers_list is specified, host and port from -d option will be ignored.
+
+* '--qtype QUERY_TYPE'
+:::: hmm or seq. Type of input data (-i).
+
+* '--dbtype DB_TYPE'
+:::: hmmdb or seqdb. Type of data in DB (-db).
+
+* '--usemem'
+:::: Use this option to allocate the whole database (-d) in memory. If --dbtype hmm, the database must be a hmmpress-ed database. If --dbtype seqdb, the database must be a HMMER-format database created with esl-reformat. Database will be unloaded after execution.
+
+* '-p INT', '--port INT'
+:::: Port used to setup HMM server, when --usemem. Also used for --pfam_realign modes.
+
+* '--end_port PORT'
+:::: Last port to be used to setup HMM server, when --usemem. Also used for --pfam_realign modes.
+
+* '--num_servers INT'
+:::: When using --usemem, specify the number of servers to fire up. By default, only 1 server is used. Note that cpus specified with --cpu will be distributed among servers and workers. Also used for --pfam_realign modes. It is important to consider that for each server the HMM database will be loaded into memory, and therefore memory consumption will grow as --num_servers is increased.
+
+* '--num_workers INT'
+:::: When using --usemem, specify the number of workers per server to fire up. By default, cpus specified with --cpu will be distributed among servers and workers. Also used for --pfam_realign modes. In our tests --num_workers has not the expected impact on performance, and increasing --num_servers is required to an actual speed boost, although the memory requirements must be met. However, this could be different in other systems or if hmmpgmd use of workers is fixed somehow.
+
+* '--hmm_maxhits INT'
+:::: Max number of hits to report (0 to report all). Default=1.
+
+* '--report_no_hits'
+:::: Whether queries without hits should be included in the output table.
+
+* '--hmm_maxseqlen INT'
+:::: Ignore query sequences larger than `maxseqlen`. Default=5000"
+
+* '--Z FLOAT
+:::: Fixed database size used in phmmer/hmmscan allows comparing e-values among databases. Default=40,000,000
+
+* '--cut_ga'
+:::: Adds the --cut_ga to hmmer commands (useful for Pfam mappings, for example). See hmmer documentation.
+
+* '--clean_overlaps CLEAN_OVERLAPS_MODE'
+:::: Removes those hits which overlap, keeping only the one with best evalue. Default "none". Use the "all" and "clans" options when performing a hmmscan type search (i.e. domains are in the database). Use the "hmmsearch_all" and "hmmsearch_clans" options when using a hmmsearch type search (i.e. domains are the queries from -i file). The "clans" and "hmmsearch_clans" and options will only have effect for hits to/from Pfam.'
 
 === Annotation Options ===
 
 * ''--no_annot''
 :::: perform only the search stage and skip functional annotation, reporting only seed orthologs (''.seed_orthologs'' file).
-* ''--report_orthologs''
-:::: as a first step in functional annotation, eggnog-mapper identifies the orthologs of each query, using seed orthologs from the search stage as an anchoring or starting point. A list of these orthologs is not reported by default. Use this option get the list of orthologs found for each query ('.orthologs' file).
+* --dbmem
+:::: Store the whole eggnog sqlite DB into memory before retrieving the annotations. This requires ~40GB of RAM memory available, but can increase annotation speed considerably. Database will be unloaded after execution.
 * ''--seed_ortholog_evalue FLOAT''
 :::: min e-value expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=0.001
 * ''--seed_ortholog_score FLOAT''
 :::: min bit score expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=60
-
-* ''--list_taxa''
-:::: List taxa available for --tax_scope, --target_taxa, etc. and exit
-
 * ''--tax_scope auto|narrowest|LIST_OF_TAX_IDS''
 :::: fix the taxonomic scope used for annotation, for each query sequence, so only speciation events from a particular clade are used for functional transfer. More in detail, each seed ortholog belongs to a list of Orthologous Groups (OGs). eggnog-mapper uses one of these OGs to analyze speciation events and retrieve orthologs from which to transfer functional annotation. This can be done from a broader or a narrower OG. The ''--tax_scope'' option helps controlling how this choice is carried out. Default is ''auto''.
 ::::* ''auto''
@@ -252,16 +329,22 @@ However, you can still run '''''emapper.py''''' as if it was '''''hmm_mapper.py'
 :::: broadest taxa which will used to search for orthologs. By default ('all'), orthologs from all taxa, within a given taxonomic scope, are used. Note that this option interacts with the OG chosen due to the ''--tax_scope'' option. First, speciation events are identified among the Orthologous Groups based on ''--tax_scope''. Then, annotation will be transferred from the orthologs found within those speciation events: from all the orthologs if ''--target_taxa all'', or only from orthologs of a specific TAX_ID if ''--target_taxa TAX_ID''.
 * ''--excluded_taxa TAXID''
 :::: the opposite behaviour than --target_taxa. (for debugging and benchmark purposes). Default is none.
-* ''--go_evidence experimental|non-electronic''
-:::: defines what type of GO terms should be used for annotation. experimental = Use only terms inferred from experimental evidence. non-electronic (default) = Use only non-electronically curated terms
-* ''--pfam transfer|align|denovo''
+* ''--report_orthologs''
+:::: as a first step in functional annotation, eggnog-mapper identifies the orthologs of each query, using seed orthologs from the search stage as an anchoring or starting point. A list of these orthologs is not reported by default. Use this option get the list of orthologs found for each query ('.orthologs' file).
+* ''--go_evidence experimental|non-electronic|all''
+:::: defines what type of GO terms should be used for annotation. experimental = Use only terms inferred from experimental evidence. non-electronic (default) = Use only non-electronically curated terms. all = all GO terms will be retrieved.
+* --pfam_transfer best_og|narrowest_og|seed_ortholog
+:::: PFAM domains will be retrieved from either best OG, the narrowest OG or directly from the seed ortholog. It has no effect if <code>--pfam_realign denovo</code> is used.
+* --pfam_realign none|realign|denovo
 :::: Defines how PFAM annotation will be performed.
-::::* ''transfer''
+::::* ''none''
 :::::: A list of PFAMs, directly transferred from orthologs, will be reported.
-::::* ''align''
-:::::: Currently unavailable. PFAMs from orthologs will be realigned to the query, and a list of PFAMs and their positions on the query will be reported.
+::::* ''realign''
+:::::: PFAMs from orthologs will be realigned to the query, and a list of PFAMs and their positions on the query will be reported.
 ::::* ''denovo''
-:::::: Currently unavailable. Each query will be realigned to PFAM, and a list of PFAMs and their positions on the query will be reported.
+:::::: Each query will be realigned to PFAM, and a list of PFAMs and their positions on the query will be reported.
+* --md5
+:::: Adds a column with the md5 hash of the query sequences in the annotations output file. An annotations output file created this way can be used as cache file (<code>-c CACHE_FILE</code>) for the <code>-m cache</code> mode.
 
 === Output options ===
 
