@@ -2,7 +2,7 @@ __TOC__
 
 == Overview ==
 
-<code>eggNOG-mapper</code> (a.k.a. ''emapper.py'') is a tool for fast functional annotation of novel sequences. It uses precomputed orthologous groups (OGs) and phylogenies from the eggNOG database ([[http://eggnogdb.embl.de/]]) to transfer functional information from fine-grained orthologs only. 
+'''EggNOG-mapper''' (a.k.a. <code>emapper.py</code> or just ''emapper'') is a tool for fast functional annotation of novel sequences. It uses precomputed orthologous groups (OGs) and phylogenies from the eggNOG database ([[http://eggnogdb.embl.de/]]) to transfer functional information from fine-grained orthologs only. 
 
 Common uses of eggNOG-mapper include the annotation of novel genomes, transcriptomes or even metagenomic gene catalogs. 
 
@@ -110,20 +110,27 @@ git clone https://github.com/jhcepas/eggnog-mapper.git
 git checkout refactor
 ```
 
-=== Install requirements ===
+=== Setup ===
+
+Install python requirements:
 
 ```
 pip install -r requirements.txt
 ```
 
-=== Fetch databases ===
+Also, could be useful adding ''emapper'' scripts and binaries to the PATH. If for example your eggnog-mapper path was <code>/home/user/eggnog-mapper</code>:
 
-To donwnload necessary databases, run the following script: 
+```
+export PATH=/home/user/eggnog-mapper:/home/user/eggnog-mapper/bin:"$PATH"
+```
+
+Download eggNOG-mapper databases: 
+
 ```
 download_eggnog_data.py 
 ```
 
-This will download the eggNOG annotation database, as well as the Diamond database of sequences and the taxa database.
+This will download the eggNOG annotation database, the Diamond database of sequences and the taxa database.
 The <code>-P</code> flag is required to download the PFAM database.
 The <code>-M</code> flag is required to download the MMseqs2 database.
 The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
