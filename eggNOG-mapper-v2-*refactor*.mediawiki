@@ -1,22 +1,22 @@
 __TOC__
 
-== THIS PAGE IS UNDER CONSTRUCTION ==
-
 == Overview ==
 
-`eggnog-mapper` is a tool for fast functional annotation of novel sequences. It uses precomputed orthologous groups and phylogenies from the eggNOG database to transfer functional information from fine-grained orthologs only. 
+<code>eggNOG-mapper</code> (a.k.a. ''emapper.py'') is a tool for fast functional annotation of novel sequences. It uses precomputed orthologous groups (OGs) and phylogenies from the eggNOG database ([[http://eggnogdb.embl.de/]]) to transfer functional information from fine-grained orthologs only. 
 
 Common uses of eggNOG-mapper include the annotation of novel genomes, transcriptomes or even metagenomic gene catalogs. 
 
 The use of orthology predictions for functional annotation permits a higher precision than traditional homology searches (i.e. BLAST searches), as it avoids transferring annotations from close paralogs (duplicate genes with a higher chance of being involved in functional divergence). 
 
-Benchmarks comparing different eggNOG-mapper options against BLAST and InterProScan [are available here](https://github.com/jhcepas/emapper-benchmark/blob/master/benchmark_analysis.ipynb).  
+Benchmarks comparing different eggNOG-mapper options against BLAST and InterProScan are available at [[https://github.com/jhcepas/emapper-benchmark/blob/master/benchmark_analysis.ipynb]].  
 
 EggNOG-mapper is also available as a public online resource: http://eggnog-mapper.embl.de
 
 == What's new in eggNOG-mapper v2 ==
 
 === v2.0.4-rf1 (refactor branch) ===
+
+[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.0.4-rf1]]
 
 * Gene prediction step using Prodigal.
 * Search and annotation of ORFs using diamond blastx or MMseqs2. This can be used to annotate ORFs of contigs without using Prodigal.
@@ -30,8 +30,9 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 * ''--go_evidence all'' option to report all GO terms.
 * ''--dbmem'' option to pre-load the ''eggnog.db'' sqlite3 DB into memory.
 
-
 === v2.0.3-rf1 (refactor branch) ===
+
+[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.0.3-rf1]]
 
 * New eggnog DB version 5.0.1 including PFAM annotations and PFAM HMMs.
 * Added expected eggNOG DB version, and warning if found version is different than expected one.
@@ -64,31 +65,7 @@ Latest before refactor: [[https://github.com/eggnogdb/eggnog-mapper/releases/tag
 * Expanded database of precomputed orthology assignments, now based on eggNOG v5.0. This includes 5,090 representative genomes (4445 bacteria, 168 archaea and 477 eukaryota), as well as 2502 viral proteomes. 
 * HMMer search mode is deprecated. Read [[FAQ---Frequently-Asked-Questions#why-i-cannot-choose-hmmer-search-mode-in-version-20]]
 * Updated functional sources (e.g. KEGG, GeneOntology)
-* New columns in the output annotation file : 
-```
-1. query_name
-2. seed eggNOG ortholog
-3. seed ortholog evalue
-4. seed ortholog score
-5. Predicted taxonomic group
-6. Predicted protein name
-7. Gene Ontology terms 
-8. EC number
-9. KEGG_ko
-10. KEGG_Pathway
-11. KEGG_Module
-12. KEGG_Reaction
-13. KEGG_rclass
-14. BRITE
-15. KEGG_TC
-16. CAZy 
-17. BiGG Reaction
-18. tax_scope: eggNOG taxonomic level used for annotation
-19. eggNOG OGs 
-20. bestOG (deprecated, use smallest from eggnog OGs)
-21. COG Functional Category
-22. eggNOG free text description
-```
+* New output columns compared with eggNOG-mapper version 1 (see [[https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2]]).
 
 ----
 
@@ -98,27 +75,45 @@ Latest before refactor: [[https://github.com/eggnogdb/eggnog-mapper/releases/tag
 
 ==== Software Requirements ====
 
-* Python 3
-* wget
-* DIAMOND binaries available (otherwise using the ones packaged with eggNOG-mapper) 
-* BioPython (required only if using the `--translate` option)
+* Python 3.7
+* BioPython 1.76 (required only if using the <code>--translate</code> or <code>--itype CDS</code>option)
+* psutil 5.7.0 (required only if using the HMMER server mode)
+* wget linux command (required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>)
 
 ==== Storage Requirements ====
 
 * ~40GB for the eggNOG annotation database
-* ~10GB for sequence database
+* ~10GB for Diamond database of eggNOG sequences
+* ~300MB for taxa database
+Optional resources:
+* ~90GB for MMseqs2 database of eggNOG sequences (required if using <code>-m mmseqs</code>)
+* ~3GB for PFAM database (required if using <code>--pfam_realign</code> options for realignment of queries to PFAM domains)
+
+==== Other Requirements ====
+
+* Using <code>-m mmseqs</code> requires >200GB of RAM memory, and therefore it is only recommended for large datasets to be processed in systems with no less than 224-256GB of memory.
+* Using <code>--dbmem</code> loads the whole eggNOG annotation database during the annotation step, and therefore it is only recommended for systems with no less than 44-48GB of memory.
+* Using <code>--pfam_realign denovo</code> uses HMMER server mode when the number of queries is equal or greater than 100. Therefore the PFAM database is loaded into memory.
+* Using <code>--num_servers</code> for HMMER server mode (both for <code>-m hmmer</code>, <code>--pfam_realign denovo</code> or <code>hmm_server.py</code> loads the HMM database as many times as the parameter specified (e.g. <code>--pfam_realign denovo --num_servers 2</code> loads the PFAM database into memory twice.
 
 === Download ===
 
 * Download and decompress the latest version of eggnog-mapper from the next link (''note: the program does not require compilation nor installation'')
 
-: [[https://github.com/jhcepas/eggnog-mapper/releases]]
+: [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.0.4-rf1]]
 
 
-* or clone this git repository (master branch):
+* or clone this git repository (refactor branch):
 
 ```
 git clone https://github.com/jhcepas/eggnog-mapper.git
+git checkout refactor
+```
+
+=== Install requirements ===
+
+```
+pip install -r requirements.txt
 ```
 
 === Fetch databases ===
@@ -128,7 +123,11 @@ To donwnload necessary databases, run the following script:
 download_eggnog_data.py 
 ```
 
-This will fetch and decompress all precomputed eggNOG data into the data/ directory. 
+This will download the eggNOG annotation database, as well as the Diamond database of sequences and the taxa database.
+The <code>-P</code> flag is required to download the PFAM database.
+The <code>-M</code> flag is required to download the MMseqs2 database.
+The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
+Also, check <code>download_eggnog_data.py --help</code> for other options.
 
 ----
 
