@@ -16,21 +16,36 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 == What's new in eggNOG-mapper v2 ==
 
-=== v2.0.3 (refactor branch) ===
+=== v2.0.4-rf1 (refactor branch) ===
+
+* Gene prediction step using Prodigal.
+* Search and annotation of ORFs using diamond blastx or MMseqs2. This can be used to annotate ORFs of contigs without using Prodigal.
+* MMseqs2 support for the search step of eggNOG-mapper.
+* Parameters to allow users to control sensitivity of diamond/MMseqs2 searches.
+* Improved report of orthologs.
+* NCBITaxa support is now included in eggNOG-mapper without relying on ete3.
+* ''--md5'' option, which can be used to add the md5 hash of the query as a new column in the annotations output file.
+* ''-m cache'' mode and ''-c FILE'' options, to annotate using an annotations file with md5 hashes as cached results. A fasta file with unannotated sequences is output also, which can be used in a subsequent conventional emapper annotation run.
+* "Bottom-top" orthology search if no proper orthologs are retrieved from a priori chosen best OG.
+* ''--go_evidence all'' option to report all GO terms.
+* ''--dbmem'' option to pre-load the ''eggnog.db'' sqlite3 DB into memory.
+
+
+=== v2.0.3-rf1 (refactor branch) ===
 
 * New eggnog DB version 5.0.1 including PFAM annotations and PFAM HMMs.
 * Added expected eggNOG DB version, and warning if found version is different than expected one.
 * Added PFAM annotations, which are directly transferred from orthologs.
 * Added ''--pfam transfer'' option to ''emapper.py'' (see [[eggNOG-mapper-v2-*refactor*#Annotation Options|Annotation Options]]).
 
-=== v2.0.2 (refactor branch) ===
+=== v2.0.2-rf1 (refactor branch) ===
 
 [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.0.2-rf1]]
 
 * New ''--tax_scope'' modes (see [[eggNOG-mapper-v2-*refactor*#Annotation Options|Annotation Options]]).
 * Added eggNOG DB version to ''-v, --version'' options.
 
-=== v2.0.1 (refactor branch) ===
+=== v2.0.1-rf1 (refactor branch) ===
 
 [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.0.1-rf1]]
 
