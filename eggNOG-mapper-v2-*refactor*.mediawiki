@@ -85,16 +85,19 @@ Latest before refactor: [[https://github.com/eggnogdb/eggnog-mapper/releases/tag
 * ~40GB for the eggNOG annotation database
 * ~10GB for Diamond database of eggNOG sequences
 * ~300MB for taxa database
+
 Optional resources:
+
 * ~90GB for MMseqs2 database of eggNOG sequences (required if using <code>-m mmseqs</code>)
 * ~3GB for PFAM database (required if using <code>--pfam_realign</code> options for realignment of queries to PFAM domains)
+* The size of eggNOG HMM databases is highly variable (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
 
 ==== Other Requirements ====
 
 * Using <code>-m mmseqs</code> requires >200GB of RAM memory, and therefore it is only recommended for large datasets to be processed in systems with no less than 224-256GB of memory.
 * Using <code>--dbmem</code> loads the whole eggNOG annotation database during the annotation step, and therefore it is only recommended for systems with no less than 44-48GB of memory.
 * Using <code>--pfam_realign denovo</code> uses HMMER server mode when the number of queries is equal or greater than 100. Therefore the PFAM database is loaded into memory.
-* Using <code>--num_servers</code> for HMMER server mode (both for <code>-m hmmer</code>, <code>--pfam_realign denovo</code> or <code>hmm_server.py</code> loads the HMM database as many times as the parameter specified (e.g. <code>--pfam_realign denovo --num_servers 2</code> loads the PFAM database into memory twice.
+* Also note that using the <code>--num_servers</code> option when running HMMER in server mode (a.k.a. <code>hmmgpmd</code>, which can be used for <code>-m hmmer --usemem</code>, <code>--pfam_realign denovo</code> or <code>hmm_server.py</code>) loads the HMM database as many times as specified as argument (e.g. <code>--pfam_realign denovo --num_servers 2</code> loads the PFAM database into memory twice).
 
 === Download ===
 
