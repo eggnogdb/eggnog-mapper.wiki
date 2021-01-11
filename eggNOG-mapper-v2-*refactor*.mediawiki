@@ -197,7 +197,7 @@ To start an annotation job, provide a FASTA file containing your query sequences
 |-
 | ''hmmer''
 | search sequences/hmm against sequences/hmm using HMMER
-| requires ''-i FILE''. ''Currently, it is only available for custom databases, and '''it does not provide annotations'''.'' see '''''hmm_mapper.py''''' documentation.
+| requires ''-i FILE'' and ''-d DB_NAME''.
 |-
 | ''mmseqs''
 | search queries against eggNOG sequences using MMseqs2
