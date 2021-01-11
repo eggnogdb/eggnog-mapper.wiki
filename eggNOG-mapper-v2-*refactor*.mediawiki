@@ -253,8 +253,8 @@ To start an annotation job, provide a FASTA file containing your query sequences
 
 ==== HMMer search options ====
 
-* '-d EGGNOG_HMM_DB', '--database EGGNOG_HMM_DB'
-:::: specify the target database for sequence searches. Choose among: euk,bact,arch, or a database loaded in a server, db.hmm:host:port (see hmm_server.py)
+* '-d DB_NAME', '--database DB_NAME'
+:::: specify the target database for sequence searches. DB_NAME should be the name of a database downloaded using `download_eggnog_data.py -H -d taxID", or such a database loaded in a server (e.g. db.hmm:host:port; see hmm_server.py documentation)
 
 * '--servers_list FILE'
 :::: A FILE with a list of remote hmmpgmd servers. Each row in the file represents a server, in the format 'host:port'. If --servers_list is specified, host and port from -d option will be ignored.
@@ -367,14 +367,20 @@ To start an annotation job, provide a FASTA file containing your query sequences
 
 === Output files ===
 
-* Seed orthologs (''prefix''.seed_orthologs) file
+* Seed orthologs (''prefix''.emapper.seed_orthologs) file
 :::: A file with the results from the search phase. Therefore, each row represents a query hit against a target eggNOG sequence.
-* Annotations (''prefix''.annotations) file
+* Annotations (''prefix''.emapper.annotations) file
 :::: A file with the results from the annotation phase. Therefore, each row represents the annotation reported for a given query.
-* Orthologs (''prefix''.orthologs) file
+* Orthologs (''prefix''.emapper.orthologs) file
 :::: A file with the list of orthologs found for each query. This file is created only if using the ''--report_orthologs'' option.
-* HMM hits (''prefix''.hmm_hits) file
+* HMM hits (''prefix''.emapper.hmm_hits) file
 :::: A file with the results from the search phase, using ''hmm_mapper'' or ''emapper -m hmmer'', which reports query-HMM target pairs, including the e-value and score of the hit, the starting and ending positions of the hit, as well as the query covered by the alignment to the HMM hit.
+* Gene prediction files (''prefix''.emapper.genepred.fasta and ''prefix''.emapper.genepred.gff)
+:::: A FASTA file with the sequences of the predicted CDS, as well as a GFF (gff version 3) file with the position of CDS on the original input sequences. These files are only created if ''--itype genome'' or ''--itype metagenome''.
+* Sequences without annotation (''prefix''.emapper.no_annotations.fasta)
+:::: A FASTA file with the sequences of queries for which an existing annotation was not found using the ''-m cache'' mode. This file can be used as input of another eggNOG-mapper run without using the cache, trying to annotate the sequences.
+* PFAM hits (''prefix''.emapper.pfam)
+:::: A file with the positions of the PFAM domains identified. Only created if ''--pfam_realign realign'' or ''--pfam_realign denovo''.
 
 === Output fields ===
 
