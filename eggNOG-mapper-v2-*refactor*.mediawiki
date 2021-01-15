@@ -223,7 +223,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 * <code>--itype INPUT_TYPE</code>
 :::: The type of sequences included in the input file. The default is <code>--itype proteins</code>. Other options are <code>CDS</code>, <code>genome</code> and <code>metagenome</code>. Both <code>proteins</code> and <code>CDS</code> will be used as input for the search step, either with diamond, hmmer or MMseqs2. If <code>genome</code> is used, the input sequences are considered contigs, and gene prediction will be performed (see <code>--genepred</code> option). <code>metagenome</code> is the same as <code>genome</code>, except that Prodigal will be run in a different mode when <code>--genepred prodigal</code> is used.
 * <code>--translate</code>
-:::: assume input sequences are CDS instead of proteins. This is equivalent to <code>--itype CDS</code> and will likely be deprecated.
+:::: if --itype CDS and the --translate option is used, input sequences will be translated to proteins before search. If -m hmmer and --itype CDS, --translate is automatically activated. If -m diamond or -m mmseqs and --itype CDS but no --translate option is given, searches will be performed in "blastx" mode. Note that this is different than using --itype genome or --itype metagenome, in which case the hits are used to identify ORFs within the input sequences, whereas using --itype CDS without --translate will just annotate the best hit found for each input sequence.
 * <code>--annotate_hits_table FILE</code>
 :::: annotate TSV formatted table with 4 fields: query, hit, evalue, score. Required if <code>-m no_search</code>.
 * <code>-c FILE</code>, <code>--cache FILE</code>
