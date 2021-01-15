@@ -148,7 +148,59 @@ Also, check <code>download_eggnog_data.py --help</code> for other options.
 To start an annotation job, provide a FASTA file containing your query sequences (<code>-i</code> option), specify a project name which will be used as a prefix for all the output files (<code>-o</code> option), and run '''''emapper.py'''''
 
 ```
-./emapper.py -i tests/fixtures/test_queries.fa -o test
+emapper.py -i FASTA_FILE_PROTEINS -o test
+```
+
+----
+
+== A few recipes ==
+
+- Run search and annotation, using diamond in blastx mode
+```
+emapper.py -m diamond -i FASTA_FILE_NTS --itype CDS -o test
+```
+
+- Run search and annotation, using MMseqs after translating input CDS to proteins
+```
+emapper.py -m mmseqs -i FASTA_FILE_CDS --itype CDS --translate -o test
+```
+
+- Run search and annotation for assembled contigs, using diamond "blastx" hits for gene prediction
+```
+emapper.py -m diamond -i FASTA_FILE_NTS --itype metagenome -o test
+```
+
+- Run search and annotation for a genome, using MMseqs search on proteins predicted by Prodigal
+```
+emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal -o test
+```
+
+- 2-step run
+-- search step using diamond in "sensitive" mode
+-- annotation step loading the eggnog.db sqlite3 into memory (--dbmem; requires around 40GB free mem)
+```
+emapper.py -i FASTA_FILE_PROTS -m diamond --sensmode sensitive --no_annot -o test
+emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --dbmem -o test_annot_1
+```
+
+- Repeat the annotation step, using specific taxa as target and reporting the one-to-one orthologs found, reading the eggnog.db from disk (no --dbmem option)
+```
+emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --report_orthologs --target_orthologs one2one --target_taxa 72274,1123487 -o test_annot_2
+```
+
+- Use HMMER to search a database of bacterial proteins, using a scratch dir to write output on a different drive than the one used to read
+```
+emapper.py -m hmmer -i FASTA_FILE_PROTS -d bact -o test --scratch_dir /scratch/test
+```
+
+- Realign queries to the PFAM domains found on seed orthologs
+```
+emapper.py -i FASTA_FILE_PROTS -o test --pfam_transfer seed_ortholog --pfam_realign realign
+```
+
+- Realign queries to the whole PFAM database
+```
+emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 ```
 
 ----
