@@ -563,13 +563,22 @@ We usually annotate at a rate of 300-400 proteins per second using a 10 cpu core
 
 and _voilà_, you got your annotations.
 
+=== Even larger jobs in large memory computers ===
 
- 
+Use MMseqs for the search step (~200 GB mem required).
 
+```
+# generate all the commands that should be distributed in the cluster
+for f in *.chunk_*; do
+echo ./emapper.py -m mmseqs --no_annot --no_file_comments --cpu 16 -i $f -o $f; 
+done
+```
 
+Load the annotation database into memory for the annotation step (~44 GB mem required)
 
-
-
+```
+emapper.py --annotate_hits_table input.emapper.seed_orthologs --no_file_comments -o output_file --cpu 10 --dbmem
+```
 
 
 == Citation ==
