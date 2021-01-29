@@ -15,6 +15,8 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 == What's new in eggNOG-mapper v2 ==
 
 * if `--translate` option is used (along with `--itype CDS`), input sequences will be translated to proteins before searching with either diamond "blastp", mmseqs "blastp" or hmmer. If `--itype CDS` is used without `--translate`, it will raise error for hmmer, but it will run diamond or mmseqs in "blastx" modes.
+* Bug fix when running hmmer with only-numerical identifiers in input sequences
+* Other minor changes
 
 === v2.0.4-rf1 (refactor branch) ===
 
