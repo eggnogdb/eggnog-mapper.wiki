@@ -11,7 +11,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 # Documentation 
 
 - [[eggNOG-mapper v2.0.2 v2.0.5]]
-- [[eggNOG-mapper v2]]
+- [[eggNOG-mapper v2.0.0 v2.0.1]]
 - [[eggNOG-mapper v1]]
 - [[FAQ - Frequently Asked Questions]]
 
