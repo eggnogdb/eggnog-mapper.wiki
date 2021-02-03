@@ -12,14 +12,18 @@ Benchmarks comparing different eggNOG-mapper options against BLAST and InterProS
 
 # Documentation 
 
+### Current versions
+
 - [[eggNOG-mapper v2.0.2 v2.0.5]]
 - [[eggNOG-mapper Web]]
-- [[eggNOG-mapper v2.0.0 v2.0.1]]
-- [[eggNOG-mapper v1]]
 - [[FAQ - Frequently Asked Questions]]
 
+### Previous versions
+- [[eggNOG-mapper v2.0.0 v2.0.1]]
+- [[eggNOG-mapper v1]]
 
 # Citation
+
 ```
 [1] Fast genome-wide functional annotation through orthology assignment by
       eggNOG-mapper. Jaime Huerta-Cepas, Damian Szklarczyk, Lars Juhl Jensen,
