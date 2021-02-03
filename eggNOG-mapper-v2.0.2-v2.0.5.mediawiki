@@ -139,17 +139,21 @@ Also, if you want to store eggNOG-mapper databases in a specific directory, you 
 export EGGNOG_DATA_DIR=/home/user/eggnog-mapper-data
 ```
 
-Next step would be downloading the eggNOG-mapper databases: 
+Next step would be downloading the eggNOG-mapper databases, running the next script: 
 
 ```
 download_eggnog_data.py 
 ```
 
-This will download the eggNOG annotation database (along with the taxa databases), and the Diamond database of eggNOG proteins. If no <code>EGGNOG_DATA_DIR</code> variable was defined and no <code>--data_dir</code> option was given to <code>download_eggnog_data.py</code>, the latter will try to download the files to a `data` directory within your eggnog-mapper directory.
-The <code>-P</code> flag is required to download the PFAM database.
-The <code>-M</code> flag is required to download the MMseqs2 database.
-The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
-Also, check <code>download_eggnog_data.py --help</code> for other options.
+This will download the eggNOG annotation database (along with the taxa databases), and the Diamond database of eggNOG proteins. 
+
+If no <code>EGGNOG_DATA_DIR</code> variable was defined and no <code>--data_dir</code> option was given to <code>download_eggnog_data.py</code>, the latter will try to download the files to a `data` directory within your eggnog-mapper directory.
+
+Also, check <code>download_eggnog_data.py --help</code> for a detailed list of options. For example:
+* The <code>-P</code> flag is required to download the PFAM database.
+* The <code>-M</code> flag is required to download the MMseqs2 database.
+* The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
+
 
 === Optional tools ===
 
