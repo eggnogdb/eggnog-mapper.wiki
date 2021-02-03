@@ -14,13 +14,12 @@ Benchmarks comparing different eggNOG-mapper options against BLAST and InterProS
 
 ### Current versions
 
-- [[2.0.5|eggNOG-mapper v2.0.2 v2.0.5]]
-- [eggNOG-mapper v2.0.2 v2.0.5][2.0.5]
+- [[eggNOG-mapper (2.0.2 - 2.0.5)|eggNOG-mapper v2.0.2 v2.0.5]]
 - [[eggNOG-mapper Web]]
 - [[FAQ - Frequently Asked Questions]]
 
 ### Previous versions
-- [[eggNOG-mapper v2.0.0 v2.0.1]]
+- [[eggNOG-mapper (2.0.0 - 2.0.1)|eggNOG-mapper v2.0.0 v2.0.1]]
 - [[eggNOG-mapper v1]]
 
 # Citation
