@@ -267,8 +267,8 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 
 * <code>--genepred GENE_PRED_MODE</code>
 :::: When <code>--itype genome</code> or <code>--itype metagenome</code> is used, gene prediction is carried out. There are 2 gene prediction modes:
-** The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one if the memory requirements can be met. 
-** If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code> or <code>--itype metagenome</code> is used.
+:::: * The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one if the memory requirements can be met. 
+:::: * If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code> or <code>--itype metagenome</code> is used.
 
 === Search Options ===
 
