@@ -75,77 +75,81 @@ Latest before refactor: [[https://github.com/eggnogdb/eggnog-mapper/releases/tag
 
 ----
 
-== Installation ==
+== Requirements ==
 
-=== Requirements ===
-
-==== Software Requirements ====
+=== Software Requirements ===
 
 * Python 3.7 (or greater)
 * BioPython 1.76 (python package)
 * psutil 5.7.0 (python package, required only if using the HMMER server mode)
 * `wget` (linux command, required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>)
 
-==== Storage Requirements ====
+=== Storage Requirements ===
 
-* ~40 GB for the eggNOG annotation database
-* ~10 GB for Diamond database of eggNOG sequences
-* ~ 0.3 GB for taxa database
-
-Optional resources:
-
-* ~90GB for MMseqs2 database of eggNOG sequences (required if using <code>-m mmseqs</code>)
-* ~3GB for PFAM database (required if using <code>--pfam_realign</code> options for realignment of queries to PFAM domains)
+* ~40 GB for the eggNOG annotation database (+ ~0.3 GB for taxa database)
+* ~10 GB for Diamond database of eggNOG sequences (required if using <code>-m diamond</code>, which is the default search mode).
+* ~90 GB for MMseqs2 database of eggNOG sequences (required if using <code>-m mmseqs</code>).
+* ~3 GB for PFAM database (required if using <code>--pfam_realign</code> options for realignment of queries to PFAM domains).
 * The size of eggNOG HMM databases is highly variable (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
 
-==== Other Requirements ====
+=== Other Requirements ===
 
 * Using <code>-m mmseqs</code> requires no less than 224-256GB of RAM, and therefore it is only recommended for large datasets to be processed in large memory systems.
 * Using <code>--dbmem</code> loads the whole eggnog.db sqlite3 annotation database during the annotation step, and therefore requires no less than 44-48GB of memory.
 * Using <code>--pfam_realign denovo</code> uses HMMER server mode when the number of queries is equal or greater than 100. Therefore the whole PFAM database is loaded into memory.
 * Also, using the <code>--num_servers</code> option when running HMMER in server mode (a.k.a. <code>hmmgpmd</code>, which is used for <code>-m hmmer --usemem</code>, <code>--pfam_realign denovo</code> or <code>hmm_server.py</code>) loads the HMM database as many times as specified in the argument (e.g. <code>--pfam_realign denovo --num_servers 2</code> loads the PFAM database into memory twice).
 
-=== Download ===
+== Installation ==
 
-* Download and decompress the latest version of eggnog-mapper from the next link
+=== Pypi version ===
 
-: [[https://github.com/eggnogdb/eggnog-mapper/releases/latest]]
+`pip install eggnog-mapper`
 
+=== GitHub release ===
 
-* or clone this git repository (refactor branch):
+* Download the latest version of eggnog-mapper from the next link: [[https://github.com/eggnogdb/eggnog-mapper/releases/latest]]
+* Decompress the `.tar.gz` or `.zip` file
+* Enter the decompressed directory and install the dependencies, either with:
+** setuptools: `python setup.py install`
+** pip: `pip install -r requirements.txt`
+** conda: `conda install --file requirements.txt`
 
-```
-git clone https://github.com/jhcepas/eggnog-mapper.git
-git checkout refactor
-```
+=== Cloning a GitHub repository ===
+
+* Download (clone) the repository: `git clone https://github.com/jhcepas/eggnog-mapper.git`
+* Enter the repository directory and install the dependencies, either with:
+** setuptools: `python setup.py install`
+** pip: `pip install -r requirements.txt`
+** conda: `conda install --file requirements.txt`
+
 
 === Setup ===
 
-Install python requirements:
+If you want to be sure that eggNOG-mapper is using the bundled binaries for external tools (hmmer, diamond, mmseqs), it may help adding the ''emapper'' scripts and binaries to the PATH. If for example your eggnog-mapper path was <code>/home/user/eggnog-mapper</code>:
 
 ```
-pip install -r requirements.txt
+export PATH=/home/user/eggnog-mapper:/home/user/eggnog-mapper/eggnogmapper/bin:"$PATH"
 ```
 
-Also, could be useful adding ''emapper'' scripts and binaries to the PATH. If for example your eggnog-mapper path was <code>/home/user/eggnog-mapper</code>:
+Also, if you want to store eggNOG-mapper databases in a specific directory, you may wish to create an environment variable to avoid using `--data_dir` in all your commands. For example:
 
 ```
-export PATH=/home/user/eggnog-mapper:/home/user/eggnog-mapper/bin:"$PATH"
+export EGGNOG_DATA_DIR=/home/user/eggnog-mapper-data
 ```
 
-Download eggNOG-mapper databases: 
+Next step would be downloading the eggNOG-mapper databases: 
 
 ```
 download_eggnog_data.py 
 ```
 
-This will download the eggNOG annotation database, the Diamond database of sequences and the taxa database.
+This will download the eggNOG annotation database (along with the taxa databases), and the Diamond database of eggNOG proteins. If no `EGGNOG_DATA_DIR` variable was defined and no `--data_dir` option was given to `download_eggnog_data.py`, the latter will try to download the files to a `data` directory within your eggnog-mapper directory.
 The <code>-P</code> flag is required to download the PFAM database.
 The <code>-M</code> flag is required to download the MMseqs2 database.
 The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
 Also, check <code>download_eggnog_data.py --help</code> for other options.
 
-==== Optional tools ====
+=== Optional tools ===
 
 Depending on the workflow being used with eggNOG-mapper you will need different external tools. Nonetheless, all of them are actually included, bundled, along with eggNOG-mapper code. If you are running eggNOG-mapper fine, you may not need to install anything else.
 
