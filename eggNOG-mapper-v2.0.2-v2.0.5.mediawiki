@@ -88,7 +88,7 @@ Latest before refactor: [[https://github.com/eggnogdb/eggnog-mapper/releases/tag
 
 ==== Optional Requirements ====
 
-Depending on the workflow being used with eggNOG-mapper you will need different external tools. All of them are actually included, bundled along with eggNOG-mapper code. However, these are compiled binaries and could cause trouble in some systems, or not be the most optimized compilation. Therefore, you may wish to install some or all of these tools independently. If they are found in your system path before the ones bundled with eggNOG-mapper, the latter will use those. If those tools are not found in the path, eggNOG-mapper will try to use the bundled ones. The tools are:
+Depending on the workflow being used with eggNOG-mapper you will need different external tools. All of them are actually included, bundled, along with eggNOG-mapper code. However, these are compiled binaries and could cause trouble in some systems, or not be the most optimized compilation. Therefore, you may wish to install some or all of these tools independently. If they are found in your system path before the ones bundled with eggNOG-mapper, the latter will use those. If those tools are not found in the path, eggNOG-mapper will try to use the bundled ones. The tools are:
 
 * Prodigal: required if using <code>--itype genome</code> or <code>--itype metagenome</code> along with the option <code>--genepred prodigal</code>. Current bundled version is V2.6.3: February, 2016.
 * Diamond: required to run the search steps with <code>-m diamond</code>. Current bundled version is 2.0.4.
