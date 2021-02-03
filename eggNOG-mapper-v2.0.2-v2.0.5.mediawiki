@@ -509,7 +509,6 @@ All files contain rows with tab-separated columns or fields.
 :::: COG category corresponding to ''best_og_name''
 * best_og_desc
 :::: Description corresponding to ''best_og_name''
-Note: ''best_og_*'' fields are not shown if ''--tax_scope narrowest'', since they would be redundant with ''narr_og_*'' fields.
 
 ====== Transferred annotations fields ======
 
@@ -557,6 +556,8 @@ If gene prediction is performed using search hits (diamond or mmseqs "blastx" hi
 Just a FASTA file with the same identifiers as the original sequences.
 
 ==== PFAM hits ====
+
+TODO
 
 == Setting up large annotation jobs ==
 
