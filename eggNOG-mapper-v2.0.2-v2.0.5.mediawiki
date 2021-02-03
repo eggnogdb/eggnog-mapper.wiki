@@ -81,16 +81,25 @@ Latest before refactor: [[https://github.com/eggnogdb/eggnog-mapper/releases/tag
 
 ==== Software Requirements ====
 
-* Python 3.7
-* BioPython 1.76 (required only if using the <code>--translate</code> or <code>--itype CDS</code>option)
-* psutil 5.7.0 (required only if using the HMMER server mode)
-* wget linux command (required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>)
+* Python 3.7 (or greater)
+* BioPython 1.76 (python package)
+* psutil 5.7.0 (python package, required only if using the HMMER server mode)
+* `wget` (linux command, required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>)
+
+==== Optional Requirements ====
+
+Depending on the workflow being used with eggNOG-mapper you will need different external tools. All of them are actually included, bundled along with eggNOG-mapper code. However, these are compiled binaries and could cause trouble in some systems, or not be the most optimized compilation. Therefore, you may wish to install some or all of these tools independently. If they are found in your system path before the ones bundled with eggNOG-mapper, the latter will use those. If those tools are not found in the path, eggNOG-mapper will try to use the bundled ones. The tools are:
+
+* Prodigal: required if using <code>--itype genome</code> or <code>--itype metagenome</code> along with the option <code>--genepred prodigal</code>. Current bundled version is V2.6.3: February, 2016.
+* Diamond: required to run the search steps with <code>-m diamond</code>. Current bundled version is 2.0.4.
+* MMseqs2: required to run the search steps with <code>-m mmseqs</code>. Current bundled version is 113e3212c137d026e297c7540e1fcd039f6812b1.
+* HMMER: required to run the search steps with <code>-m hmmer</code>, to run the HMMER based scripts (<code>hmm_mapper.py</code>, <code>hmm_server.py</code>, <code>hmm_worker.py</code>), and to perform realignments to PFAM with <code>--pfam_realign realign</code> or <code>--pfam_realign denovo</code>. Current bundled version is HMMER 3.1b2 (February 2015).
 
 ==== Storage Requirements ====
 
-* ~40GB for the eggNOG annotation database
-* ~10GB for Diamond database of eggNOG sequences
-* ~300MB for taxa database
+* ~40 GB for the eggNOG annotation database
+* ~10 GB for Diamond database of eggNOG sequences
+* ~ 0.3 GB for taxa database
 
 Optional resources:
 
