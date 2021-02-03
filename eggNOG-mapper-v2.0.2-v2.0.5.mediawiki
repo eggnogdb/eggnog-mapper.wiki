@@ -215,7 +215,7 @@ emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --dbmem
 emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --report_orthologs --target_orthologs one2one --target_taxa 72274,1123487 -o test_annot_2
 ```
 
-- Use HMMER to search a database of bacterial proteins, using a scratch dir to write output on a different drive than the one used to read
+- Use HMMER to search a database of bacterial proteins, using a scratch dir to write output on a different drive than the one used to read. Once emapper.py finishes, output files in the scratch dir will be moved to the actual output dir, and the scratch dir will be removed.
 ```
 emapper.py -m hmmer -i FASTA_FILE_PROTS -d bact -o test --scratch_dir /scratch/test
 ```
@@ -248,20 +248,27 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 * <code>-i FILE</code>
 :::: input FASTA file containing query sequences (proteins by default; see <code>--translate</code>). Required unless <code>-m no_search</code>
 * <code>--itype INPUT_TYPE</code>
-:::: The type of sequences included in the input file. The default is <code>--itype proteins</code>. Other options are <code>CDS</code>, <code>genome</code> and <code>metagenome</code>. Both <code>proteins</code> and <code>CDS</code> will be used as input for the search step, either with diamond, hmmer or MMseqs2. If <code>genome</code> is used, the input sequences are considered contigs, and gene prediction will be performed (see <code>--genepred</code> option). <code>metagenome</code> is the same as <code>genome</code>, except that Prodigal will be run in a different mode when <code>--genepred prodigal</code> is used.
+:::: The type of sequences included in the input file. The options are:
+** <code>--itype proteins</code>, which is the default. 
+** <code>--itype CDS</code>
+** <code>--itype genome</code>
+** <code>--itype metagenome</code>
+:::: For <code>--itype proteins</code> the input file is used directly as input for the search step. With <code>--itype CDS</code>, the input file will be used directly as input for diamond and MMseqs2, unless the <code>--translate</code> is used (see below); for hmmer the input CDS are first translated to proteins. If <code>--itype genome</code> is used, the input sequences are considered contigs, and gene prediction will be performed (see <code>--genepred</code> option). <code>--itype metagenome</code> is the same as <code>--itype genome</code>, except that Prodigal will be run in a different mode when <code>--genepred prodigal</code> is used.
 * <code>--translate</code>
-:::: if --itype CDS and the --translate option is used, input sequences will be translated to proteins before search. If -m hmmer and --itype CDS, --translate is automatically activated. If -m diamond or -m mmseqs and --itype CDS but no --translate option is given, searches will be performed in "blastx" mode. Note that this is different than using --itype genome or --itype metagenome, in which case the hits are used to identify ORFs within the input sequences, whereas using --itype CDS without --translate will just annotate the best hit found for each input sequence.
+:::: if <code>--itype CDS</code> and the <code>--translate</code> option is used, input sequences will be translated to proteins before search. If <code>-m hmmer</code> and <code>--itype CDS</code>, input sequences will be translated to proteins, as if <code>--translate</code> was automatically activated. If <code>-m diamond</code> or <code>-m mmseqs</code> and <code>--itype</code> CDS but no <code>--translate</code> option is given, searches will be performed in "blastx" mode. Note that this is different than using <code>--itype genome</code> or <code>--itype metagenome</code>, in which case the hits are used to identify one or more ORFs within the input sequences, whereas using <code>--itype CDS</code> without <code>--translate</code> will just annotate the best hit found for each input sequence.
 * <code>--annotate_hits_table FILE</code>
 :::: annotate TSV formatted table with 4 fields: query, hit, evalue, score. Required if <code>-m no_search</code>.
 * <code>-c FILE</code>, <code>--cache FILE</code>
 :::: Annotations file with md5 checksums of sequences. Required if <code>-m cache</code>.
 * <code>--data_dir DIR</code>
-:::: path to eggnog-mapper databases (<code>data/</code> folder by default).
+:::: path to eggnog-mapper databases (<code>data/</code> folder or the one specified by the <code>EGGNOG_DATA_DIR</code> environment variable, by default).
 
 === Gene Prediction Options ===
 
 * <code>--genepred GENE_PRED_MODE</code>
-:::: When <code>--itype genome</code> or <code>--itype metagenome</code> is used, gene prediction is carried out. The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one if the memory requirements can be met. If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code or <code>--itype metagenome</code> is used.
+:::: When <code>--itype genome</code> or <code>--itype metagenome</code> is used, gene prediction is carried out. There are 2 gene prediction modes:
+** The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one if the memory requirements can be met. 
+** If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code> or <code>--itype metagenome</code> is used.
 
 === Search Options ===
 
