@@ -8,7 +8,7 @@ The use of orthology predictions for functional annotation permits a higher prec
 
 Benchmarks comparing different eggNOG-mapper options against BLAST and InterProScan [are available here](https://github.com/jhcepas/emapper-benchmark/blob/master/benchmark_analysis.ipynb).  
 
-Eggnog-mapper is also available as a public online web resource: http://eggnog-mapper.embl.de
+EggNOG-mapper is also available as a public online web resource: http://eggnog-mapper.embl.de
 
 # Documentation 
 
