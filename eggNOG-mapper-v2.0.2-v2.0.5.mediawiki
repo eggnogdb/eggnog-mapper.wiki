@@ -157,7 +157,7 @@ If no <code>EGGNOG_DATA_DIR</code> variable was defined and no <code>--data_dir<
 
 Also, check <code>download_eggnog_data.py --help</code> for a detailed list of options. For example:
 * The <code>-P</code> flag is required to download the PFAM database.
-* The <code>-M</code> flag is required to download the MMseqs2 database.
+* The <code>-M</code> flag is required to download the MMseqs2 database. Note that no MMseqs2 index is included, and because of this we recommend creating the index if using huge input datasets. To do it you could use the <code>mmseqs createindex "$EGGNOG_DATA_DIR"/mmseqs tmp</code> (see https://mmseqs.com/latest/userguide.pdf for more details).
 * The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
 
 
