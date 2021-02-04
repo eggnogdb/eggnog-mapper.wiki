@@ -100,11 +100,12 @@ Added <code>create_dbs.py</code> script, to create diamond/mmseqs eggnog5 databa
 * ~10 GB for Diamond database of eggNOG sequences (required if using <code>-m diamond</code>, which is the default search mode).
 * ~90 GB for MMseqs2 database of eggNOG sequences (required if using <code>-m mmseqs</code>).
 * ~3 GB for PFAM database (required if using <code>--pfam_realign</code> options for realignment of queries to PFAM domains).
-* The size of eggNOG HMM databases is highly variable (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
+* The size of eggNOG diamond/mmseqs databases create with <code>create_dbs.py</code> is highly variable, depending on the size of the chosen taxonomic groups.
+* The size of eggNOG HMM databases is highly variable (check list of HMMER databases at [[http://eggnog5.embl.de/#/app/downloads]]).
 
 === Other Requirements ===
 
-* Using <code>-m mmseqs</code> requires no less than 224-256GB of RAM, and therefore it is only recommended for large datasets to be processed in large memory systems.
+* Using <code>-m mmseqs</code> requires no less than 224-256GB of RAM for the default DB, and therefore it is only recommended for large datasets to be processed in large memory systems. Databases created with <code>create_dbs.py</code> will require less RAM, which will depend on the size of the chosen taxonomic groups.
 * Using <code>--dbmem</code> loads the whole eggnog.db sqlite3 annotation database during the annotation step, and therefore requires no less than 44-48GB of memory.
 * Using <code>--pfam_realign denovo</code> uses HMMER server mode when the number of queries is equal or greater than 100. Therefore the whole PFAM database is loaded into memory.
 * Also, using the <code>--num_servers</code> option when running HMMER in server mode (a.k.a. <code>hmmgpmd</code>, which is used for <code>-m hmmer --usemem</code>, <code>--pfam_realign denovo</code> or <code>hmm_server.py</code>) loads the HMM database as many times as specified in the argument (e.g. <code>--pfam_realign denovo --num_servers 2</code> loads the PFAM database into memory twice).
@@ -163,6 +164,14 @@ Also, check <code>download_eggnog_data.py --help</code> for a detailed list of o
 * The <code>-P</code> flag is required to download the PFAM database.
 * The <code>-M</code> flag is required to download the MMseqs2 database. Note that no MMseqs2 index is included, and because of this we recommend creating the index if using huge input datasets. To do it you could use the <code>mmseqs createindex "$EGGNOG_DATA_DIR"/mmseqs tmp</code> (see https://mmseqs.com/latest/userguide.pdf for more details).
 * The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
+
+Note that, since eggnog-mapper version 2.0.6, you could also skip downloading the default diamond or mmseqs databases, and create them for specific taxa using <code>create_dbs.py</code>. For example, to create a diamond database for Bacteria only:
+
+```
+create_dbs.py -m diamond --dbname bacteria --taxa Bacteria
+```
+
+This will create a <code>bacteria.dmnd</code> diamond database to the default data directory or the one specified in <code>EGGNOG_DATA_DIR</code> environment variable. Such database can be used with <code>emapper.py --dmnd_db bacteria.dmnd</code>. The first time <code>create_dbs.py</code> is used it will take time to download the eggnog5 proteins and create the diamond or mmseqs database. Next calls to <code>create_dbs.py</code> to the same data directory will not need to download the eggnog5 proteins again. For further info, check <code>create_dbs.py --help</code>.
 
 
 === Optional tools ===
