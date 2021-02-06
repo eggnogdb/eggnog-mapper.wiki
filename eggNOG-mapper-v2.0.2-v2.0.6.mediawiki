@@ -16,9 +16,9 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === development branches ===
 
-* Added --training_genome and --training_file options, to run Prodigal training mode.
-* Added --trans_table (Prodigal's -g) option.
-* Added --block_size (Diamond's -b/--block-size) and --index_chunks (Diamond's -c/--index-chunks) options.
+* Added --training_genome and --training_file options, to run Prodigal training mode. (''master branch'')
+* Added --trans_table (Prodigal's -g) option. (''master branch'')
+* Added --block_size (Diamond's -b/--block-size) and --index_chunks (Diamond's -c/--index-chunks) options. (''master branch'')
 
 === v2.0.6 ===
 
