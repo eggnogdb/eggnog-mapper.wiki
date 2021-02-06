@@ -14,6 +14,12 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 == What's new in eggNOG-mapper v2 ==
 
+=== development branches ===
+
+* Added --training_genome and --training_file options, to run Prodigal training mode.
+* Added --trans_table (Prodigal's -g) option.
+* Added --block_size (Diamond's -b/--block-size) and --index_chunks (Diamond's -c/--index-chunks) options.
+
 === v2.0.6 ===
 
 Added <code>create_dbs.py</code> script, to create diamond/mmseqs eggnog5 databases from a user-specified list of taxa.
