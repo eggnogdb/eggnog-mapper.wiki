@@ -227,6 +227,12 @@ emapper.py -m diamond -i FASTA_FILE_NTS --itype metagenome -o test
 emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal -o test
 ```
 
+- Run gene prediction using a genome to train Prodigal (available in ''master branch'')
+```
+emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal --training_genome FASTA_FILE --training_file OUT_TRAIN_FILE -o test
+```
+
+
 - 2-step run
 -- search step using diamond in "sensitive" mode
 -- annotation step loading the eggnog.db sqlite3 into memory (--dbmem; requires around 40GB free mem)
@@ -294,6 +300,12 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 :::: When <code>--itype genome</code> or <code>--itype metagenome</code> is used, gene prediction is carried out. There are 2 gene prediction modes:
 ** The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one if the memory requirements can be met. 
 ** If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code> or <code>--itype metagenome</code> is used.
+* <code>--trans_table TRANS_TABLE_CODE</code> (available in ''master branch'')
+:::: Option to change the translation table used by Prodigal. It corresponds to Prodigal's option <code>-g/--trans_table</code>. It has effect only if <code>--genepred prodigal --itype genome</code>. Valid values are integers from 1 to 25, corresponding to genetics codes at https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi
+* <code>--training_genome FASTA_FILE</code> (available in ''master branch'')
+:::: FASTA file of the genome to be used for Prodigal's training mode. Requires <code>--itype genome --genepred prodigal</code> and also requires <code>--training_file FILE</code>. Note training will be run only if the training file does NOT exist. If the training file already exists, the latter will be used directly for gene prediction, and training will be skipped.
+* <code>--training_file FILE</code> (available in ''master branch'')
+:::: Training file to be created and/or used by Prodigal. If the training file does not exist, the training genome (<code>--training_genome</code> option) will be used to create a training file, and then immediately perform gene prediction from such training file. If the training file already exists, the training is skipped, the <code>--training_genome</code> option is ignored, and gene prediction is performed using the existing training file.
 
 === Search Options ===
 
@@ -350,6 +362,10 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 :::: gap open penalty used by diamond. Default is diamond default.
 * ''--gapextend INT''
 :::: gap extend  penalty used by diamond. Default is diamond default.
+* ''--block_size FLOAT'' (available at ''master branch'')
+:::: Diamond's -b/--block-size option. Default is Diamond's default.
+* ''--index_chunks INT'' (available at ''master branch'')
+:::: Diamond's -c/--index-chunks option. Default is Diamond's default.
 
 ==== MMseqs2 search options ====
 
@@ -625,7 +641,7 @@ and _voilà_, you got your annotations.
 
 === Even larger jobs in large memory computers ===
 
-Use MMseqs for the search step (~200 GB mem required).
+Use MMseqs for the search step (~200 GB mem required if using the whole eggnog5 DB).
 
 ```
 # generate all the commands that should be distributed in the cluster
@@ -639,6 +655,8 @@ Load the annotation database into memory for the annotation step (~44 GB mem req
 ```
 emapper.py --annotate_hits_table input.emapper.seed_orthologs --no_file_comments -o output_file --cpu 10 --dbmem
 ```
+
+Also when running Diamond for the search step (<code>-m diamond</code>) it can benefit from using large memory computers, by tuning the <code>--block_size</code> and the <code>--index_chunks</code> options. Also <code>--index_chunks</code> could be required by diamond when running in computers with over 64GB RAM. (These options are available in the ''master branch'').
 
 
 == Citation ==
