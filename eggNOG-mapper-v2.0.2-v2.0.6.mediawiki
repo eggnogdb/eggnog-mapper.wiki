@@ -355,7 +355,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 * ''--dmnd_db FILE''
 :::: path to diamond-compatible database. Useful to specify a location different than ''data/'' or ''--data_dir''.
 * ''--sensmode DIAMOND_SENS_MODE''
-:::: either fast, mid-sensitive, sensitive, more-sensitive, very-sensitive or ultra-sensitive. Default is <code>fast</code>.
+:::: either fast, mid-sensitive, sensitive, more-sensitive, very-sensitive or ultra-sensitive. Default is <code>sensitive</code> (to be sure, check the default for your version in <code>emapper.py --help</code>).
 * ''--matrix MATRIX_NAME''
 :::: which substitution matrix to be used by diamond, among BLOSUM62,BLOSUM90,BLOSUM80,BLOSUM50,BLOSUM45,PAM250,PAM70,PAM30.
 * ''--gapopen INT''
