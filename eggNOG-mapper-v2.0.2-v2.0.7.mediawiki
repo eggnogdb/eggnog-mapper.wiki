@@ -234,7 +234,7 @@ emapper.py -m diamond -i FASTA_FILE_NTS --itype metagenome -o test
 emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal -o test
 ```
 
-- Run gene prediction using a genome to train Prodigal (available in ''master branch'')
+- Run gene prediction using a genome to train Prodigal (since version ''2.0.7'')
 ```
 emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal --training_genome FASTA_FILE --training_file OUT_TRAIN_FILE -o test
 ```
@@ -307,11 +307,11 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 :::: When <code>--itype genome</code> or <code>--itype metagenome</code> is used, gene prediction is carried out. There are 2 gene prediction modes:
 ** The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one if the memory requirements can be met. 
 ** If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code> or <code>--itype metagenome</code> is used.
-* <code>--trans_table TRANS_TABLE_CODE</code> (available in ''master branch'')
-:::: Option to change the translation table used by Prodigal. It corresponds to Prodigal's option <code>-g/--trans_table</code>. It has effect only if <code>--genepred prodigal --itype genome</code>. Valid values are integers from 1 to 25, corresponding to genetics codes at https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi
-* <code>--training_genome FASTA_FILE</code> (available in ''master branch'')
+* <code>--trans_table TRANS_TABLE_CODE</code> (since version ''2.0.7'')
+:::: Option to change the translation table used for gene prediction. It corresponds with Diamond's <code>--query-gencode</code>, MMseqs2's <code>--translation-table</code> and Prodigal's <code>-g/--trans-table</code>). Usually the value is an integer corresponding to a specific translation table (e.g. https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi). Check each program's documentation for more info. 
+* <code>--training_genome FASTA_FILE</code> (since version ''2.0.7'')
 :::: FASTA file of the genome to be used for Prodigal's training mode. Requires <code>--itype genome --genepred prodigal</code> and also requires <code>--training_file FILE</code>. Note training will be run only if the training file does NOT exist. If the training file already exists, the latter will be used directly for gene prediction, and training will be skipped.
-* <code>--training_file FILE</code> (available in ''master branch'')
+* <code>--training_file FILE</code> (since version ''2.0.7'')
 :::: Training file to be created and/or used by Prodigal. If the training file does not exist, the training genome (<code>--training_genome</code> option) will be used to create a training file, and then immediately perform gene prediction from such training file. If the training file already exists, the training is skipped, the <code>--training_genome</code> option is ignored, and gene prediction is performed using the existing training file.
 
 === Search Options ===
@@ -347,15 +347,15 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 ==== Search filtering common options ====
 
 * ''--pident FLOAT''
-:::: report only alignments equal or above this percentage of identity threshold. Default 0.0. No effect if <code>-m hmmer</code>.
+:::: report only alignments equal or above this percentage of identity threshold. Default None (since version ''2.0.7''). No effect if <code>-m hmmer</code>.
 * ''--evalue FLOAT''
 :::: report only alignments equal or above this e-value threshold. Default 0.001
 * ''--score FLOAT''
-:::: report only alignments equal or above this bit score threshold. Default 60
+:::: report only alignments equal or above this bit score threshold. Default None (since version ''2.0.7'').
 * ''--query-cover FLOAT''
-:::: report only alignments equal or above this query coverage fraction threshold. Default 0.0
+:::: report only alignments equal or above this query coverage fraction threshold. Default None (since version ''2.0.7'').
 * ''--subject-cover FLOAT''
-:::: report only alignments equal or above this target (eggNOG sequence) coverage fraction threshold. Default 0.0. No effect if <code>-m hmmer</code>.
+:::: report only alignments equal or above this target (eggNOG sequence) coverage fraction threshold. Default None (since version ''2.0.7''). No effect if <code>-m hmmer</code>.
 
 ==== Diamond search options ====
 
@@ -369,10 +369,12 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 :::: gap open penalty used by diamond. Default is diamond default.
 * ''--gapextend INT''
 :::: gap extend  penalty used by diamond. Default is diamond default.
-* ''--block_size FLOAT'' (available at ''master branch'')
+* ''--block_size FLOAT'' (since version ''2.0.7'')
 :::: Diamond's -b/--block-size option. Default is Diamond's default.
-* ''--index_chunks INT'' (available at ''master branch'')
+* ''--index_chunks INT'' (since version ''2.0.7'')
 :::: Diamond's -c/--index-chunks option. Default is Diamond's default.
+* ''--outfmt_short'' (since version ''2.0.7'')
+:::: Diamond will produce only the query, subject, evalue and score fields in its output, and seed_orthologs file will have only those fields also. This option could be useful to obtain better performance when no thresholds for pident, and query and subject coverages are used (see Diamond docs about traceback).
 
 ==== MMseqs2 search options ====
 
@@ -531,6 +533,22 @@ All files contain rows with tab-separated columns or fields.
 * ''e-value''
 * ''bit-score''
 :::: The ''e-value'' and ''bit-score'' fields are the values returned by the search tool being used (''diamond'' by default, see ''-m'' option).
+* ''pident''
+:::: Percentage of identity between the query and the subject (since version ''2.0.7'').
+* ''qstart''
+:::: First position of query in the alignment (since version ''2.0.7'').
+* ''qend''
+:::: End position of query in the alignment (since version ''2.0.7'').
+* ''sstart''
+:::: Start position of subject (a.k.a. target) in the alignment (since version ''2.0.7'').
+* ''send''
+:::: End position of subject (a.k.a. target) in the alignment (since version ''2.0.7'').
+* ''qcov''
+:::: Percentage of the query length which is part of the alignment (since version ''2.0.7'').
+* ''scov''
+:::: Percentage of the subject (a.k.a. target) length which is part of the alignment (since version ''2.0.7'').
+
+Since version 2.0.7, the <code>--outfmt_short</code> option can be used to output only the first 4 fields of the seed orthologs file, when running searches with Diamond (see <code>--outfmt_short</code> option above).
 
 ==== Annotations file ====
 
@@ -597,7 +615,7 @@ If gene prediction is performed using search hits (diamond or mmseqs "blastx" hi
 
 ==== GFF of predicted CDS ====
 
-If gene prediction is performed using search hits (diamond or mmseqs "blastx" hits), the source field (2nd column) show "eggNOG-mapper" and the attributes field (9th column) show results of the "blastx" search (e.g. ID=0_0;score=1597.8;evalue=0.0;eggnog5_target=316407.85674276;sstart=1;send=820;searcher=diamond). If gene prediction is performed using prodigal, this output file is the one generated by Prodigal (check Prodigal documentation for output formats).
+If gene prediction is performed using search hits (diamond or mmseqs "blastx" hits), the source field (2nd column) show "eggNOG-mapper" and the attributes field (9th column) show results of the "blastx" search (e.g. ID=0_0;score=1597.8;evalue=0.0;eggnog5_target=316407.85674276;sstart=1;send=820;searcher=diamond). Also ''target_coverage'' is included since version 2.0.7. If gene prediction is performed using prodigal, this output file is the one generated by Prodigal (check Prodigal documentation for output formats).
 
 ==== Sequences without annotation ====
 
@@ -663,7 +681,7 @@ Load the annotation database into memory for the annotation step (~44 GB mem req
 emapper.py --annotate_hits_table input.emapper.seed_orthologs --no_file_comments -o output_file --cpu 10 --dbmem
 ```
 
-Also when running Diamond for the search step (<code>-m diamond</code>) it can benefit from using large memory computers, by tuning the <code>--block_size</code> and the <code>--index_chunks</code> options. Also <code>--index_chunks</code> could be required by diamond when running in computers with over 64GB RAM. (These options are available in the ''master branch'').
+Also when running Diamond for the search step (<code>-m diamond</code>) it can benefit from using large memory computers, by tuning the <code>--block_size</code> and the <code>--index_chunks</code> options. Also <code>--index_chunks</code> could be required by diamond when running in computers with over 64GB RAM. (These options are available since version ''2.0.7'').
 
 
 == Citation ==
