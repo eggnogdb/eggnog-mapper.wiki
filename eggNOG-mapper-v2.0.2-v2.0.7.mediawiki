@@ -18,14 +18,14 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === v2.0.7 ===
 
-- Added <code>--trans_table</code> (Diamond's <code>--query-gencode</code>, MMseqs2's <code>--translation-table</code>, Prodigal's <code>-g/--trans-table</code>) option, to specify a translation table for gene prediction and blastx searches.
-- Added <code>--training_genome</code> and <code>--training_file</code> options, to run Prodigal training mode.
-- Default search thresholds (pident, score, query and subject coverage) are set to None.
-- Both Diamond and MMseqs2 seed_orthologs file includes now percentage identity (pident), position of hits (qstart, qend, sstart, send) and query coverage (qcov) and subject coverage (scov).
-- Added <code>--outfmt_short</code> option for Diamond, to run it producing only query, subject, evalue and score as output. This option could be useful to obtain better performance when no thresholds for pident, and query and subject coverages are used (see Diamond docs about traceback). Of course, seed_orthologs file will contain only those 4 fields.
-- Added subject coverage (target_coverage) to gff output from blastx based gene predictions.
-- Added <code>--block_size</code> (Diamond's <code>-b/--block-size</code>) and <code>--index_chunks</code> (Diamond's <code>-c/--index-chunks</code>) options.
-- Bug fixes.
+* Added <code>--trans_table</code> (Diamond's <code>--query-gencode</code>, MMseqs2's <code>--translation-table</code>, Prodigal's <code>-g/--trans-table</code>) option, to specify a translation table for gene prediction and blastx searches.
+* Added <code>--training_genome</code> and <code>--training_file</code> options, to run Prodigal training mode.
+* Default search thresholds (pident, score, query and subject coverage) are set to None.
+* Both Diamond and MMseqs2 seed_orthologs file includes now percentage identity (pident), position of hits (qstart, qend, sstart, send) and query coverage (qcov) and subject coverage (scov).
+* Added <code>--outfmt_short</code> option for Diamond, to run it producing only query, subject, evalue and score as output. This option could be useful to obtain better performance when no thresholds for pident, and query and subject coverages are used (see Diamond docs about traceback). Of course, seed_orthologs file will contain only those 4 fields.
+* Added subject coverage (target_coverage) to gff output from blastx based gene predictions.
+* Added <code>--block_size</code> (Diamond's <code>-b/--block-size</code>) and <code>--index_chunks</code> (Diamond's <code>-c/--index-chunks</code>) options.
+* Bug fixes.
 
 === v2.0.6 ===
 
