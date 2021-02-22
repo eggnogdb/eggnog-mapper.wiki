@@ -14,7 +14,7 @@ EggNOG-mapper is also available as a public online web resource: http://eggnog-m
 
 ### Current versions
 
-- [[eggNOG-mapper (2.0.2 - 2.0.7)|eggNOG-mapper v2.0.2 v2.0.7]]
+- [[eggNOG-mapper (2.0.2 - 2.0.8)|eggNOG-mapper v2.0.2 v2.0.8]]
 - [[eggNOG-mapper Web]]
 - [[FAQ - Frequently Asked Questions]]
 
