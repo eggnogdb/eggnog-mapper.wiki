@@ -509,6 +509,11 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 :::: where temporary files are created. Better if this is a local disk.
 * ''--no_file_comments''
 :::: no header lines nor stats are included in the output files
+* ''--decorate_gff no|yes|FILE[:FIELD]''
+:::: Option to create/decorate a GFF file with emapper hits and/or annotations.
+::::* ''no'': no GFF decoration will be performed. If running gene prediction with Prodigal, its GFF will be among the output files anyway. If running blastx-based gene prediction, the GFF with CDS of hits will be among output files anyway.
+::::* ''yes'': a new GFF will be created including hits and/or annotations.
+::::* ''FILE[:FIELD]'': a new GFF will be created, adding hits and/or annotations to the attributes already existing in the specified FILE. A FIELD (a GFF attribute) can be specified, to help identify to which GFF feature should the hits and/or annotations be added. For example, <code>--decorate_gff genome_cds.gff:geneID</code> will add hits and/or annotations to the features in which ''geneID'' matches the query name of the hit/annotation. By default, <code>--decorate_gff no</code> and <code>FIELD</code> is ''ID''.
 
 == Output format ==
 
