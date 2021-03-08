@@ -42,24 +42,23 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 * Python 3.7 (or greater)
 * BioPython 1.76 (python package)
-* psutil 5.7.0 (python package, required only if using the HMMER server mode)
-* `wget` (linux command, required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>)
+* psutil 5.7.0 (python package)
+* `wget` (linux command, required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new diamond/MMseqs2 databases with <code>create_dbs.py</code>)
 
 === Storage Requirements ===
 
-* ~40 GB for the eggNOG annotation database (+ ~0.3 GB for taxa database)
-* ~10 GB for Diamond database of eggNOG sequences (required if using <code>-m diamond</code>, which is the default search mode).
-* ~90 GB for MMseqs2 database of eggNOG sequences (required if using <code>-m mmseqs</code>).
+* ~40 GB for the eggNOG annotation databases (eggnog.db and eggnog.taxa.db)
+* ~9 GB for Diamond database of eggNOG sequences (required if using <code>-m diamond</code>, which is the default search mode).
+* ~11 GB for MMseqs2 database of eggNOG sequences (~86 GB if MMseqs2 index is created) (required if using <code>-m mmseqs</code>).
 * ~3 GB for PFAM database (required if using <code>--pfam_realign</code> options for realignment of queries to PFAM domains).
 * The size of eggNOG diamond/mmseqs databases create with <code>create_dbs.py</code> is highly variable, depending on the size of the chosen taxonomic groups.
-* The size of eggNOG HMM databases is highly variable (check list of HMMER databases at [[http://eggnog5.embl.de/#/app/downloads]]).
+
+Databases for specific taxonomic ranges can be downloaded (for hmmer) or created (for diamond and MMseqs2). The size of these databases is highly variable. For the size of HMMER databases, check [[http://eggnog5.embl.de/#/app/downloads]]. For diamond and MMseqs2 databases, DB size will depend on the number of proteins which are from those taxonomic ranges. Also, these proteins need to be downloaded to create the databases, and can be removed afterwards.
 
 === Other Requirements ===
 
-* Using <code>-m mmseqs</code> requires no less than 224-256GB of RAM for the default DB, and therefore it is only recommended for large datasets to be processed in large memory systems. Databases created with <code>create_dbs.py</code> will require less RAM, which will depend on the size of the chosen taxonomic groups.
 * Using <code>--dbmem</code> loads the whole eggnog.db sqlite3 annotation database during the annotation step, and therefore requires no less than 44-48GB of memory.
-* Using <code>--pfam_realign denovo</code> uses HMMER server mode when the number of queries is equal or greater than 100. Therefore the whole PFAM database is loaded into memory.
-* Also, using the <code>--num_servers</code> option when running HMMER in server mode (a.k.a. <code>hmmgpmd</code>, which is used for <code>-m hmmer --usemem</code>, <code>--pfam_realign denovo</code> or <code>hmm_server.py</code>) loads the HMM database as many times as specified in the argument (e.g. <code>--pfam_realign denovo --num_servers 2</code> loads the PFAM database into memory twice).
+* Using the <code>--num_servers</code> option when running HMMER in server mode (a.k.a. <code>hmmgpmd</code>, which is used for <code>-m hmmer --usemem</code>, <code>--pfam_realign denovo</code> or <code>hmm_server.py</code>) loads the HMM database as many times as specified in the argument (e.g. <code>--pfam_realign denovo --num_servers 2</code> loads the PFAM database into memory twice, with up to roughly 2 GB per instance).
 
 == Installation ==
 
