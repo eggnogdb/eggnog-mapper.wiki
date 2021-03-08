@@ -32,22 +32,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 * <code>--tax_scope</code> (and <code>--tax_scope_mode</code>) can now read user-defined and also pre-defined files.
 * The <code>--pfam_transfer</code> options were removed in favor of centralizing everything around <code>--tax_scope</code>
 * <code>--decorate_gff_field</code> option added to control the GFF field used to link with annotations, and therefore to annotate GFF records. Now, <code>--decorate_gff FILE</code> does not accept the format <code>FILE:FIELD</code>.
-
-
-
-
-
-
 * Bug fixes, minor changes.
-
-=== v2.0.0 ===
-
-[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.0.0]]
-
-* Expanded database of precomputed orthology assignments, now based on eggNOG v5.0. This includes 5,090 representative genomes (4445 bacteria, 168 archaea and 477 eukaryota), as well as 2502 viral proteomes. 
-* HMMer search mode is deprecated. Read [[FAQ---Frequently-Asked-Questions#why-i-cannot-choose-hmmer-search-mode-in-version-20]]
-* Updated functional sources (e.g. KEGG, GeneOntology)
-* New output columns compared with eggNOG-mapper version 1 (see [[https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2]]).
 
 ----
 
