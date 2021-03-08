@@ -153,7 +153,7 @@ emapper.py -i FASTA_FILE_PROTEINS -o test
 
 == A few recipes ==
 
-- Run search and annotation, using diamond in blastx mode
+- Run search and annotation, using Diamond in blastx mode
 ```
 emapper.py -m diamond -i FASTA_FILE_NTS --itype CDS -o test
 ```
@@ -163,27 +163,27 @@ emapper.py -m diamond -i FASTA_FILE_NTS --itype CDS -o test
 emapper.py -m mmseqs -i FASTA_FILE_CDS --itype CDS --translate -o test
 ```
 
-- Run search and annotation for assembled contigs, using diamond "blastx" hits for gene prediction
+- Run search and annotation for assembled contigs, using MMseqs2 "blastx" hits for gene prediction
 ```
-emapper.py -m diamond -i FASTA_FILE_NTS --itype metagenome -o test
-```
-
-- Run search and annotation for a genome, using MMseqs search on proteins predicted by Prodigal
-```
-emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal -o test
+emapper.py -m mmseqs -i FASTA_FILE_NTS --itype metagenome -o test
 ```
 
-- Run gene prediction using a genome to train Prodigal (since version ''2.0.7'')
+- Run search and annotation for a genome, using Diamond search on proteins predicted by Prodigal, changing the output directory.
+```
+emapper.py -m diamond -i FASTA_FILE_NTS --itype genome --genepred prodigal -o test --output_dir /home/me/mydir
+```
+
+- Run gene prediction using a genome to train Prodigal
 ```
 emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal --training_genome FASTA_FILE --training_file OUT_TRAIN_FILE -o test
 ```
 
 
-- 2-step run
--- search step using diamond in "sensitive" mode
+- Perform a 2-step (search + annotation) run
+-- search step using diamond in "more-sensitive" mode
 -- annotation step loading the eggnog.db sqlite3 into memory (--dbmem; requires around 40GB free mem)
 ```
-emapper.py -i FASTA_FILE_PROTS -m diamond --sensmode sensitive --no_annot -o test
+emapper.py -i FASTA_FILE_PROTS -m diamond --sensmode more-sensitive --no_annot -o test
 emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --dbmem -o test_annot_1
 ```
 
@@ -192,19 +192,34 @@ emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --dbmem
 emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --report_orthologs --target_orthologs one2one --target_taxa 72274,1123487 -o test_annot_2
 ```
 
-- Use HMMER to search a database of bacterial proteins, using a scratch dir to write output on a different drive than the one used to read. Once emapper.py finishes, output files in the scratch dir will be moved to the actual output dir, and the scratch dir will be removed.
+- Use HMMER to search a database of bacterial proteins, using current directory for temporary files, and using a "scratch" directory to write output on a different hard drive than the one used to read. Once emapper.py finishes, output files in the scratch dir will be moved to the actual output dir, and the scratch dir will be removed.
 ```
-emapper.py -m hmmer -i FASTA_FILE_PROTS -d bact -o test --scratch_dir /scratch/test
-```
-
-- Realign queries to the PFAM domains found on seed orthologs
-```
-emapper.py -i FASTA_FILE_PROTS -o test --pfam_transfer seed_ortholog --pfam_realign realign
+emapper.py -m hmmer -i FASTA_FILE_PROTS -d bact -o test --scratch_dir /scratch/test --temp_dir .
 ```
 
-- Realign queries to the whole PFAM database
+- Perform a Diamond search, and annotation also realigning queries to the PFAM domains found on the Orthologous Groups
+```
+emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign realign
+```
+
+- Perform a Diamond search, and annotation also realigning queries to the whole PFAM database
 ```
 emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
+```
+
+- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to the Bacteria taxon:
+```
+emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Bacteria
+```
+
+- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to a predefined tax scope (defined in the file <code>eggnogmapper/annotation/tax_scopes/bacteria</code>) for Bacteria and its descendants. The difference with the previous example is that in this example the file "bacteria" file used as tax scope contains a list of tax scopes instead of only "Bacteria". If several OGs intersect with the scope, for a given protein, the narrowest will be used to transfer annotations to the query:
+```
+emapper.py -i FASTA_FILE_PROTS -o test --tax_scope bacteria
+```
+
+- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to the Gammaproteobacteria tax scope. Also, from those OGs, force to retrieve annotations at the Bacteria level:
+```
+emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_scope_mode Bacteria
 ```
 
 ----
