@@ -106,22 +106,24 @@ Next step would be downloading the eggNOG-mapper databases, running the next scr
 download_eggnog_data.py 
 ```
 
-This will download the eggNOG annotation database (along with the taxa databases), and the Diamond database of eggNOG proteins. 
+This will download the eggNOG annotation database (along with the taxa databases), and the database of eggNOG proteins for Diamond searches. 
 
 If no <code>EGGNOG_DATA_DIR</code> variable was defined and no <code>--data_dir</code> option was given to <code>download_eggnog_data.py</code>, the latter will try to download the files to a `data` directory within your eggnog-mapper directory.
 
-Also, check <code>download_eggnog_data.py --help</code> for a detailed list of options. For example:
+Note that the Diamond DB is optional. You may decide to perform instead HMMER or MMseqs2 searches, or you may wish to create a Diamond or MMseqs2 DB specific of a taxonomic range. To do so, check <code>download_eggnog_data.py --help</code> (for downloading HMMER databases or whole Diamond or MMseqs2 databases), and check <code>create_dbs.py --help</code> (to create taxa-specific Diamond/MMseqs2 databases).
+
+For example, some options of <code>download_eggnog_data.py</code> are:
 * The <code>-P</code> flag is required to download the PFAM database.
-* The <code>-M</code> flag is required to download the MMseqs2 database. Note that no MMseqs2 index is included, and because of this we recommend creating the index if using huge input datasets. To do it you could use the <code>mmseqs createindex "$EGGNOG_DATA_DIR"/mmseqs tmp</code> (see https://mmseqs.com/latest/userguide.pdf for more details).
+* The <code>-M</code> flag is required to download the MMseqs2 database. Note that no MMseqs2 index is included. To create it, you could use the <code>mmseqs createindex "$EGGNOG_DATA_DIR"/mmseqs tmp</code> command (see https://mmseqs.com/latest/userguide.pdf for more details).
 * The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
 
-Note that, since eggnog-mapper version 2.0.6, you could also skip downloading the default diamond or mmseqs databases, and create them for specific taxa using <code>create_dbs.py</code>. For example, to create a diamond database for Bacteria only:
+Similarly, use <code>create_dbs.py</code>. For example, to create a diamond database for Bacteria only:
 
 ```
 create_dbs.py -m diamond --dbname bacteria --taxa Bacteria
 ```
 
-This will create a <code>bacteria.dmnd</code> diamond database to the default data directory or the one specified in <code>EGGNOG_DATA_DIR</code> environment variable. Such database can be used with <code>emapper.py --dmnd_db bacteria.dmnd</code>. The first time <code>create_dbs.py</code> is used it will take time to download the eggnog5 proteins and create the diamond or mmseqs database. Next calls to <code>create_dbs.py</code> to the same data directory will not need to download the eggnog5 proteins again. For further info, check <code>create_dbs.py --help</code>.
+This will create a <code>bacteria.dmnd</code> diamond database in the default data directory or the one specified in <code>EGGNOG_DATA_DIR</code> environment variable. Such database can be used with <code>emapper.py --dmnd_db bacteria.dmnd</code>. The first time <code>create_dbs.py</code> is used it will take time to download the eggNOG proteins and create the diamond or mmseqs database. Next calls to <code>create_dbs.py</code> to the same data directory will not need to download the eggnog5 proteins again. If no more databases are going to be created, the proteins can be removed. For further info, check <code>create_dbs.py --help</code>.
 
 
 === Optional tools ===
@@ -135,7 +137,7 @@ However, the bundled tools are compiled binaries and could cause trouble in some
 * MMseqs2: required to run the search steps with <code>-m mmseqs</code>. Current bundled version is 113e3212c137d026e297c7540e1fcd039f6812b1.
 * HMMER: required to run the search steps with <code>-m hmmer</code>, to run the HMMER based scripts (<code>hmm_mapper.py</code>, <code>hmm_server.py</code>, <code>hmm_worker.py</code>), and to perform realignments to PFAM with <code>--pfam_realign realign</code> or <code>--pfam_realign denovo</code>. Current bundled version is HMMER 3.1b2 (February 2015).
 
-Basically, whether eggNOG-mapper uses the one you installed or the bundled one will depend on what tool is found in your path first. If none are found in the path, eggNOG-mapper will try to use the bundled ones.
+Basically, whether eggNOG-mapper uses the one you installed or the bundled one will depend on what tool is found in your environment (PATH) first. If none are found in the environment, eggNOG-mapper will try to use the bundled ones.
 
 ----
 
