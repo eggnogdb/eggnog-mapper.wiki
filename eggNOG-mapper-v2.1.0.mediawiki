@@ -43,7 +43,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 * Python 3.7 (or greater)
 * BioPython 1.76 (''python package'')
 * psutil 5.7.0 (''python package'')
-* wget (''linux command'', required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new diamond/MMseqs2 databases with <code>create_dbs.py</code>)
+* wget (''linux command'', required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new Diamond/MMseqs2 databases with <code>create_dbs.py</code>)
 
 === Storage Requirements ===
 
