@@ -445,7 +445,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 | ''narrowest''
 | Use the OG with the narrowest clade.
 |-
-| ''FILE''|''PREDEFINED_FILENAME''|''LIST_OF_TAXA''
+| ''FILE'', ''PREDEFINED_FILENAME'', ''LIST_OF_TAXA''
 | The same values accepted by <code>--tax_scope</code>, except ''none''. If this option is used, the taxa from OGs is intersected first with <code>--tax_scope</code> and second with <code>--tax_scope_mode</code>. From the remaining OGs, the one with the narrowest clade is used (as in ''inner_narrowest'').
 |}
 
