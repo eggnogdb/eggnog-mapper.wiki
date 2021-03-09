@@ -159,9 +159,10 @@ This basic example will run a <code>diamond blastp</code> search, and for those 
 emapper.py -m diamond -i FASTA_FILE_NTS --itype CDS -o test
 ```
 
-- Run search and annotation, using MMseqs after translating input CDS to proteins. Add the search and annotation results to the attributes of an existing GFF file (''GFF decoration'').
+- Run search and annotation, using MMseqs after translating input CDS to proteins. Add the search and annotation results to the attributes of an existing GFF file (''GFF decoration''), using the ''GeneID'' field to link features from the GFF to the annotation results.
 ```
-emapper.py -m mmseqs -i FASTA_FILE_CDS --itype CDS --translate -o test --decorate_gff MY_GFF_FILE
+emapper.py -m mmseqs -i FASTA_FILE_CDS --itype CDS --translate -o test \
+--decorate_gff MY_GFF_FILE --decorate_gff_field GeneID
 ```
 
 - Run search and annotation for assembled contigs, using MMseqs2 "blastx" hits for gene prediction
@@ -234,9 +235,16 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 * <code>--version</code>
 :::: show version and exit.
 * <code>--list_taxa</code>
-:::: List available taxonomic names and IDs and exit.
+:::: List available taxonomic names and IDs for OGs and exit. These are valid tax names and IDs for <code>--tax_scope/--tax_scope_mode</code>
+
+=== Execution Options ===
+
 * <code>--cpu NUM_CPU</code>
 :::: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). <code>--cpu 0</code> to run with all available CPUs.
+* ''--resume''
+:::: resumes a previous emapper run, skipping reported hits in existing output files.
+* ''--override''
+:::: overwrites output files if they exist. By default, execution is aborted if conflicting files are detected.
 
 === Input Data Options ===
 
@@ -449,10 +457,6 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 :::: where output files should be written. default is current working directory.
 * ''--scratch_dir DIR''
 :::: write output files in a temporary scratch dir, move them to the final output dir when finished. Speed up large computations using network file systems.
-* ''--resume''
-:::: resumes a previous execution skipping reported hits in the output file. Note that diamond runs (''-m diamond'') cannot be resumed, but search stage can be skipped with ''-m no_search --annotate_hits_table FILE''.
-* ''--override''
-:::: overwrites output files if they exist. By default, execution is aborted if conflicting files are detected.
 * ''--temp_dir DIR''
 :::: where temporary files are created. Better if this is a local disk.
 * ''--no_file_comments''
