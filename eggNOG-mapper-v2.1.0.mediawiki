@@ -281,7 +281,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 
 * <code>--genepred GENE_PRED_MODE</code>
 :::: When <code>--itype genome</code> or <code>--itype metagenome</code> is used, gene prediction is carried out. There are 2 gene prediction modes:
-** The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one if the memory requirements can be met. 
+** The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended other than for CDS. 
 ** If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code> or <code>--itype metagenome</code> is used.
 * <code>--trans_table TRANS_TABLE_CODE</code>
 :::: Option to change the translation table used for gene prediction. It corresponds with Diamond's <code>--query-gencode</code>, MMseqs2's <code>--translation-table</code> and Prodigal's <code>-g/--trans-table</code>). Usually the value is an integer corresponding to a specific translation table (e.g. https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi). Check each program's documentation for more info. 
@@ -355,8 +355,8 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 
 ==== MMseqs2 search options ====
 
-* ''--mmseqs_db FILE''
-:::: path to MMseqs2-compatible database. Useful to specify a location different than ''data/'' or ''--data_dir''.
+* <code>--mmseqs_db FILE</code>
+:::: path to MMseqs2-compatible database. Useful to specify a location different than ''data/'', ''EGGNOG_DATA_DIR'', or ''--data_dir''.
 * <code>--start_sens FLOAT</code>
 :::: Starting sensitivity for MMseqs2 iterative searches. Default 3.
 * <code>--sens_steps INT</code>
@@ -364,82 +364,93 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 * <code>--final_sens FLOAT</code>
 :::: Final sensitivity for MMseqs2 iterative searches. Default 7.
 * <code>--mmseqs_sub_mat MMSEQS_SUB_MAT</code>
-:::: Matrix to be used for --sub-mat option of MMseqs2. Default: the default one used by MMseqs2.
+:::: Matrix to be used for ''--sub-mat'' option of MMseqs2. Default: the default one used by MMseqs2.
 
-==== HMMer search options ====
+==== HMMER search options ====
 
-* '-d DB_NAME', '--database DB_NAME'
-:::: specify the target database for sequence searches. DB_NAME should be the name of a database downloaded using `download_eggnog_data.py -H -d taxID", or such a database loaded in a server (e.g. db.hmm:host:port; see hmm_server.py documentation)
-
-* '--servers_list FILE'
-:::: A FILE with a list of remote hmmpgmd servers. Each row in the file represents a server, in the format 'host:port'. If --servers_list is specified, host and port from -d option will be ignored.
-
-* '--qtype QUERY_TYPE'
-:::: hmm or seq. Type of input data (-i).
-
-* '--dbtype DB_TYPE'
-:::: hmmdb or seqdb. Type of data in DB (-db).
-
-* '--usemem'
-:::: Use this option to allocate the whole database (-d) in memory. If --dbtype hmm, the database must be a hmmpress-ed database. If --dbtype seqdb, the database must be a HMMER-format database created with esl-reformat. Database will be unloaded after execution.
-
-* '-p INT', '--port INT'
-:::: Port used to setup HMM server, when --usemem. Also used for --pfam_realign modes.
-
-* '--end_port PORT'
-:::: Last port to be used to setup HMM server, when --usemem. Also used for --pfam_realign modes.
-
-* '--num_servers INT'
-:::: When using --usemem, specify the number of servers to fire up. By default, only 1 server is used. Note that cpus specified with --cpu will be distributed among servers and workers. Also used for --pfam_realign modes. It is important to consider that for each server the HMM database will be loaded into memory, and therefore memory consumption will grow as --num_servers is increased.
-
-* '--num_workers INT'
-:::: When using --usemem, specify the number of workers per server to fire up. By default, cpus specified with --cpu will be distributed among servers and workers. Also used for --pfam_realign modes. In our tests --num_workers has not the expected impact on performance, and increasing --num_servers is required to an actual speed boost, although the memory requirements must be met. However, this could be different in other systems or if hmmpgmd use of workers is fixed somehow.
-
-* '--hmm_maxhits INT'
+* <code>-d DB_NAME</code>, <code>--database DB_NAME</code>
+:::: specify the target database for sequence searches. DB_NAME should be the name of a database downloaded using <code>download_eggnog_data.py -H -d taxID</code>, or such a database loaded in a server (e.g. <code>db.hmm:host:port</code>; see <code>hmm_server.py --help</code>)
+* <code>--servers_list FILE</code>
+:::: A FILE with a list of remote hmmpgmd servers. Each row in the file represents a server, in the format ''host:port''. If <code>--servers_list</code> is specified, host and port from <code>-d</code> option will be ignored.
+* <code>--qtype QUERY_TYPE</code>
+:::: hmm or seq. Type of input data (<code>-i</code>).
+* <code>--dbtype DB_TYPE</code>
+:::: hmmdb or seqdb. Type of data in DB (<code>-db</code>).
+* <code>--usemem</code>
+:::: Use this option to allocate the whole HMMER database in memory. If <code>--dbtype hmmdb</code>, the database must be a ''hmmpress''-ed database. If <code>--dbtype seqdb</code>, the database must be a HMMER-format database created with ''esl-reformat''. Database will be unloaded after execution. Note that <code>--usemem</code> is different than <code>--dbmem</code>, which is used to load into memory the annotation DB.
+* <code>-p INT</code>, <code>--port INT</code>
+:::: Port used to setup HMM server, when <code>--usemem</code>. Also used for <code>--pfam_realign</code> modes.
+* <code>--end_port PORT</code>
+:::: Last port to be used to setup HMM server, when <code>--usemem</code>. Also used for <code>--pfam_realign</code> modes.
+* <code>--num_servers INT</code>
+:::: When using <code>--usemem</code>, specify the number of servers to fire up. By default, only 1 server is used. Note that cpus specified with <code>--cpu</code> will be distributed among servers and workers. Also used for <code>--pfam_realign</code> modes. It is important to consider that, for each server instance, the HMM database will be loaded into memory, and therefore memory consumption will grow as <code>--num_servers</code> increases.
+* <code>--num_workers INT</code>
+:::: When using <code>--usemem</code>, specify the number of workers per server to fire up. By default, cpus specified with <code>--cpu</code> will be distributed among servers and workers. Also used for <code>--pfam_realign</code> modes. In our tests <code>--num_workers</code> has not the expected impact on performance, and increasing <code>--num_servers</code> is required to get an actual speed boost, although the memory requirements must be met. However, this could be different in other systems, compilations, or versions of ''hmmpgmd''.
+* <code>--hmm_maxhits INT</code>
 :::: Max number of hits to report (0 to report all). Default=1.
-
-* '--report_no_hits'
+* <code>--report_no_hits</code>
 :::: Whether queries without hits should be included in the output table.
-
-* '--hmm_maxseqlen INT'
-:::: Ignore query sequences larger than `maxseqlen`. Default=5000"
-
-* '--Z FLOAT
-:::: Fixed database size used in phmmer/hmmscan allows comparing e-values among databases. Default=40,000,000
-
-* '--cut_ga'
-:::: Adds the --cut_ga to hmmer commands (useful for Pfam mappings, for example). See hmmer documentation.
-
-* '--clean_overlaps CLEAN_OVERLAPS_MODE'
-:::: Removes those hits which overlap, keeping only the one with best evalue. Default "none". Use the "all" and "clans" options when performing a hmmscan type search (i.e. domains are in the database). Use the "hmmsearch_all" and "hmmsearch_clans" options when using a hmmsearch type search (i.e. domains are the queries from -i file). The "clans" and "hmmsearch_clans" and options will only have effect for hits to/from Pfam.'
+* <code>--hmm_maxseqlen INT</code>
+:::: Ignore query sequences larger than this length. Default=5000"
+* <code>--Z FLOAT</code>
+:::: Fixed database size used in ''phmmer''/''hmmscan'' allows comparing e-values among databases. Default=40,000,000
+* <code>--cut_ga</code>
+:::: Adds the ''--cut_ga'' to HMMER commands (useful for Pfam mappings, for example). See HMMER documentation for more info.
+* <code>--clean_overlaps CLEAN_OVERLAPS_MODE</code>
+:::: Removes hits which overlap, keeping only the one with best e-value. Default ''none''. Use the ''all'' and ''clans'' options when performing a ''hmmscan'' type search (i.e. domains are in the database). Use the ''hmmsearch_all'' and ''hmmsearch_clans'' options when using a ''hmmsearch'' type search (i.e. domains are the queries). The ''clans'' and ''hmmsearch_clans'' options will only have effect for hits to/from PFAM.'
 
 === Annotation Options ===
 
-* ''--no_annot''
-:::: perform only the search stage and skip functional annotation, reporting only seed orthologs (''.seed_orthologs'' file).
-* --dbmem
-:::: Store the whole eggnog sqlite DB into memory before retrieving the annotations. This requires ~40GB of RAM memory available, but can increase annotation speed considerably. Database will be unloaded after execution.
-* ''--seed_ortholog_evalue FLOAT''
+* <code>--no_annot</code>
+:::: perform only the search stage and skip functional annotation, reporting only seed orthologs (''emapper.seed_orthologs'' file).
+* <code>--dbmem</code>
+:::: Store the whole eggNOG sqlite DB into memory before retrieving the annotations. This requires ~44 GB of RAM memory available, but can increase annotation speed considerably. Database will be unloaded after execution.
+* <code>--seed_ortholog_evalue FLOAT</code>
 :::: min e-value expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=0.001
-* ''--seed_ortholog_score FLOAT''
+* <code>--seed_ortholog_score FLOAT</code>
 :::: min bit score expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=60
-* ''--tax_scope auto|narrowest|LIST_OF_TAX_IDS''
-:::: fix the taxonomic scope used for annotation, for each query sequence, so only speciation events from a particular clade are used for functional transfer. More in detail, each seed ortholog belongs to a list of Orthologous Groups (OGs). eggnog-mapper uses one of these OGs to analyze speciation events and retrieve orthologs from which to transfer functional annotation. This can be done from a broader or a narrower OG. The ''--tax_scope'' option helps controlling how this choice is carried out. Default is ''auto''.
-::::* ''auto''
-:::::: eggnog-mapper uses a predefined list of tax IDs, so that the OG chosen will be the narrowest one which belongs to that list. Therefore, ''--tax_scope auto'' is equivalent to ''--tax_scope 10239,5794,33090,6231,6656,40674,78,8782,33208,4751,33154,2759,2157,2,1'' (viruses,apicomplexa,plants,nematods,arthropods,mammals,fishes,avian,metazoa,fungi,opisthokonta,euk,arch,bact,root). For example, if the OGs for a given query of our eggnog-mapper run are ''COG0012@1,COG0012@2,1MVM4@1224'', the OG chosen to retrieve orthologs in ''auto'' mode will be ''COG0012@2'', since ''1MVM4@1224'' does not belong to the list of tax IDs, and ''COG0012@2'' is narrower than ''COG0012@1''.
-::::* ''narrowest''
-:::::: Instructs eggnog-mapper to use the narrowest (most specific) taxon among the OGs identified for each hit. This could lead to scarce annotation, specially for those less well-known clades. In the same example as before, ''COG0012@1,COG0012@2,1MVM4@1224'', the OG chosen to retrieve orthologs will be 1MVM4@1224, which is the narrowest.
-::::* ''LIST_OF_TAX_IDS''
-:::::: Use a user-defined comma-separated list of tax IDs and/or tax names (you can use a mix of tax IDs and names; use the ''--list_taxa'' option to retrieve a list of the ones which are available). The order matters: the left-most tax IDs will have preference over the right-most ones. Furthermore, the list of tax IDs can be suffixed with ''none'', ''narrowest'' or ''auto'', to specify the behaviour when none of tax IDs are found among the OGs of a target seed ortholog. If only the list of tax IDs is specified, the default behaviour is ''none''.
-::::::* ''none'': no OG will be used for annotation, so no annotation will be obtained for this query. 
-::::::* ''auto'': an OG will be chosen using the predefined list of tax IDs, and therefore at least the ''root'' level will be applied if no other taxa fits the target OGs (see ''auto'' above).
-::::::* ''narrowest'': the narrowest OG will be used for annotation, as if ''--tax_scope narrowest'' was chosen for this query. 
-::::An example of list of tax IDs would be ''--tax_scope 2759,2157,2,1'' for euk, arch, bact and root, in that order of preference.
-::::If, for example, the narrowest OG is preferred over root, the list could, instead of the previous, be ''--tax_scope 2759,2157,2,narrowest''.
-::::Another example: if a user wants to annotate all bacteria using the ''Bacteria'' level, and ''auto'' for all other taxa, he should use ''--tax_scope 2,auto''
+* <code>--tax_scope FILE|PREDEFINED_FILENAME|LIST_OF_TAXA|none</code>
+:::: fix the taxonomic scope used for annotation, so only speciation events from a particular clade are used for functional transfer. More specifically, the <code>--tax_scope</code> list is intersected with the seed orthologs clades, and the resulting clades are used for annotation based on <code>--tax_scope_mode</code>. Note that those seed orthologs without clades intersecting with <code>--tax_scope</code> will be filtered out, and won't be annotated. Possible arguments for <code>--tax_scope</code> are shown in the following table. Default is ''auto'', which is a ''PREDEFINED_FILENAME''.
+{| class="wikitable"
+! ''tax_scope''
+! description
+|-
+| ''FILE''
+| A path to a file which contains a list of tax IDs and/or tax names.
+|-
+| ''PREDEFINED_FILENAME''
+| The filename of a file stored in ''eggnogmapper/annotation/tax_scopes/'', and which contains a list of tax IDs and/or tax names. Available ones are: ''auto'' (synonym ''all''), ''auto_broad'' (synonym ''all_broad''), ''all_narrow'', ''archaea'', ''bacteria'', ''bacteria_broad'', ''eukaryota'', ''eukaryota_broad'', and ''prokaryota_broad''.
+|-
+| ''LIST_OF_TAXA''
+| A comma-separated list of tax IDs and/or tax names. For example, <code>--tax_scope 2759,2157,2,1</code> for Eukaryota, Archaea, Bacteria and root.
+|-
+| ''none''
+| Do not filter out annotations based on taxonomic scope.
+|}
+* <code>--tax_scope_mode broadest|inner_broadest|inner_narrowest|narrowest|FILE|PREDEFINED_FILENAME|LIST_OF_TAXA</code>
+:::: A second layer to control taxonomic scope from which to retrieve annotations. If <code>--tax_scope</code> acts as a filter, <code>--tax_scope_mode</code> determines which taxonomic level (i.e. which Orthologous Group) from the seed ortholog is used to retrieve annotations. Default is ''inner_narrowest''. Possible arguments are:
+{| class="wikitable"
+! ''tax_scope_mode''
+! description
+|-
+| ''broadest''
+| Use the OG with the broadest clade.
+|-
+| ''inner_broadest''
+| From the OG which intersect <code>--tax_scope</code>, use the one with the broadest clade.
+|-
+| ''inner_narrowest''
+| From the OG which intersect <code>--tax_scope</code>, use the one with the narrowest clade.
+|-
+| ''narrowest''
+| Use the OG with the narrowest clade.
+|-
+| ''FILE|PREDEFINED_FILENAME|LIST_OF_TAXA''
+| The same values accepted by <code>--tax_scope</code>, except ''none''. If this option is used, the taxa from OGs is intersected first with <code>--tax_scope</code> and second with <code>--tax_scope_mode</code>. From the remaining OGs, the one with the narrowest clade is used (as in ''inner_narrowest'').
+|}
 
-* ''--target_orthologs one2one|many2one|one2many|many2many|all''
-:::: defines what type of orthologs (in relation to the seed ortholog) should be used for functional transfer. Default: all
+* <code>--target_orthologs one2one|many2one|one2many|many2many|all</code>
+:::: defines what type of orthologs (in relation to the seed ortholog) should be used for functional transfer. Default: ''all''
 * ''--target_taxa all|TAX_ID''
 :::: broadest taxa which will used to search for orthologs. By default ('all'), orthologs from all taxa, within a given taxonomic scope, are used. Note that this option interacts with the OG chosen due to the ''--tax_scope'' option. First, speciation events are identified among the Orthologous Groups based on ''--tax_scope''. Then, annotation will be transferred from the orthologs found within those speciation events: from all the orthologs if ''--target_taxa all'', or only from orthologs of a specific TAX_ID if ''--target_taxa TAX_ID''.
 * ''--excluded_taxa TAXID''
