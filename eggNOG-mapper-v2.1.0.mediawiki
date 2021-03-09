@@ -156,49 +156,49 @@ This basic example will run a <code>diamond blastp</code> search, and for those 
 
 - Run search and annotation, using Diamond in blastx mode
 ```
-emapper.py -m diamond -i FASTA_FILE_NTS --itype CDS -o test
+emapper.py -m diamond --itype CDS -i FASTA_FILE_NTS -o test
 ```
 
 - Run search and annotation, using MMseqs after translating input CDS to proteins. Add the search and annotation results to the attributes of an existing GFF file (''GFF decoration''), using the ''GeneID'' field to link features from the GFF to the annotation results.
 ```
-emapper.py -m mmseqs -i FASTA_FILE_CDS --itype CDS --translate -o test \
+emapper.py -m mmseqs --itype CDS --translate -i FASTA_FILE_CDS -o test \
 --decorate_gff MY_GFF_FILE --decorate_gff_field GeneID
 ```
 
 - Run search and annotation for assembled contigs, using MMseqs2 "blastx" hits for gene prediction
 ```
-emapper.py -m mmseqs -i FASTA_FILE_NTS --itype metagenome -o test
+emapper.py -m mmseqs --itype metagenome -i FASTA_FILE_NTS -o test
 ```
 
 - Run search and annotation for a genome, using Diamond search on proteins predicted by Prodigal, changing the output directory.
 ```
-emapper.py -m diamond -i FASTA_FILE_NTS --itype genome --genepred prodigal \
--o test --output_dir /home/me/mydir
+emapper.py -m diamond --itype genome --genepred prodigal \
+-i FASTA_FILE_NTS -o test --output_dir /home/me/mydir
 ```
 
 - Run gene prediction using a genome to train Prodigal
 ```
-emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal \
---training_genome FASTA_FILE --training_file OUT_TRAIN_FILE -o test
+emapper.py -m mmseqs --itype genome --genepred prodigal -i FASTA_FILE_NTS -o test \
+--training_genome FASTA_FILE --training_file OUT_TRAIN_FILE
 ```
 
 
 - Perform a 2-step (search + annotation) run, using Diamond in ''more-sensitive'' mode and loading the annotation DB into memory (--dbmem; requires ~44 GB free mem)
 ```
-emapper.py -i FASTA_FILE_PROTS -m diamond --sensmode more-sensitive --no_annot -o test
-emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --dbmem -o test_annot_1
+emapper.py -m diamond --sensmode more-sensitive --no_annot -i FASTA_FILE_PROTS -o test
+
+emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs -o test_annot_1 --dbmem
 ```
 
 - Repeat the annotation step, using specific taxa as target and reporting the one-to-one orthologs found
 ```
-emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --dbmem -o test_annot_2 \
---report_orthologs --target_orthologs one2one \
---target_taxa 72274,1123487
+emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs -o test_annot_2 --dbmem \
+--report_orthologs --target_orthologs one2one --target_taxa 72274,1123487
 ```
 
 - Use HMMER to search a database of bacterial proteins, using current directory for temporary files, and using a "scratch" directory to write output on a different hard drive than the one used to read. Once emapper.py finishes, output files in the scratch dir will be moved to the actual output dir, and the scratch dir will be removed.
 ```
-emapper.py -m hmmer -i FASTA_FILE_PROTS -d bact -o test --scratch_dir /scratch/test --temp_dir .
+emapper.py -m hmmer -d bact -i FASTA_FILE_PROTS -o test --scratch_dir /scratch/test --temp_dir .
 ```
 
 - Perform a Diamond search, and annotation also realigning queries to the PFAM domains found on the Orthologous Groups
