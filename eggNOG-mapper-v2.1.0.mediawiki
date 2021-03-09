@@ -22,7 +22,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === v2.1.0 ===
 
-[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.0]]
+[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.0-1]]
 
 * Version 5.0.2 of the eggnog.db sqlite DB.
 * <code>--resume</code> currently resumes most eggNOG-mapper stages: HMMER searches, seed orthologs from search hits, annotation, PFAM realignment, orthologs report, and creation of GFF with <code>--decorate_gff yes</code>. Diamond searches and MMseqs2 searches are atomic though, and GFF file decoration with <code>--decorate_gff FILE</code> will override the previous file if it exists.
@@ -410,7 +410,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 * <code>--seed_ortholog_score FLOAT</code>
 :::: min bit score expected when searching for seed eggNOG ortholog. Queries not having a significant seed orthologs will not be annotated. Default=60
 * <code>--tax_scope FILE|PREDEFINED_FILENAME|LIST_OF_TAXA|none</code>
-:::: fix the taxonomic scope used for annotation, so only speciation events from a particular clade are used for functional transfer. More specifically, the <code>--tax_scope</code> list is intersected with the seed orthologs clades, and the resulting clades are used for annotation based on <code>--tax_scope_mode</code>. Note that those seed orthologs without clades intersecting with <code>--tax_scope</code> will be filtered out, and won't be annotated. Possible arguments for <code>--tax_scope</code> are shown in the following table. Default is ''auto'', which is a ''PREDEFINED_FILENAME''.
+:::: fix the taxonomic scope used for annotation, so only speciation events from a particular clade are used for functional transfer. More specifically, the <code>--tax_scope</code> list is intersected with the seed orthologs clades (i.e. the taxa from seed orthologs' OGs), and the resulting clades are used for annotation based on <code>--tax_scope_mode</code>. Note that those seed orthologs without clades intersecting with <code>--tax_scope</code> will be filtered out, and won't be annotated. Possible arguments for <code>--tax_scope</code> are shown in the following table. Default is ''auto'', which is a ''PREDEFINED_FILENAME''.
 {| class="wikitable"
 ! ''tax_scope''
 ! description
@@ -445,7 +445,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 | ''narrowest''
 | Use the OG with the narrowest clade.
 |-
-| ''FILE|PREDEFINED_FILENAME|LIST_OF_TAXA''
+| ''FILE''|''PREDEFINED_FILENAME''|''LIST_OF_TAXA''
 | The same values accepted by <code>--tax_scope</code>, except ''none''. If this option is used, the taxa from OGs is intersected first with <code>--tax_scope</code> and second with <code>--tax_scope_mode</code>. From the remaining OGs, the one with the narrowest clade is used (as in ''inner_narrowest'').
 |}
 
