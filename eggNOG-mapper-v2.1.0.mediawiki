@@ -41,23 +41,23 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 === Software Requirements ===
 
 * Python 3.7 (or greater)
-* BioPython 1.76 (python package)
-* psutil 5.7.0 (python package)
-* `wget` (linux command, required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new diamond/MMseqs2 databases with <code>create_dbs.py</code>)
+* BioPython 1.76 (''python package'')
+* psutil 5.7.0 (''python package'')
+* wget (''linux command'', required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new diamond/MMseqs2 databases with <code>create_dbs.py</code>)
 
 === Storage Requirements ===
 
-* ~40 GB for the eggNOG annotation databases (eggnog.db and eggnog.taxa.db)
+* ~40 GB for the eggNOG annotation databases (''eggnog.db'' and ''eggnog.taxa.db'')
 * ~9 GB for Diamond database of eggNOG sequences (required if using <code>-m diamond</code>, which is the default search mode).
 * ~11 GB for MMseqs2 database of eggNOG sequences (~86 GB if MMseqs2 index is created) (required if using <code>-m mmseqs</code>).
 * ~3 GB for PFAM database (required if using <code>--pfam_realign</code> options for realignment of queries to PFAM domains).
-* The size of eggNOG diamond/mmseqs databases create with <code>create_dbs.py</code> is highly variable, depending on the size of the chosen taxonomic groups.
+* The size of eggNOG diamond/mmseqs databases created with <code>create_dbs.py</code> is highly variable, depending on the size of the chosen taxonomic groups.
 
-Databases for specific taxonomic ranges can be downloaded (for hmmer) or created (for diamond and MMseqs2). The size of these databases is highly variable. For the size of HMMER databases, check [[http://eggnog5.embl.de/#/app/downloads]]. For diamond and MMseqs2 databases, DB size will depend on the number of proteins which are from those taxonomic ranges. Also, these proteins need to be downloaded to create the databases, and can be removed afterwards.
+Databases for specific taxonomic ranges can be downloaded (for HMMER) or created (for Diamond and MMseqs2). The size of these databases is highly variable. For the size of HMMER databases, check [[http://eggnog5.embl.de/#/app/downloads]]. For Diamond and MMseqs2 databases, DB size will depend on the number of proteins which are from those taxonomic ranges. Also, these proteins need to be downloaded to create the databases, and can be removed afterwards.
 
 === Other Requirements ===
 
-* Using <code>--dbmem</code> loads the whole eggnog.db sqlite3 annotation database during the annotation step, and therefore requires no less than 44-48GB of memory.
+* Using <code>--dbmem</code> loads the whole ''eggnog.db'' sqlite3 annotation database during the annotation step, and therefore requires ~44 GB of memory.
 * Using the <code>--num_servers</code> option when running HMMER in server mode (a.k.a. <code>hmmgpmd</code>, which is used for <code>-m hmmer --usemem</code>, <code>--pfam_realign denovo</code> or <code>hmm_server.py</code>) loads the HMM database as many times as specified in the argument (e.g. <code>--pfam_realign denovo --num_servers 2</code> loads the PFAM database into memory twice, with up to roughly 2 GB per instance).
 
 == Installation ==
@@ -88,7 +88,7 @@ pip install eggnog-mapper
 
 === Setup ===
 
-If you want to be sure that eggNOG-mapper is using the bundled binaries for external tools (hmmer, diamond, mmseqs), it may help adding the ''emapper'' scripts and binaries to the PATH. If for example your eggnog-mapper path was <code>/home/user/eggnog-mapper</code>:
+If you want to be sure that eggNOG-mapper is using the bundled binaries for external tools (prodigal, hmmer, diamond, mmseqs), it may help adding the ''emapper'' scripts and binaries to your environment or PATH variable. If, for example, your eggnog-mapper path was <code>/home/user/eggnog-mapper</code>:
 
 ```
 export PATH=/home/user/eggnog-mapper:/home/user/eggnog-mapper/eggnogmapper/bin:"$PATH"
@@ -108,14 +108,14 @@ download_eggnog_data.py
 
 This will download the eggNOG annotation database (along with the taxa databases), and the database of eggNOG proteins for Diamond searches. 
 
-If no <code>EGGNOG_DATA_DIR</code> variable was defined and no <code>--data_dir</code> option was given to <code>download_eggnog_data.py</code>, the latter will try to download the files to a `data` directory within your eggnog-mapper directory.
+If no <code>EGGNOG_DATA_DIR</code> variable was defined and no <code>--data_dir</code> option was given to <code>download_eggnog_data.py</code>, the latter will try to download the files to the <code>data/</code> directory within your eggnog-mapper directory.
 
-Note that the Diamond DB is optional. You may decide to perform instead HMMER or MMseqs2 searches, or you may wish to create a Diamond or MMseqs2 DB specific of a taxonomic range. To do so, check <code>download_eggnog_data.py --help</code> (for downloading HMMER databases or whole Diamond or MMseqs2 databases), and check <code>create_dbs.py --help</code> (to create taxa-specific Diamond/MMseqs2 databases).
+Note that the Diamond DB is optional. You may decide to perform instead HMMER or MMseqs2 searches, or you may wish to create a Diamond or MMseqs2 DB specific of a taxonomic range. To do so, check <code>download_eggnog_data.py --help</code> (for downloading HMMER databases or whole Diamond or MMseqs2 databases), and check <code>create_dbs.py --help</code> (to create taxa-specific Diamond/MMseqs2 databases). Also, you may wish to download the PFAM database to be able to run PFAM realignemnts with <code>--pfam_realign realign</code> or <code>--pfam_realign denovo</code>.
 
 For example, some options of <code>download_eggnog_data.py</code> are:
 * The <code>-P</code> flag is required to download the PFAM database.
-* The <code>-M</code> flag is required to download the MMseqs2 database. Note that no MMseqs2 index is included. To create it, you could use the <code>mmseqs createindex "$EGGNOG_DATA_DIR"/mmseqs tmp</code> command (see https://mmseqs.com/latest/userguide.pdf for more details).
-* The <code>-H -d taxID</code> flag is required to download a HMMER database (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
+* The <code>-M</code> flag is required to download the MMseqs2 database. The whole MMseqs2 database includes eggNOG proteins which do not belong to any eggNOG Orthologous Group (OG), whereas the Diamond database only includes those which belong to an OG. Also, note that no MMseqs2 index is provided. To create it, you could use the <code>mmseqs createindex "$EGGNOG_DATA_DIR"/mmseqs tmp</code> command (see https://mmseqs.com/latest/userguide.pdf for more details).
+* The <code>-H -d taxID</code> flag is required to download a HMMER database for a given ''taxID'' (check list of databases at [[http://eggnog5.embl.de/#/app/downloads]]).
 
 Similarly, use <code>create_dbs.py</code>. For example, to create a diamond database for Bacteria only:
 
@@ -123,12 +123,12 @@ Similarly, use <code>create_dbs.py</code>. For example, to create a diamond data
 create_dbs.py -m diamond --dbname bacteria --taxa Bacteria
 ```
 
-This will create a <code>bacteria.dmnd</code> diamond database in the default data directory or the one specified in <code>EGGNOG_DATA_DIR</code> environment variable. Such database can be used with <code>emapper.py --dmnd_db bacteria.dmnd</code>. The first time <code>create_dbs.py</code> is used it will take time to download the eggNOG proteins and create the diamond or mmseqs database. Next calls to <code>create_dbs.py</code> to the same data directory will not need to download the eggnog5 proteins again. If no more databases are going to be created, the proteins can be removed. For further info, check <code>create_dbs.py --help</code>.
+This will create a <code>bacteria.dmnd</code> diamond database in the default data directory or the one specified in <code>EGGNOG_DATA_DIR</code> environment variable. Such database can be used with <code>emapper.py --dmnd_db bacteria.dmnd</code>. Note that the first time <code>create_dbs.py</code> is used it will take time to download the eggNOG proteins and create the Diamond or MMseqs2 database. Next calls to <code>create_dbs.py</code> (to the same data directory pointed by <code>EGGNOG_DATA_DIR</code>, or <code>--data_dir</code>, or <code>data/</code> by default) will not need to download the eggnog5 proteins again. If no more databases are going to be created, the proteins can be removed. For further info, check <code>create_dbs.py --help</code>.
 
 
 === Optional tools ===
 
-Depending on the workflow being used with eggNOG-mapper you will need different external tools. Nonetheless, all of them are actually included, bundled, along with eggNOG-mapper code. If you are running eggNOG-mapper fine, you may not need to install anything else.
+Depending on the workflow being used with eggNOG-mapper you will need different external tools. Nonetheless, all of them are actually included, bundled, along with eggNOG-mapper. If you are running eggNOG-mapper fine, you may not need to install anything else.
 
 However, the bundled tools are compiled binaries and could cause trouble in some systems, or could not be the most optimized compiled binaries for your system. In such cases, you may wish to install some or all of these tools independently. The tools are:
 
@@ -148,6 +148,7 @@ To start an annotation job, provide a FASTA file containing your query sequences
 ```
 emapper.py -i FASTA_FILE_PROTEINS -o test
 ```
+This basic example will run a <code>diamond blastp</code> search, and for those queries with hits to eggNOG proteins, will carry out functional annotation.
 
 ----
 
@@ -158,9 +159,9 @@ emapper.py -i FASTA_FILE_PROTEINS -o test
 emapper.py -m diamond -i FASTA_FILE_NTS --itype CDS -o test
 ```
 
-- Run search and annotation, using MMseqs after translating input CDS to proteins
+- Run search and annotation, using MMseqs after translating input CDS to proteins. Add the search and annotation results to the attributes of an existing GFF file (''GFF decoration'').
 ```
-emapper.py -m mmseqs -i FASTA_FILE_CDS --itype CDS --translate -o test
+emapper.py -m mmseqs -i FASTA_FILE_CDS --itype CDS --translate -o test --decorate_gff MY_GFF_FILE
 ```
 
 - Run search and annotation for assembled contigs, using MMseqs2 "blastx" hits for gene prediction
@@ -170,26 +171,28 @@ emapper.py -m mmseqs -i FASTA_FILE_NTS --itype metagenome -o test
 
 - Run search and annotation for a genome, using Diamond search on proteins predicted by Prodigal, changing the output directory.
 ```
-emapper.py -m diamond -i FASTA_FILE_NTS --itype genome --genepred prodigal -o test --output_dir /home/me/mydir
+emapper.py -m diamond -i FASTA_FILE_NTS --itype genome --genepred prodigal \
+-o test --output_dir /home/me/mydir
 ```
 
 - Run gene prediction using a genome to train Prodigal
 ```
-emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal --training_genome FASTA_FILE --training_file OUT_TRAIN_FILE -o test
+emapper.py -m mmseqs -i FASTA_FILE_NTS --itype genome --genepred prodigal \
+--training_genome FASTA_FILE --training_file OUT_TRAIN_FILE -o test
 ```
 
 
-- Perform a 2-step (search + annotation) run
--- search step using diamond in "more-sensitive" mode
--- annotation step loading the eggnog.db sqlite3 into memory (--dbmem; requires around 40GB free mem)
+- Perform a 2-step (search + annotation) run, using Diamond in ''more-sensitive'' mode and loading the annotation DB into memory (--dbmem; requires ~44 GB free mem)
 ```
 emapper.py -i FASTA_FILE_PROTS -m diamond --sensmode more-sensitive --no_annot -o test
 emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --dbmem -o test_annot_1
 ```
 
-- Repeat the annotation step, using specific taxa as target and reporting the one-to-one orthologs found, reading the eggnog.db from disk (no --dbmem option)
+- Repeat the annotation step, using specific taxa as target and reporting the one-to-one orthologs found
 ```
-emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --report_orthologs --target_orthologs one2one --target_taxa 72274,1123487 -o test_annot_2
+emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs --dbmem -o test_annot_2 \
+--report_orthologs --target_orthologs one2one \
+--target_taxa 72274,1123487
 ```
 
 - Use HMMER to search a database of bacterial proteins, using current directory for temporary files, and using a "scratch" directory to write output on a different hard drive than the one used to read. Once emapper.py finishes, output files in the scratch dir will be moved to the actual output dir, and the scratch dir will be removed.
@@ -207,17 +210,17 @@ emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign realign
 emapper.py -i FASTA_FILE_PROTS -o test --pfam_realign denovo
 ```
 
-- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to the Bacteria taxon:
+- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to the ''Bacteria'' taxon:
 ```
 emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Bacteria
 ```
 
-- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to a predefined tax scope (defined in the file <code>eggnogmapper/annotation/tax_scopes/bacteria</code>) for Bacteria and its descendants. The difference with the previous example is that in this example the file "bacteria" file used as tax scope contains a list of tax scopes instead of only "Bacteria". If several OGs intersect with the scope, for a given protein, the narrowest will be used to transfer annotations to the query:
+- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to a predefined tax scope (defined in the file <code>eggnogmapper/annotation/tax_scopes/bacteria</code>) for Bacteria and its descendants. The difference with the previous example is that here the ''bacteria'' file used as tax scope contains a list of taxa instead of only ''Bacteria''. If several OGs intersect with the scope, for a given protein, the narrowest will be used to transfer annotations to the query:
 ```
 emapper.py -i FASTA_FILE_PROTS -o test --tax_scope bacteria
 ```
 
-- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to the Gammaproteobacteria tax scope. Also, from those OGs, force to retrieve annotations at the Bacteria level:
+- Perform a Diamond search and annotation, constraining the Orthologous Groups from which to retrieve annotations to the ''Gammaproteobacteria'' tax scope. Also, from those OGs, force to retrieve annotations at the ''Bacteria'' level:
 ```
 emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_scope_mode Bacteria
 ```
