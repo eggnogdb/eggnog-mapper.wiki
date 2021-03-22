@@ -17,9 +17,10 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 === development branches ===
 
 * <code>--allow_overlaps</code> and <code>--overlap_tol</code> options for <code>--itype genome/metagenome</code> 'blastx'-based Diamond/MMseqs2 searches.
-* PFAM realignment on predicted proteins when --itype genome|metagenome
-* Bug fix with blastx search (--itype genome|metagenome) for reverse strand hits (fasta output, gff order, annotation).
-* --trans_table can be used now for --itype CDS --translate
+* PFAM realignment on predicted proteins when <code>--itype genome|metagenome</code>
+* Bug fix with blastx search (<code>--itype genome|metagenome --genepred search</code>) for reverse strand hits (fasta output, gff order, annotation).
+* Predicted CDS (<code>--itype genome|metagenome --genepred search</code>) will be translated when (<code>--itype genome|metagenome --genepred search</code>).
+* <code>--trans_table</code> will also be applied when <code>--translate</code> is used.
 * Default seed score threshold is now empty.
 
 === v2.1.0 ===
