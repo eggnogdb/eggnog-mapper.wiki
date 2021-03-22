@@ -242,7 +242,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 === Execution Options ===
 
 * <code>--cpu NUM_CPU</code>
-:::: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). <code>--cpu 0</code> to run with all available CPUs.
+:::: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). <code>--cpu 0</code> to run with all available CPUs. Default is 1.
 * ''--resume''
 :::: resumes a previous emapper run, skipping results in existing output files.
 * ''--override''
@@ -251,7 +251,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 === Input Data Options ===
 
 * <code>-i FILE</code>
-:::: input FASTA file containing query sequences (proteins by default; see <code>--itype</code>). Required unless <code>-m no_search</code>
+:::: input FASTA file containing query sequences (proteins by default; see <code>--itype</code> and <code>--translate</code>). Required unless <code>-m no_search</code>.
 * <code>--itype INPUT_TYPE</code>
 :::: The type of sequences included in the input file. Default is <code>--itype proteins</code>. All ''INPUT_TYPE'' options are shown the next table:
 {| class="wikitable"
