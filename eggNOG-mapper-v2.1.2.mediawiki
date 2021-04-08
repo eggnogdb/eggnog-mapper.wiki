@@ -546,20 +546,14 @@ The <code>--outfmt_short</code> option can be used to output only the first 4 fi
 
 ====== Orthologous Groups fields ======
 
-* eggNOG OGs
+* eggNOG_OGs
 :::: a comma-separated, clade depth-sorted (broadest to narrowest), list of Orthologous Groups (OGs) identified for this query. Note that each OG is represented in the following format: ''OG@tax_id|tax_name''
-* narr_og_name
-:::: ''OG@tax_id|tax_name'' for the narrowest OG found for this query.
-* narr_og_cat
-:::: COG category corresponding to ''narr_og_name''
-* narr_og_desc
-:::: Description corresponding to ''narr_og_name''
-* best_og_name
-:::: ''OG@tax_id|tax_name'' for the OG chosen based on ''--tax_scope''.
-* best_og_cat
-:::: COG category corresponding to ''best_og_name''
-* best_og_desc
-:::: Description corresponding to ''best_og_name''
+* max_annot_lvl
+:::: ''tax_id|tax_name'' of the level of widest OG used to retrieve orthologs for annotations.
+* COG_cat
+:::: COG category of the narrowest OG with a valid one.
+* Description
+:::: Description of the narrowest OG with a valid one.
 
 ====== Transferred annotations fields ======
 
