@@ -18,30 +18,12 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 ''(nothing new)''
 
-=== v2.1.1 ===
+=== v2.1.2 ===
 
-* Bug fix: in some cases, tmp files from search step won't close properly, raising an error when trying to delete them. Now, files should close properly and/or the error should be correctly handled.
-* <code>--trans_table</code> will also be applied when <code>--translate</code> is used.
-* <code>--allow_overlaps</code> and <code>--overlap_tol</code> options for <code>--itype genome|metagenome</code> ''blastx''-based Diamond/MMseqs2 searches.
-* Bug fix: PFAM realignment is performed on predicted proteins when <code>--itype genome|metagenome</code>
-* Bug fix: reverse strand hits with ''blastx''-based search (<code>--itype genome|metagenome --genepred search</code>) should be correctly handled.
-* Sequences in output file ''.emapper.genepred.fasta'', will be translated when <code>--translate</code> is used.
-* By default, <code>--seed_ortholog_score</code> is not used.
+[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.2]]
 
-=== v2.1.0 ===
-
-[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.0-1]]
-
-* Version 5.0.2 of the eggnog.db sqlite DB.
-* <code>--resume</code> currently resumes most eggNOG-mapper stages: HMMER searches, seed orthologs from search hits, annotation, PFAM realignment, orthologs report, and creation of GFF with <code>--decorate_gff yes</code>. Diamond searches and MMseqs2 searches are atomic though, and GFF file decoration with <code>--decorate_gff FILE</code> will override the previous file if it exists.
-* NCBI-based taxa DB is loaded into memory.
-* eggNOG-mapper runs now as a pipeline of generators, which should allow annotating more records in a single run without memory issues related to this, except when creating GFF (<code>--decorate_gff yes/FILE</code>) or when realigning to PFAM (<code>--pfam_realign realign/denovo</code>).
-* <code>--tax_scope_mode</code> option added, as a second layer of taxonomic scope control. <code>--tax_scope narrowest</code> option removed; <code>--tax_scope none</code> option added.
-* <code>--tax_scope</code> (and <code>--tax_scope_mode</code>) can now read user-defined and also pre-defined files.
-* The <code>--pfam_transfer</code> options were removed in favor of centralizing everything around <code>--tax_scope</code>
-* <code>--decorate_gff_ID_field</code> option added to control the GFF field used to link with annotations, and therefore to annotate GFF records. Now, <code>--decorate_gff FILE</code> does not accept the format <code>FILE:FIELD</code>.
-* Bug fixes, minor changes.
-* Output file with search hits from HMMER/Diamond/MMseqs2 is now preserved among the output files.
+* Orthologs retrieved bottom-up from narrowest OG to max annotation level OG.
+* Changes in format of annotations and gff output files (check [[Output Format|https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2.1.2#Output_format]]
 
 ----
 
