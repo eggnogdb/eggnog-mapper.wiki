@@ -16,7 +16,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === development branches ===
 
-''(nothing new)''
+* ''(master branch)'' Bug fix (issue #301), when running `--pfam_realign realign` and there are seeds without annotations.
 
 === v2.1.2 ===
 
