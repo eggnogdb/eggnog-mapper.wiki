@@ -17,6 +17,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 === development branches ===
 
 * ''(master branch)'' Bug fix (issue #301), when running <code>--pfam_realign realign</code> and there are seeds without annotations.
+* ''(master branch)'' Bug fix (issue #303), when running <code>--pfam_realign denovo</code> and there are 100 queries or more (so that <code>hmmpgmd</code> servers are used).
 
 === v2.1.2 ===
 
