@@ -90,7 +90,7 @@ https://github.com/eggnogdb/eggnog-mapper/releases
 
 === Cloning a GitHub repository ===
 
-* Download (clone) the repository: <code>git clone https://github.com/jhcepas/eggnog-mapper.git</code>
+* Download (clone) the repository: <code>git clone https://github.com/eggnogdb/eggnog-mapper.git</code>
 * Enter the repository directory and install the dependencies, either with:
 ** setuptools: <code>python setup.py install</code>
 ** pip: <code>pip install -r requirements.txt</code>
