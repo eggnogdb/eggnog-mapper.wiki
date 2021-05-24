@@ -63,11 +63,23 @@ Databases for specific taxonomic ranges can be downloaded (for HMMER) or created
 
 === Pypi version ===
 
+https://pypi.org/project/eggnog-mapper/
+
 ```
 pip install eggnog-mapper
 ```
 
+=== Conda (bioconda channel) version ===
+
+https://anaconda.org/bioconda/eggnog-mapper
+
+```
+conda install -c bioconda eggnog-mapper
+```
+
 === GitHub release ===
+
+https://github.com/eggnogdb/eggnog-mapper/releases
 
 * Download the latest version of eggnog-mapper from the next link: [[https://github.com/eggnogdb/eggnog-mapper/releases/latest]]
 * Decompress the <code>.tar.gz</code> or <code>.zip</code> file
