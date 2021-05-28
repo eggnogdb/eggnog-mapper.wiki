@@ -519,7 +519,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 :::: A file with the results from parsing the hits. Each row links a query with a seed ortholog. This file has the same format independently of which searcher was used, except that it can be in short format (4 fields), or full.
 * Annotations (''prefix''.emapper.annotations)
 :::: A file with the results from the annotation phase. Therefore, each row represents the annotation reported for a given query.
-* Excel (''prefix'').emapper.annotations.xlsx)
+* Excel (''prefix''.emapper.annotations.xlsx)
 :::: Annotations in .xlsx format. Created only when using the <code>--excel</code> option (''only master branch'').
 * Orthologs (''prefix''.emapper.orthologs)
 :::: A file with the list of orthologs found for each query. This file is created only if using the <code>--report_orthologs</code> option.
