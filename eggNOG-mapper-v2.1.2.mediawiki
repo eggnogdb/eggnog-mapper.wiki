@@ -16,7 +16,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === development branches ===
 
-''(nothing new)''
+* Recalibration of PFAM annotation from orthologs
 
 === v2.1.3 ===
 
