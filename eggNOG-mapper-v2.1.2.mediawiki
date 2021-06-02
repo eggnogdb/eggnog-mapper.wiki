@@ -279,7 +279,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 | Input sequences are used directly for the search step.
 |-
 | ''CDS''
-| Input sequences are used directly for Diamond and MMseqs2, which will run in "blastx" mode and will report the best hit, unless <code>--translate</code> is used, in which case input sequences will be translated to proteins and searched "blastp" mode. For HMMER, the input CDS are always translated to proteins (<code>--translate</code> is internally activated).
+| Input sequences are used directly for Diamond and MMseqs2, which will run in "blastx" mode and will report the best hit, unless <code>--translate</code> is used, in which case input sequences will be translated to proteins and searched "blastp" mode. For HMMER, the input CDS are always translated to proteins (<code>--translate</code> is automatically activated).
 |-
 | ''genome''
 | Input sequences are considered chromosomes/contigs, and gene prediction will be performed (see <code>--genepred</code>).
@@ -288,7 +288,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 | The same as ''genome'', except that when <code>--genepred prodigal</code> Prodigal will be run in a different mode.
 |}
 * <code>--translate</code>
-:::: When <code>--itype CDS --translate</code>, input sequences will be translated to proteins before search. If <code>-m hmmer</code> and <code>--itype CDS</code>, input sequences will be translated to proteins, as if <code>--translate</code> was automatically activated. If <code>-m diamond</code> or <code>-m mmseqs</code> and <code>--itype CDS</code> but no <code>--translate</code> option is given, searches will be performed in "blastx" mode, and the best hit will be annotated. Note that this is different than using <code>--itype genome</code> or <code>--itype metagenome</code>, where more than one hit pero query could be annotate.
+:::: When <code>--itype CDS --translate</code>, input sequences will be translated to proteins before search. If <code>-m hmmer</code> and <code>--itype CDS</code>, input sequences will be translated to proteins, as if <code>--translate</code> was automatically activated. If <code>-m diamond</code> or <code>-m mmseqs</code> and <code>--itype CDS</code> but no <code>--translate</code> option is given, searches will be performed in "blastx" mode, and the best hit will be annotated. Note that this is different than using <code>--itype genome</code> or <code>--itype metagenome</code>, where more than one hit per query could be annotated.
 * <code>--annotate_hits_table FILE</code>
 :::: annotate TSV formatted table with at least 4 fields: query, hit, evalue, score. Usually, FILE is a ''emapper.seed_orthologs'' file from a previous eggNOG-mapper run. Required if <code>-m no_search</code>.
 * <code>-c FILE</code>, <code>--cache FILE</code>
