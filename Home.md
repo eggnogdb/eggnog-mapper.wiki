@@ -27,9 +27,10 @@ EggNOG-mapper is also available as a public online web resource: http://eggnog-m
 # Citation
 
 ```
-[1] Fast genome-wide functional annotation through orthology assignment by
-      eggNOG-mapper. Jaime Huerta-Cepas, Damian Szklarczyk, Lars Juhl Jensen,
-      Christian von Mering and Peer Bork. Submitted (2016).
+[1] eggNOG-mapper v2: functional annotation, orthology assignments, and domain                                                                         
+      prediction at the metagenomic scale. Carlos P. Cantalapiedra,                                                                                    
+      Ana Hernandez-Plaza, Ivica Letunic, Peer Bork, Jaime Huerta-Cepas.                                                                               
+      biorxiv (2021). doi: https://doi.org/10.1101/2021.06.03.446934
 
 [2] eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated
       orthology resource based on 5090 organisms and 2502 viruses. Jaime
@@ -37,4 +38,10 @@ EggNOG-mapper is also available as a public online web resource: http://eggnog-m
       K Forslund, Helen Cook, Daniel R Mende, Ivica Letunic, Thomas Rattei, Lars
       J Jensen, Christian von Mering, Peer Bork Nucleic Acids Res. 2019 Jan 8;
       47(Database issue): D309–D314. doi: 10.1093/nar/gky1085 
+
+Original paper:
+
+    Fast genome-wide functional annotation through orthology assignment by
+      eggNOG-mapper. Jaime Huerta-Cepas, Damian Szklarczyk, Lars Juhl Jensen,
+      Christian von Mering and Peer Bork. Submitted (2016).
 ```
