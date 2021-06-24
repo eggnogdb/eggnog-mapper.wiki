@@ -16,8 +16,9 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === development branches ===
 
-* ''(master branch)'' Bug fix (issue #313), when parsing GFF files with "." in the "score" field.
+* ''(master branch)'' Bug fix (issues #313 and #319), when parsing GFF files with "." in the "score" field.
 * ''(master branch)'' <code>--dmnd_frameshift INT</code> option to control Diamond's <code>--frameshift/-F</code> option.
+* ''(main_spec branch)'' try to address the __spec__ bug (issue #299). Check also pre-release [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.4-main_spec]]
 
 === v2.1.4 ===
 
