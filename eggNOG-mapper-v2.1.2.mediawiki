@@ -356,9 +356,9 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 :::: report only alignments equal or above this e-value threshold. Default ''0.001''.
 * <code>--score FLOAT</code>
 :::: report only alignments equal or above this bit score threshold. Default ''None''.
-* <code>--query-cover FLOAT</code>
+* <code>--query_cover FLOAT</code>
 :::: report only alignments equal or above this query coverage fraction threshold (0.0 - 100.0). Default ''None''. No effect if <code>-m hmmer</code>.
-* <code>--subject-cover FLOAT</code>
+* <code>--subject_cover FLOAT</code>
 :::: report only alignments equal or above this target (eggNOG sequence) coverage fraction threshold (0.0 - 100.0). Default ''None''. No effect if <code>-m hmmer</code>.
 
 ==== Diamond search options ====
