@@ -40,7 +40,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.2]]
 
 * Orthologs retrieved bottom-up from narrowest OG to max annotation level OG.
-* Changes in format of annotations and gff output files (check [[Output Format]]).
+* Changes in format of annotations and gff output files (check <a href="#output-format">Output Format</a>).
 
 ----
 
@@ -55,7 +55,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 * wget (''linux command'', required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new Diamond/MMseqs2 databases with <code>create_dbs.py</code>)
 * sqlite (>=3.8.2)
 
-Check also the <a href="#Optional tools">Optional tools</a> section below.
+Check also the <a href="#optional-tools">Optional tools</a> section below.
 
 === Storage Requirements ===
 
