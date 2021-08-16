@@ -55,7 +55,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 * wget (''linux command'', required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new Diamond/MMseqs2 databases with <code>create_dbs.py</code>)
 * sqlite (>=3.8.2)
 
-Check also the [Optional tools](#Optional tools) section below.
+Check also the <a href="#Optional tools">Optional tools</a> section below.
 
 === Storage Requirements ===
 
