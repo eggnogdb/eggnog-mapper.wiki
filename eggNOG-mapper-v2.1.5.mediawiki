@@ -16,9 +16,19 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === development branches ===
 
-* ''(master branch)'' Bug fix (issues #313 and #319), when parsing GFF files with "." in the "score" field.
-* ''(master branch)'' <code>--dmnd_frameshift INT</code> option to control Diamond's <code>--frameshift/-F</code> option.
-* ''(main_spec branch)'' try to address the <code>__spec__</code> bug (issue #299). Check also pre-release [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.4-main_spec]]
+''nothing new''
+
+=== v2.1.5 ===
+
+[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.5]]
+
+* New Diamond version 2.0.11 bundled.
+* Added new options for diamond mode (require using Diamond version 2.0.11): <code>--dmnd_iterate</code> (Diamond's <code>--iterate</code> option), <code>--sens_mode fast</code>, and <code>--sens_mode default</code>.
+* Bug fix (issues #313 and #319), when parsing GFF files with "." in the "score" field.
+* <code>--dmnd_frameshift INT</code> option to control Diamond's <code>--frameshift/-F</code> option.
+* Bug fix / try to address the <code>main __spec__</code> bug (issue #299). For a fix in version 2.1.4, check pre-release [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.4-main_spec]]
+* Minor progress report text fix.
+
 
 === v2.1.4 ===
 
