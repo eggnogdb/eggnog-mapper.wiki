@@ -61,7 +61,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 * Python 3.7 (or greater)
 * BioPython 1.76 (''python package'')
 * psutil 5.7.0 (''python package'')
-* xlsxwriter 1.4.3 (''python package''), only if using the <code>--excel</code> option (''v2.1.4 only'')
+* xlsxwriter 1.4.3 (''python package''), only if using the <code>--excel</code> option
 * wget (''linux command'', required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new Diamond/MMseqs2 databases with <code>create_dbs.py</code>)
 * sqlite (>=3.8.2)
 
@@ -531,7 +531,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 ::::* ''FILE'': a new GFF will be created, adding hits and/or annotations to the attributes already existing in the specified FILE. <code>--decorate_gff_ID_field</code> can be used to specify a GFF attribute (see <code>--decorate_gff_ID_field</code>).
 * <code>--decorate_gff_ID_field ID</code>
 :::: ID or name of the GFF attribute to be used to link GFF features and annotation results, when using <code>--decorate_gff FILE</code>. Default is ''ID''.
-* <code>--excel</code> (''v2.1.4 only'')
+* <code>--excel</code>
 :::: Annotations will be output also in Excel (.xlsx) format.
 
 == Output format ==
@@ -545,7 +545,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 * Annotations (''prefix''.emapper.annotations)
 :::: A file with the results from the annotation phase. Therefore, each row represents the annotation reported for a given query.
 * Excel (''prefix''.emapper.annotations.xlsx)
-:::: Annotations in .xlsx format. Created only when using the <code>--excel</code> option (''v2.1.4 only'').
+:::: Annotations in .xlsx format. Created only when using the <code>--excel</code> option.
 * Orthologs (''prefix''.emapper.orthologs)
 :::: A file with the list of orthologs found for each query. This file is created only if using the <code>--report_orthologs</code> option.
 
