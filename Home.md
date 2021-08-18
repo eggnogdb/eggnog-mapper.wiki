@@ -14,11 +14,12 @@ EggNOG-mapper is also available as a public online web resource: http://eggnog-m
 
 ### Current versions
 
-- [[eggNOG-mapper (2.1.2 - 2.1.4)|eggNOG-mapper-v2.1.2-to-v2.1.4]]
+- [[eggNOG-mapper 2.1.5 |eggNOG-mapper-v2.1.5]]
 - [[eggNOG-mapper Web]]
 - [[FAQ - Frequently Asked Questions]]
 
 ### Previous versions
+- [[eggNOG-mapper (2.1.2 - 2.1.4)|eggNOG-mapper-v2.1.2-to-v2.1.4]]
 - [[eggNOG-mapper (2.1.0 - 2.1.1)|eggNOG-mapper v2.1.0 v2.1.1]]
 - [[eggNOG-mapper (2.0.2 - 2.0.8)|eggNOG-mapper v2.0.2 v2.0.8]]
 - [[eggNOG-mapper (2.0.0 - 2.0.1)|eggNOG-mapper v2.0.0 v2.0.1]]
