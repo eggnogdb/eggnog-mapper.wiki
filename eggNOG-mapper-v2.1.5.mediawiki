@@ -23,7 +23,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.5]]
 
 * New Diamond version 2.0.11 bundled.
-* Added new options for diamond mode (require using Diamond version 2.0.11): <code>--dmnd_iterate</code> (Diamond's <code>--iterate</code> option), <code>--sens_mode fast</code>, and <code>--sens_mode default</code>.
+* Added new options for diamond mode (require using Diamond version 2.0.11): <code>--dmnd_iterate</code> (Diamond's <code>--iterate</code> option), <code>--sensmode fast</code>, and <code>--sensmode default</code>.
 * Bug fix (issues #313 and #319), when parsing GFF files with "." in the "score" field.
 * <code>--dmnd_frameshift INT</code> option to control Diamond's <code>--frameshift/-F</code> option.
 * Bug fix / try to address the <code>main __spec__</code> bug (issue #299). For a fix in version 2.1.4, check pre-release [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.4-main_spec]]
@@ -167,7 +167,7 @@ Depending on the workflow being used with eggNOG-mapper you will need different 
 However, the bundled tools are compiled binaries and could cause trouble in some systems, or could not be the most optimized compiled binaries for your system. In such cases, you may wish to install some or all of these tools independently. The tools are:
 
 * Prodigal: required if using <code>--itype genome</code> or <code>--itype metagenome</code> along with the option <code>--genepred prodigal</code>. Current bundled version is V2.6.3: February, 2016.
-* Diamond: required to run the search steps with <code>-m diamond</code>. Current bundled version is 2.0.4.
+* Diamond: required to run the search steps with <code>-m diamond</code>. Current bundled version is 2.0.11.
 * MMseqs2: required to run the search steps with <code>-m mmseqs</code>. Current bundled version is 113e3212c137d026e297c7540e1fcd039f6812b1.
 * HMMER: required to run the search steps with <code>-m hmmer</code>, to run the HMMER based scripts (<code>hmm_mapper.py</code>, <code>hmm_server.py</code>, <code>hmm_worker.py</code>), and to perform realignments to PFAM with <code>--pfam_realign realign</code> or <code>--pfam_realign denovo</code>. Current bundled version is HMMER 3.1b2 (February 2015).
 
@@ -377,11 +377,13 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 * <code>--dmnd_db FILE</code>
 :::: path to diamond-compatible database. Useful to specify a location different than <code>data/</code>, <code>EGGNOG_DATA_DIR</code> or <code>--data_dir</code>.
 * <code>--sensmode DIAMOND_SENS_MODE</code>
-:::: either ''fast'', ''mid-sensitive'', ''sensitive'', ''more-sensitive'', ''very-sensitive'' or ''ultra-sensitive''. Default is ''sensitive'' (to be sure, check the default for your version in <code>emapper.py --help</code>).
+:::: either ''default'', ''fast'', ''mid-sensitive'', ''sensitive'', ''more-sensitive'', ''very-sensitive'' or ''ultra-sensitive''. Default is ''sensitive'' (to be sure, check the default for your version in <code>emapper.py --help</code>).
+* <code>--dmnd_iterate</code>
+:::: Activates the <code>--iterate</code> option of Diamond for iterative searches, from faster, less sensitive modes, up to the sensitivity specified with <code>--sensmode</code>. It requires using Diamond version >= 2.0.11.
 * <code>--matrix MATRIX_NAME</code>
 :::: which substitution matrix to be used by diamond, among BLOSUM62,BLOSUM90,BLOSUM80,BLOSUM50,BLOSUM45,PAM250,PAM70,PAM30.
 * <code>--dmnd_frameshift INT</code>
-:::: controls Diamond's <code>--frameshift/-F</code> option. Default is Diamond's default (disabled). ''(master branch only)''
+:::: controls Diamond's <code>--frameshift/-F</code> option. Default is Diamond's default (disabled).
 * <code>--gapopen INT</code>
 :::: gap open penalty used by diamond. Default is Diamond's default.
 * <code>--gapextend INT</code>
