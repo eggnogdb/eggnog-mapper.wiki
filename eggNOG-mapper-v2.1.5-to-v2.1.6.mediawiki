@@ -291,6 +291,8 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 :::: resumes a previous emapper run, skipping results in existing output files.
 * ''--override''
 :::: overwrites output files if they exist. By default, execution is aborted if conflicting files are detected.
+* <code>--mp_start_method [fork,spawn,forkserver]</code>
+:::: used to control the Python multiprocessing start method. Use it only if multiprocessing is not running correctly in your OS. Default: spawn. ''(since version 2.1.6)''
 
 === Input Data Options ===
 
@@ -386,12 +388,14 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 
 ==== Diamond search options ====
 
+* <code>--dmnd_algo [auto, 0, 1, ctg]</code>
+:::: Diamond's ''--algo'' option. Use <code>--dmnd_algo ctg</code> to perform a faster search when the input set of sequences is small. Default is Diamond's default. ''(since version 2.1.6)''.
 * <code>--dmnd_db FILE</code>
 :::: path to diamond-compatible database. Useful to specify a location different than <code>data/</code>, <code>EGGNOG_DATA_DIR</code> or <code>--data_dir</code>.
 * <code>--sensmode DIAMOND_SENS_MODE</code>
 :::: either ''default'', ''fast'', ''mid-sensitive'', ''sensitive'', ''more-sensitive'', ''very-sensitive'' or ''ultra-sensitive''. Default is ''sensitive'' (to be sure, check the default for your version in <code>emapper.py --help</code>).
-* <code>--dmnd_iterate</code>
-:::: Activates the <code>--iterate</code> option of Diamond for iterative searches, from faster, less sensitive modes, up to the sensitivity specified with <code>--sensmode</code>. It requires using Diamond version >= 2.0.11.
+* <code>--dmnd_iterate [yes, no]</code>
+:::: Activates/disables the <code>--iterate</code> option of Diamond for iterative searches, from faster, less sensitive modes, up to the sensitivity specified with <code>--sensmode</code>. It requires using Diamond version >= 2.0.11. In version 2.1.5 use <code>--dmnd_iterate</code> to activate it. In version 2.1.6 it is activated by default; use <code>--dmnd_iterate no</code> to disable it.
 * <code>--matrix MATRIX_NAME</code>
 :::: which substitution matrix to be used by diamond, among BLOSUM62,BLOSUM90,BLOSUM80,BLOSUM50,BLOSUM45,PAM250,PAM70,PAM30.
 * <code>--dmnd_frameshift INT</code>
@@ -406,6 +410,8 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 :::: Diamond's ''-c/--index-chunks'' option. Default is Diamond's default.
 * <code>--outfmt_short</code>
 :::: Diamond will produce only the query, subject, evalue and score fields in its output, and seed_orthologs file will have only those fields also. This option could be useful to obtain better performance when no thresholds for pident, and query and subject coverages are used (for more info, see Diamond docs about traceback).
+* <code>--dmnd_ignore_warnings</code>
+:::: Diamond's ''--ignore-warnings'' option. Use it to avoid Diamond stopping execution due to warnings (for example, when queries include proteins with ATGC aminoacids only. ''(since version 2.1.6)''.
 
 ==== MMseqs2 search options ====
 
