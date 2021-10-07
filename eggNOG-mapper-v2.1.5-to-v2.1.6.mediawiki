@@ -287,9 +287,9 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 
 * <code>--cpu NUM_CPU</code>
 :::: number of CPUs to be used whenever possible (diamond, annotation tasks, etc). <code>--cpu 0</code> to run with all available CPUs. Default is 1.
-* ''--resume''
+* <code>--resume</code>
 :::: resumes a previous emapper run, skipping results in existing output files.
-* ''--override''
+* <code>--override</code>
 :::: overwrites output files if they exist. By default, execution is aborted if conflicting files are detected.
 * <code>--mp_start_method [fork,spawn,forkserver]</code>
 :::: used to control the Python multiprocessing start method. Use it only if multiprocessing is not running correctly in your OS. Default: spawn. ''(since version 2.1.6)''
