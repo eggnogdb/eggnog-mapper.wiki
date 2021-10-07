@@ -16,7 +16,9 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 === development branches ===
 
+''master branch''
 * <code>--version</code> now reports the Diamond/MMseqs2 version found (either from PATH or from eggNOG-mapper bundled bin).
+* Fixed a bug when transferring PFAM annotations from denovo hmmpgmd search and number of queries was large (>15000).
 
 === v2.1.6 ===
 
