@@ -24,11 +24,11 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 * Updated citation of eggNOG-mapper.
 * Updated citation of Diamond.
-* Diamond's `--iterate` mode is now used by default. To disabled it when running `emapper.py`, use `--dmnd_iterate no`.
-* Added `--dmnd_ignore_warnings` option, to activate Diamond's `--ignore-warnings` option.
-* Added `--dmnd_algo` option, to control Diamond's `--algo` option. It can be used to perform a much faster search with small input sets of sequences using `--dmnd_algo ctg`.
-* Added `--mp_start_method` option, to control the Python's multprocessing start method. Only use it when the default is not working properly in your OS.
-* Minor changes related with `hmmpgmd` searches.
+* Diamond's <code>--iterate</code> mode is now used by default. To disabled it when running <code>emapper.py</code>, use <code>--dmnd_iterate no</code>.
+* Added <code>--dmnd_ignore_warnings</code> option, to activate Diamond's <code>--ignore-warnings</code> option.
+* Added <code>--dmnd_algo</code> option, to control Diamond's <code>--algo</code> option. It can be used to perform a much faster search with small input sets of sequences using <code>--dmnd_algo ctg</code>.
+* Added <code>--mp_start_method</code> option, to control the Python's multprocessing start method. Only use it when the default is not working properly in your OS.
+* Minor changes related with <code>hmmpgmd</code> searches.
 
 === v2.1.5 ===
 
