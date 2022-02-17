@@ -17,6 +17,16 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 === development branches ===
 
 ''master branch''
+
+''(nothing new)''
+
+=== v2.1.7 ===
+
+[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.7]]
+
+* Changes in GFF decoration to (hopefully) fix issue #367 , in which positions were relative to the ORF (1-end) instead of relative to the contig which contains the ORF. Now, 2 GFF files will be created when using gene prediction and gff decoration: one ".genepred.gff" from either Prodigal or blastx-like hits, one ".decorated.gff" with the annotations added as attributes.
+* Update the <code>--resume</code> procedure. Now, most files are created from scratch, being resumed the search (if a ".emapper.hits" exists) and annotations (if a ".emapper.hits" exists, or ".emapper.seed_orthologs" if using <code>--annotate_hits_table</code> option; and if a partial ".emapper.annotations" file exists).
+* Now it should be possible to use Biopython 1.78 (python 3.9) which removed the BioAlphabet module.
 * emapper.py's <code>--temp_dir</code> option is now linked to Diamond's <code>--tmpdir</code> option.
 * Update / Bug fix (issue #328) regarding report of orthologs, where the seed ortholog was listed in every orthology category. Now the seed ortholog should be tagged as "seed" in the "orth_type" column.
 * Help description and default values of parameters of <code>emapper.py</code> are now provided more consistently (PR #346 addressing issue #344, thanks @nick-youngblut). Also done by @nick-youngblut for all the other main scripts (PR #347).
