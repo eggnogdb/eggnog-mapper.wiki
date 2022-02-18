@@ -587,7 +587,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 * GFF of predicted CDS (''prefix''.emapper.gff) (''only in versions 2.1.5 and 2.1.6'')
 :::: A GFF (version 3) file, with the search and/or annotation results. See <code>--decorate_gff</code>.
 * GFF of predicted CDS (''prefix''.emapper.genepred.gff) (''only in version 2.1.7'')
-:::: A GFF (version 3) file, with the gene prediction results from Prodigal or from blastx-like searches. See <code>--decorate_gff</code>.
+:::: A GFF (version 3) file, with the gene prediction results from Prodigal or from blastx-like searches.
 * GFF decorated with hits and/or annotations (''prefix''.emapper.decorated.gff) (''only in version 2.1.7'')
 :::: A GFF (version 3) file, decorated with hits and/or annotations added as attributes. See <code>--decorate_gff</code>.
 * Sequences without annotation (''prefix''.emapper.no_annotations.fasta)
