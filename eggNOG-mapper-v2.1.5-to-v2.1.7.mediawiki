@@ -86,7 +86,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 === Software Requirements ===
 
 * Python 3.7 (or greater)
-* BioPython 1.76 (''python package'')
+* BioPython 1.76 (''python package'') (''BioPython 1.78 should work since emapper version 2.1.7'')
 * psutil 5.7.0 (''python package'')
 * xlsxwriter 1.4.3 (''python package''), only if using the <code>--excel</code> option
 * wget (''linux command'', required for downloading the eggNOG-mapper databases with <code>download_eggnog_data.py</code>, and to create new Diamond/MMseqs2 databases with <code>create_dbs.py</code>)
@@ -344,7 +344,7 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 
 * <code>--genepred search|prodigal</code>
 :::: When <code>--itype genome</code> or <code>--itype metagenome</code> is used, gene prediction is carried out. There are 2 gene prediction modes:
-** The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended other than for CDS. 
+** The default is <code>--genepred search</code>, which means that either Diamond or MMseqs2 (depending on <code>-m</code> argument) is run in ''blastx'' mode. As of now, we cannot recommend using Diamond for complete genomes, unless the assembly is rather fragmented and/or contigs are not very large. MMseqs2 is faster than Diamond for assembled genomes, and it is the recommended one for large contigs. 
 ** If <code>--genepred prodigal</code> is specified, Prodigal is run for gene prediction, and the proteins predicted by Prodigal are used in the subsequent search and annotation steps. Prodigal will be run in a different mode depending whether <code>--itype genome</code> or <code>--itype metagenome</code> is used.
 * <code>--trans_table TRANS_TABLE_CODE</code>
 :::: Option to change the translation table used for CDS translation and gene prediction. It corresponds with Diamond's <code>--query-gencode</code>, MMseqs2's <code>--translation-table</code> and Prodigal's <code>-g/--trans-table</code>). Usually the value is an integer corresponding to a specific translation table (e.g. https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi). Check each program's documentation for more info. It is also applied when <code>--translate</code> is used, both for input and output sequences.
@@ -559,9 +559,9 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 :::: no header lines nor stats are included in the output files
 * <code>--decorate_gff no|yes|FILE</code>
 :::: Option to create/decorate a GFF file with emapper hits and/or annotations. Default is ''no''.
-::::* ''no'': no GFF decoration will be performed. If running gene prediction with Prodigal, its GFF will be among the output files anyway. If running blastx-based gene prediction, the GFF with CDS of hits will be among output files anyway.
-::::* ''yes'': a new GFF will be created including hits and/or annotations.
-::::* ''FILE'': a new GFF will be created, adding hits and/or annotations to the attributes already existing in the specified FILE. <code>--decorate_gff_ID_field</code> can be used to specify a GFF attribute (see <code>--decorate_gff_ID_field</code>).
+::::* ''no'': no GFF decoration will be performed. If running gene prediction with Prodigal, its GFF will be among the output files anyway. If running blastx-based gene prediction (<code>--genepred search</code>), the GFF with CDS of hits will be among output files anyway.
+::::* ''yes'': a new GFF will be created, and decorated with hits and/or annotations. Since emapper version 2.1.7 this is a different GFF file than the one created during gene prediction.
+::::* ''FILE'': a new GFF will be created, adding hits and/or annotations to the attributes already existing in the specified FILE. <code>--decorate_gff_ID_field</code> can be used to specify a GFF attribute (see <code>--decorate_gff_ID_field</code>). Since emapper version 2.1.7 this is a different GFF file than the one created during gene prediction.
 * <code>--decorate_gff_ID_field ID</code>
 :::: ID or name of the GFF attribute to be used to link GFF features and annotation results, when using <code>--decorate_gff FILE</code>. Default is ''ID''.
 * <code>--excel</code>
@@ -584,8 +584,12 @@ emapper.py -i FASTA_FILE_PROTS -o test --tax_scope Gammaproteobacteria --tax_sco
 
 * Sequences of predicted CDS (''prefix''.emapper.genepred.fasta)
 :::: A FASTA file with the sequences of the predicted CDS. It is generated when gene prediction is carried out, with <code>--itype genome</code> or <code>--itype metagenome</code>.
-* GFF of predicted CDS (''prefix''.emapper.gff)
+* GFF of predicted CDS (''prefix''.emapper.gff) (''only in versions 2.1.5 and 2.1.6'')
 :::: A GFF (version 3) file, with the search and/or annotation results. See <code>--decorate_gff</code>.
+* GFF of predicted CDS (''prefix''.emapper.genepred.gff) (''only in version 2.1.7'')
+:::: A GFF (version 3) file, with the gene prediction results from Prodigal or from blastx-like searches. See <code>--decorate_gff</code>.
+* GFF decorated with hits and/or annotations (''prefix''.emapper.decorated.gff) (''only in version 2.1.7'')
+:::: A GFF (version 3) file, decorated with hits and/or annotations added as attributes. See <code>--decorate_gff</code>.
 * Sequences without annotation (''prefix''.emapper.no_annotations.fasta)
 :::: A FASTA file with the sequences of queries for which an existing annotation was not found using the ''-m cache'' mode. This file can be used as input of another eggNOG-mapper run without using the cache, trying to annotate the sequences.
 * PFAM hits (''prefix''.emapper.pfam)
