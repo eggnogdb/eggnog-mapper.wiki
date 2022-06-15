@@ -24,7 +24,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.8]]
 
-* Basically bug fixes related with hmmer searches based on hmmpgmd servers (--usemem option, etc). Fixes #390
+* Bug fixes related with hmmer searches using hmmpgmd servers (--usemem option, etc). Fixes #390
 
 === v2.1.7 ===
 
