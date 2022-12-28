@@ -779,9 +779,19 @@ emapper.py --annotate_hits_table input.emapper.seed_orthologs --no_file_comments
 
 Also when running Diamond for the search step (<code>-m diamond</code>) it can benefit from using large memory computers, by tuning the <code>--block_size</code> and the <code>--index_chunks</code> options. Also <code>--index_chunks</code> could be required by diamond when running in computers with over 64GB RAM.
 
+== Exporting as .csv ==
+Sometimes all that you need is a table that lists the orthogroup assignments of all proteins in the database. While this table is not provided by default, there is a way to extract it:
+
+- install emapper following the instructions here
+- run `download_eggnog_data.py` and agree to download the main EggNOG database ("eggnog.db")
+- install a program that can read .db files (for instance [DB Browser for SQLite](https://sqlitebrowser.org))
+- open said program and open `eggnog.db`
+- export the `prots` table as CSV (in DB Browser: right click > export as CSV file)
+
+This should result in an approx. 10Gb csv file that contains all relevant information per protein in the database.
 
 == Citation ==
- Please cite the following two papers if you use eggNOG-mapper v2
+Please cite the following two papers if you use eggNOG-mapper v2
 
 ```
 [1] eggNOG-mapper v2: functional annotation, orthology assignments, and domain                                                                         
