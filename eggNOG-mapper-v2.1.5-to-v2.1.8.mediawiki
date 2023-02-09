@@ -20,6 +20,25 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 ''(nothing new)''
 
+=== v2.1.10 ===
+
+[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.10]]
+
+* Bug fixes (see Pull Requests).
+* HMMER database downloaded using `download_eggnog_data.py` can be saved with a user specified name (see Pull Requests).
+* Paths of input and output files should now accept white spaces.
+* `--genepred prodigal` should accept now gzipped files as input, fixing issue #439.
+* Added `--timeout_load_server` to control the number of attempts made to fire up a hmmpgmd server, also used with the `--usemem` option.
+
+=== v2.1.9 ===
+
+[[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.9]]
+
+* Added the option to search queries against the novel families identified at https://doi.org/10.1101/2022.01.26.477801
+
+1 - Download the novel families diamond database: download_eggnog_data.py -F.
+2 - Search your queries against the novel families: emapper.py -m novel_fams
+
 === v2.1.8 ===
 
 [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.8]]
