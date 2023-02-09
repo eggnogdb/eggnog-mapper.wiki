@@ -44,6 +44,8 @@ Or, if you use the novel families database instead of eggNOG 5, please cite:
 
 [2] Functional and evolutionary significance of unknown genes from uncultivated taxa.                                                                                                                                                                                                Álvaro Rodríguez del Río, Joaquín Giner-Lamia, Carlos P. Cantalapiedra,                                                                                                                                                                                                      Jorge Botas, Ziqi Deng, Ana Hernández-Plaza, Lucas Paoli, Thomas S.B. Schmidt,                                                                                                                                                                                               Shinichi Sunagawa, Peer Bork, Luis Pedro Coelho, Jaime Huerta-Cepas.                                                                                                                                                                                                         2022. bioRxiv 2022.01.26.477801. https://doi.org/10.1101/2022.01.26.477801 
 
+----
+
 Depending on the tools used, you may want to cite also:
 
 * HMMER
