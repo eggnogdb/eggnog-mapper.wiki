@@ -40,6 +40,24 @@ EggNOG-mapper is also available as a public online web resource: http://eggnog-m
       J Jensen, Christian von Mering, Peer Bork Nucleic Acids Res. 2019 Jan 8;
       47(Database issue): D309–D314. doi: 10.1093/nar/gky1085 
 
+Or, if you use the Novel families database instead of eggNOG 5, please cite:
+
+[2] Functional and evolutionary significance of unknown genes from uncultivated taxa.                                                                                                                                                                                                Álvaro Rodríguez del Río, Joaquín Giner-Lamia, Carlos P. Cantalapiedra,                                                                                                                                                                                                      Jorge Botas, Ziqi Deng, Ana Hernández-Plaza, Lucas Paoli, Thomas S.B. Schmidt,                                                                                                                                                                                               Shinichi Sunagawa, Peer Bork, Luis Pedro Coelho, Jaime Huerta-Cepas.                                                                                                                                                                                                         2022. bioRxiv 2022.01.26.477801. https://doi.org/10.1101/2022.01.26.477801 
+
+Depending on the tools used, you may want to cite also:
+
+* HMMER
+Accelerated Profile HMM Searches. Eddy SR. 2011. PLoS Comput. Biol. 7:e1002195.                                                                                                                                                                                                                         
+
+* Diamond
+Sensitive protein alignments at tree-of-life scale using DIAMOND. Buchfink B, Reuter K, Drost HG. 2021. Nature Methods 18, 366–368 (2021). https://doi.org/10.1038/s41592-021-01101-x                                                                                                                                                                                         
+
+* MMseqs
+                                                                                                                                                                                                                                                     MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. Steinegger M & Söding J. 2017. Nat. Biotech. 35, 1026–1028. https://doi.org/10.1038/nbt.3988                                                                                                                                                                          
+
+* Prodigal
+                                                                                                                                                                                                                                                    Prodigal: prokaryotic gene recognition and translation initiation site identification. Hyatt et al. 2010. BMC Bioinformatics 11, 119. https://doi.org/10.1186/1471-2105-11-119. 
+
 Original paper:
 
     Fast genome-wide functional annotation through orthology assignment by
