@@ -24,7 +24,7 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 [[https://github.com/eggnogdb/eggnog-mapper/releases/tag/2.1.10]]
 
-* Bug fixes (see Pull Requests).
+* Bug fixes (see Pull Requests), including compatibility with python 3.11.
 * HMMER database downloaded using <code>download_eggnog_data.py</code> can be saved with a user specified name (see Pull Requests).
 * Paths of input and output files should now accept white spaces.
 * <code>--genepred prodigal</code> should accept now gzipped files as input, fixing issue #439.
