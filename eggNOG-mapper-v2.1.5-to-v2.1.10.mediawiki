@@ -274,12 +274,12 @@ emapper.py -m mmseqs --itype genome --genepred prodigal -i FASTA_FILE_NTS -o tes
 ```
 emapper.py -m diamond --sensmode more-sensitive --no_annot -i FASTA_FILE_PROTS -o test
 
-emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs -o test_annot_1 --dbmem
+emapper.py -m no_search --annotate_hits_table test.emapper.seed_orthologs -o test_annot_1 --dbmem
 ```
 
 - Repeat the annotation step, using specific taxa as target and reporting the one-to-one orthologs found
 ```
-emapper.py -m no_search --annotate_hits_file test.emapper.seed_orthologs -o test_annot_2 --dbmem \
+emapper.py -m no_search --annotate_hits_table test.emapper.seed_orthologs -o test_annot_2 --dbmem \
 --report_orthologs --target_orthologs one2one --target_taxa 72274,1123487
 ```
 
