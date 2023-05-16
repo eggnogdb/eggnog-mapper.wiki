@@ -18,7 +18,8 @@ EggNOG-mapper is also available as a public online resource: http://eggnog-mappe
 
 ''master branch''
 
-''(nothing new)''
+* Fix bug parsing annotations files, which affects gff decoration when <code>--resume</code> is used and <code>.emapper.annotations</code> file already exists.
+e9c7614 https://github.com/eggnogdb/eggnog-mapper/commit/e9c7614c0178ea2017440c84c15b3da9a101efee
 
 === v2.1.11 ===
 
